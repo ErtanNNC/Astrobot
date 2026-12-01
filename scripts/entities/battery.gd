@@ -45,6 +45,13 @@ static var _mesh_cache: ArrayMesh
 
 ## Pil modeli: tek parça (tek çizim çağrısı), renkler köşe renginde. Gölge atmaz.
 static func make_model() -> Node3D:
+	var skin := BossSkin.fit("items/battery.glb", Vector3(0.72, 0.72, 0.72), Vector3(0, -0.32, 0))
+	if skin:
+		BossSkin.cheap(skin, 60.0)
+		var r := Node3D.new()
+		r.add_child(skin)
+		r.rotation.z = 0.25
+		return r
 	if _mesh_cache == null:
 		_mesh_cache = _build_mesh()
 	var root := Node3D.new()
@@ -98,6 +105,9 @@ func _id() -> String:
 func _set_ghost() -> void:
 	_ghost = true
 	for m in _model.find_children("*", "MeshInstance3D", true, false):
+		if m.material_override == null:
+			BossSkin.ghost(_model, 0.7)
+			break
 		var mat: StandardMaterial3D = m.material_override.duplicate()
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.vertex_color_use_as_albedo = false

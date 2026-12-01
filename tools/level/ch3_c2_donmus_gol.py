@@ -136,4 +136,6 @@ L.secret("kar_cukuru", -13, -0.6, 2, 5, 6)
 L.setpiece("whale", 0, 2.15, -93.5, (0, -4, -101), size=(20, 5, 3), big=1.6)
 # Hikâye anı (2026-11-22; docs/features/hikaye/design.md): Statik yolun ilerisinde belirir ve kaçar
 L.setpiece("statik", 0, 0, 3.0, (0, 9, -14), size=(18, 4, 2))
+# Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
+L.landmarks([("tripo/decor/ice_crystals.glb", 14), ("tripo/decor/snowman.glb", 8), ("tripo/world/ice_gate.glb", 16)])
 L.write()

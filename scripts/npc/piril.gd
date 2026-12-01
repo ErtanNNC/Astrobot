@@ -19,6 +19,28 @@ var _intro := 0.0   ## > 0 iken Pırıl Bip'in kafasında (tanışma anı, hikay
 
 func _ready() -> void:
 	add_to_group("piril")
+	var skin := BossSkin.fit("characters/piril.glb", Vector3(0.6, 0.6, 0.6), Vector3(0, -0.3, 0))
+	if skin:
+		_model = skin
+		BossSkin.cheap(_model)
+		add_child(_model)
+		var lt := OmniLight3D.new()
+		lt.light_color = Color(1, 0.9, 0.5)
+		lt.light_energy = 1.4
+		lt.omni_range = 4.5
+		add_child(lt)
+	else:
+		_build_bee()
+	_icon = Node3D.new()
+	_icon.visible = false
+	add_child(_icon)
+	var lvl := get_tree().current_scene
+	if lvl and lvl.get("area_id") == "ch1_atolye" and not GameState.data.get("seen_cutscenes", []).has("piril_intro") 			and GameState.data.get("checkpoint_id", "start") == "start":
+		_intro = 4.0
+		GameState.mark_seen("piril_intro")
+
+
+func _build_bee() -> void:
 	_model = load("res://assets/models/quaternius/enemies/Bee.gltf").instantiate()
 	_model.scale = Vector3.ONE * 0.22
 	add_child(_model)

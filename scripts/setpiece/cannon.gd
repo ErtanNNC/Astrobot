@@ -61,6 +61,11 @@ func _ready() -> void:
 
 ## Oyuncak top: lacivert namlu, altın halkalar, kırmızı tekerlekler. Namlu -Z'ye ve 40° yukarı bakar.
 func _build_barrel() -> void:
+	# Tripo Studio oyuncak top (namlusu modelde zaten yukarı eğik); yoksa basit şekiller
+	var skin := BossSkin.fit("items/cannon.glb", Vector3(2.2, 2.3, 2.2), Vector3(0, -1.0, 0), PI)   # namlu modelde +Z; -Z (hedef) yönüne çevir
+	if skin:
+		_barrel.add_child(skin)
+		return
 	var tilt := Node3D.new()
 	tilt.rotation.x = deg_to_rad(40.0)
 	_barrel.add_child(tilt)

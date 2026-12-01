@@ -392,9 +392,9 @@ func _spawn_rescued_robots() -> void:
 		if r.size() > best.size():
 			best = r
 	var lr := load("res://scripts/entities/lost_robot.gd")
-	var anims := ["RobotArmature|Robot_Dance", "RobotArmature|Robot_Wave", "RobotArmature|Robot_Yes", "RobotArmature|Robot_Idle"]
+	var anims := ["dance", "wave", "yes", "idle"]
 	for i in mini(best.size(), 24):
-		var m: Node3D = lr.tinted_robot(best[i], 0.13)
+		var m: Node3D = lr.make_robot(best[i])
 		# İlk 12 robot: kameranın gördüğü tarafta, istasyonun solunda üç sıra; fazlası kapının önünde
 		if i < 12:
 			m.position = Vector3(-5.6 + (i % 4) * 1.25, 0, 3.4 + (i / 4) * 1.3)
@@ -402,11 +402,10 @@ func _spawn_rescued_robots() -> void:
 			m.position = Vector3(-4.9 + ((i - 12) % 6) * 1.6, 0, -6.2 + ((i - 12) / 6) * 1.4)
 		m.rotation.y = PI + randf_range(-0.4, 0.4)
 		add_child(m)
-		var ap: AnimationPlayer = m.find_child("AnimationPlayer", true, false)
 		var n: String = anims[absi(String(best[i]).hash()) % anims.size()]
-		ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR
-		ap.play(n)
-		ap.seek(randf() * 1.5, true)
+		var ap: AnimationPlayer = lr.play_robot(m, n)
+		if ap:
+			ap.seek(randf() * 1.5, true)
 
 
 ## Oyuncak kutusu: yalnızca açılmış yetenekler denenebilir.

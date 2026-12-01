@@ -12,6 +12,14 @@ func _ready() -> void:
 	b.size = size
 	cs.shape = b
 	add_child(cs)
+	# Kübe yakın bloklara Tripo mıknatıs kutusu (uzun duvarlarda gerilip bozulmasın diye eski görünüş)
+	var lo: float = min(size.x, min(size.y, size.z))
+	var hi: float = max(size.x, max(size.y, size.z))
+	if hi / lo < 1.6:
+		var skin := BossSkin.fit("items/metal_block.glb", size + Vector3.ONE * 0.04, Vector3(0, -size.y / 2 - 0.02, 0), BossSkin.FACE_PZ, true)
+		if skin:
+			add_child(skin)
+			return
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	var m := StandardMaterial3D.new()

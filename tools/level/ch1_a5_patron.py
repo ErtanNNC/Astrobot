@@ -59,4 +59,6 @@ for (x, z) in ((-13.5, -13.5), (13.5, -13.5), (-13.5, 13.5)):
     L.model("kenney/factory/warning-orange.glb", x, 0, z, 0, 1.8)
 L.model("kenney/factory/cone.glb", -12, 0, 10, 0, 2.0); L.model("kenney/factory/box-large.glb", -12.5, 0, -11, 0.4, 2.2)
 
+# Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
+L.landmarks([("tripo/world/generator_tower.glb", 40), ("tripo/decor/scrap_pile.glb", 12)])
 L.write()

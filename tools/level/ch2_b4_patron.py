@@ -64,4 +64,6 @@ for (x, z, sc) in ((-24, 8, 1.0), (22, -20, 0.9), (0, -30, 1.1)):
     L.ent("prop", x, -8, z, kind="dolphin", size=sc, parent="Decor")
 L.ent("prop", 0, 14, 0, kind="rain", size=1.6, parent="Decor")
 
+# Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
+L.landmarks([("tripo/world/lighthouse.glb", 30), ("tripo/world/rusty_ship.glb", 20)])
 L.write()

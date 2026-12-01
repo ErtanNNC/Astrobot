@@ -28,6 +28,9 @@ func _ready() -> void:
 	if GameState.has_screw(area_id + "_vida"):
 		_model.scale = Vector3.ONE * 0.6
 		for m in _model.find_children("*", "MeshInstance3D", true, false):
+			if m.material_override == null:
+				BossSkin.ghost(_model, 0.65)
+				break
 			var mt: StandardMaterial3D = m.material_override.duplicate()
 			mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			mt.albedo_color.a = 0.35
@@ -36,6 +39,9 @@ func _ready() -> void:
 
 
 static func make_model() -> Node3D:
+	var skin := BossSkin.fit("items/golden_screw.glb", Vector3(0.95, 1.15, 0.95), Vector3(0, -0.55, 0))
+	if skin:
+		return skin
 	var root := Node3D.new()
 	var gold := AbilityModels.mat(Color(1.0, 0.78, 0.2), 0.15, 0.6)
 	gold.metallic = 0.9

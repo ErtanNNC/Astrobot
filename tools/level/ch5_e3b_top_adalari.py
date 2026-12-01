@@ -114,4 +114,6 @@ for (x, y, z, c) in ((-14, 14, -30, (0.95, 0.35, 0.3, 1)), (26, 22, -56, (0.3, 0
     L.ent("prop", x, y, z, kind="balloon", size=0.9, color=c, parent="Decor")
 L.ent("prop", -30, -10, -60, kind="whale", size=1.4, parent="Decor")
 L.clouds(22, xr=(-90, 90), zr=(-220, 40), avoid=(-20, 44, -160, 10), low=(-8, -4), high=(44, 60))
+# Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
+L.landmarks([("tripo/world/volcano.glb", 36), ("tripo/decor/toy_blocks.glb", 10)])
 L.write()

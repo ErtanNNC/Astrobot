@@ -24,6 +24,17 @@ const SKINS := {
 	"rat": ["res://assets/models/quaternius/easy_enemies/Rat.fbx", 0.34],
 	"wasp": ["res://assets/models/quaternius/easy_enemies/Wasp.fbx", 0.28],
 }
+## Tripo Studio görünüşleri (assets/models/tripo/enemies): tür → bölüm → dosya. Dosya yoksa eski SKINS kullanılır.
+const TRIPO := {
+	"vidabocek": {"chapter1": "vidabocek", "chapter2": "vidabocek_ch2", "chapter3": "vidabocek_ch3", "chapter4": "vidabocek_ch4"},
+	"zipzip": {"chapter1": "zipzip", "chapter2": "zipzip_ch2", "chapter3": "zipzip_ch3", "chapter4": "zipzip_ch4"},
+	"atici": {"chapter1": "atici", "chapter2": "atici_ch2", "chapter3": "atici", "chapter4": "atici_ch4"},
+	"dikenli": {"chapter1": "dikenli", "chapter3": "dikenli_ch3"},
+}
+## Görünüş kutusu (m): genişlik, yükseklik
+const TRIPO_SIZE := {"vidabocek": Vector2(1.25, 1.0), "zipzip": Vector2(1.1, 1.25), "atici": Vector2(1.3, 1.0),
+	"dikenli": Vector2(1.3, 1.15), "hurdaci": Vector2(1.6, 1.45)}
+
 ## Bölüm → [vidabocek, zipzip, hurdaci] görünüşü
 const CHAPTER_SKINS := {
 	"chapter1": ["crab", "skull", "goblin"],
@@ -47,6 +58,8 @@ var _ice: StaticBody3D
 var _base_scale := 0.4
 var _shot_timer := 2.0
 var _aiming := 0.0
+var _bob: Node3D        ## Tripo modelleri animasyonsuz: yürürken sallanma/zıplama bu düğümle
+var _bob_t := 0.0
 
 const HOVER_HEIGHT := 1.3        ## m (atıcı)
 const SHOT_RANGE := 13.0         ## m
@@ -71,10 +84,14 @@ func _ready() -> void:
 	cs.shape = sh
 	cs.position.y = 0.5
 	add_child(cs)
-	var sk := skin if skin != "auto" else _chapter_skin()
-	_model = load(SKINS[sk][0]).instantiate()
-	_base_scale = float(SKINS[sk][1])
-	_model.scale = Vector3.ONE * _base_scale
+	_model = _tripo_model() if skin == "auto" else null
+	if _model:
+		_base_scale = 1.0
+	else:
+		var sk := skin if skin != "auto" else _chapter_skin()
+		_model = load(SKINS[sk][0]).instantiate()
+		_base_scale = float(SKINS[sk][1])
+		_model.scale = Vector3.ONE * _base_scale
 	add_child(_model)
 	_anim = _model.find_child("AnimationPlayer", true, false)
 	if _anim:
@@ -102,7 +119,7 @@ func _ready() -> void:
 		global_position.y += HOVER_HEIGHT
 		_home = global_position
 		_shot_timer = randf_range(1.0, SHOT_PERIOD)
-	elif kind == "dikenli":
+	elif kind == "dikenli" and _bob == null:
 		# Sırtta kırmızı dikenler: "üstüne basma" işareti (sanat yönü: tehlike kırmızı ve sivri)
 		var spike_mat := AbilityModels.mat(Color(0.95, 0.25, 0.2), 0.4, 0.4)
 		for k in 5:
@@ -116,6 +133,69 @@ func _ready() -> void:
 			var sp := AbilityModels.mesh_node(cone, spike_mat, off)
 			sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(sp)
+
+
+func _chapter_name() -> String:
+	var n: Node = self
+	while n:
+		if n.scene_file_path != "" and "/chapter" in n.scene_file_path:
+			var i := n.scene_file_path.find("/chapter")
+			return n.scene_file_path.substr(i + 1, 8)
+		n = n.get_parent()
+	return "chapter1"
+
+
+## Tripo görünüşü: dış düğüm (dönme/ölçek oyun kodunda) → _bob (sallanma) → model.
+## Hurda Goblin iskeletli: koşu/bekleme animasyonu oynatır.
+func _tripo_model() -> Node3D:
+	var sz: Vector2 = TRIPO_SIZE.get(kind, Vector2(1.2, 1.1))
+	var box := Vector3(sz.x, sz.y, sz.x)
+	var m: Node3D = null
+	if kind == "hurdaci":
+		m = BossSkin.rigged("rigged/hurdaci_rig_lite.glb", {"Walk": "rigged/anims/hurdaci_run.glb",
+			"Idle": "rigged/anims/hurdaci_idle.glb"}, Vector3(sz.y * 1.4, sz.y, sz.y * 1.4))
+		if m == null:
+			m = BossSkin.fit("enemies/hurdaci.glb", Vector3(sz.y * 1.4, sz.y, sz.y * 1.4))
+	else:
+		var table: Dictionary = TRIPO.get(kind, {})
+		var ch := _chapter_name()
+		var f: String = table.get(ch, table.get("chapter1", ""))
+		if f == "":
+			return null
+		m = BossSkin.fit("enemies/" + f + ".glb", box)
+	if m == null:
+		return null
+	var outer := Node3D.new()
+	_bob = Node3D.new()
+	outer.add_child(_bob)
+	_bob.add_child(m)
+	if kind == "atici":
+		m.position.y = -0.1
+	return outer
+
+
+## Animasyonsuz Tripo modellerine canlılık: yürürken paytak sallanma, zıplarken esneme, uçarken süzülme.
+func _animate_bob(delta: float) -> void:
+	if _bob == null or _anim != null:
+		return
+	_bob_t += delta
+	var hv := Vector2(velocity.x, velocity.z).length()
+	match kind:
+		"atici":
+			_bob.position.y = sin(_bob_t * 3.0) * 0.06
+			_bob.rotation.z = sin(_bob_t * 2.2) * 0.08
+		"zipzip":
+			var sy := 1.0
+			if is_on_floor():
+				sy = 1.0 - 0.12 * absf(sin(_bob_t * 6.0))
+			else:
+				sy = clampf(1.0 + velocity.y * 0.03, 0.85, 1.2)
+			var sx := 1.0 / sqrt(sy)
+			_bob.scale = _bob.scale.lerp(Vector3(sx, sy, sx), 12 * delta)
+		_:
+			var f := clampf(hv / maxf(speed, 0.1), 0.0, 1.0)
+			_bob.position.y = absf(sin(_bob_t * 10.0)) * 0.07 * f
+			_bob.rotation.z = sin(_bob_t * 10.0) * 0.1 * f
 
 
 func _chapter_skin() -> String:
@@ -162,6 +242,7 @@ func _physics_process(delta: float) -> void:
 		if _frozen <= 0.0:
 			_unfreeze()
 		return
+	_animate_bob(delta)
 	var bip := get_tree().get_first_node_in_group("player") as Node3D
 	match kind:
 		"atici":

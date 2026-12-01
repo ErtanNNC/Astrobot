@@ -3,7 +3,7 @@ extends Area3D
 
 @export var cell_id := "ch1"
 
-var _model: MeshInstance3D
+var _model: Node3D
 var _t := 0.0
 var _taken := false
 
@@ -22,7 +22,14 @@ func _ready() -> void:
 	c.top_radius = 0.45
 	c.bottom_radius = 0.45
 	c.height = 1.2
-	_model = AbilityModels.mesh_node(c, AbilityModels.mat(Color(0.4, 1.0, 0.9), 0.3, 4.0))
+	_model = BossSkin.fit("items/core_cell.glb", Vector3(1.3, 1.7, 1.3), Vector3.ZERO)
+	if _model:
+		var m := Node3D.new()
+		_model.position.y = -0.85
+		m.add_child(_model)
+		_model = m
+	else:
+		_model = AbilityModels.mesh_node(c, AbilityModels.mat(Color(0.4, 1.0, 0.9), 0.3, 4.0))
 	add_child(_model)
 	var l := OmniLight3D.new()
 	l.light_color = Color(0.4, 1.0, 0.9)

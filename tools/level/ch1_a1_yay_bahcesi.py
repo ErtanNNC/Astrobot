@@ -209,4 +209,6 @@ L.battery_arc((-9, 18, -81), (-22, 28, -85), 6, 5.0)
 L.cannon(-21.8, 26, -82.2, (-1, 15, -80.5))
 # Hikâye anı (2026-11-22; docs/features/hikaye/design.md): Statik yolun ilerisinde belirir ve kaçar
 L.setpiece("statik", 3, 21, -111.5, (-1, 30, -128), size=(12, 5, 3))
+# Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
+L.landmarks([("tripo/world/generator_tower.glb", 38), ("tripo/decor/island_tree.glb", 14), ("tripo/world/workshop.glb", 16)])
 L.write()

@@ -25,10 +25,12 @@ func _ready() -> void:
 		var model: PackedScene = load("res://assets/models/quaternius/platformer/Hazard_SpikeTrap.gltf")
 		for ix in int(maxf(1, round(size.x / 2.0))):
 			for iz in int(maxf(1, round(size.y / 2.0))):
-				var m: Node3D = model.instantiate()
 				var nx := maxf(1, round(size.x / 2.0))
 				var nz := maxf(1, round(size.y / 2.0))
-				m.scale = Vector3(size.x / nx / 2.0, 1.0, size.y / nz / 2.0)
+				var m: Node3D = BossSkin.fit("hazards/spike_trap.glb", Vector3(size.x / nx, 0.55, size.y / nz), Vector3.ZERO, BossSkin.FACE_PZ, true)
+				if m == null:
+					m = model.instantiate()
+					m.scale = Vector3(size.x / nx / 2.0, 1.0, size.y / nz / 2.0)
 				m.position = Vector3((ix + 0.5) * size.x / nx - size.x / 2, 0, (iz + 0.5) * size.y / nz - size.y / 2)
 				add_child(m)
 	else:

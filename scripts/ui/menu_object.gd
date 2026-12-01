@@ -47,6 +47,13 @@ func _build() -> void:
 	shape.shape = bs
 	body.add_child(shape)
 	var icon_y := 2.6
+	if _build_tripo(bs, shape):
+		icon_y = {"tv": 2.9, "wardrobe": 3.2, "capsule": 2.6}[kind]
+		_icon = _make_icon()
+		_icon.position.y = icon_y
+		_icon.visible = false
+		add_child(_icon)
+		return
 	match kind:
 		"door":
 			# KayKit Restaurant door_A (CC0): menteşesi yerel x=0'da, 1,6 m genişlik; duvardaki kapı boşluğuna oturur
@@ -167,6 +174,41 @@ func _build() -> void:
 	_icon.position.y = icon_y
 	_icon.visible = false
 	add_child(_icon)
+
+
+## Atölye eşyaları için Tripo Studio modelleri (assets/models/tripo/hub). Yoksa eski KayKit kurgusu.
+func _build_tripo(bs: BoxShape3D, shape: CollisionShape3D) -> bool:
+	var file := ""
+	var size := Vector3.ZERO
+	match kind:
+		"tv":
+			file = "hub/tv.glb"
+			size = Vector3(2.2, 2.2, 1.4)
+		"wardrobe":
+			file = "hub/wardrobe.glb"
+			size = Vector3(2.4, 2.7, 1.4)
+		"capsule":
+			file = "hub/charge_bed.glb"
+			size = Vector3(1.9, 1.5, 2.4)   # yan yana üç yuva 3,5 m arayla: genişlik 1,9 m
+	if file == "":
+		return false
+	# Yuvalar ve TV yan duvarlarda; sahnedeki dönüşleriyle Tripo modelinin önü duvara bakıyor: 180° çevir
+	var yaw := BossSkin.FACE_PZ if kind == "wardrobe" else BossSkin.FACE_NZ
+	var skin := BossSkin.fit(file, size, Vector3.ZERO, yaw)
+	if skin == null:
+		return false
+	add_child(skin)
+	bs.size = Vector3(size.x * 0.85, size.y, size.z * 0.85)
+	shape.position.y = size.y / 2
+	if kind == "capsule":
+		_holo = Label3D.new()
+		_holo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_holo.font_size = 48
+		_holo.outline_size = 12
+		_holo.modulate = Color(0.6, 0.95, 1.0)
+		_holo.position.y = 2.1
+		add_child(_holo)
+	return true
 
 
 func icon_world_position() -> Vector3:

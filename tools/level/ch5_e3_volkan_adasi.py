@@ -142,4 +142,6 @@ L.ent("enemy", 4.5, 8, -82.5, kind="atici", batteries=3)   # kontrol noktasında
 # "Vay" anları (2026-11-22; docs/features/vay-anlari/design.md)
 L.vista(0, 0, 0.5, (0, 36, -175), "Volkan", size=(14, 4, 2))
 L.setpiece("eruption", 0, 8, -118, (0, 37, -175), size=(12, 5, 3), big=3.0, repeat=14.0)
+# Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
+L.landmarks([("tripo/world/volcano.glb", 40), ("tripo/decor/island_tree.glb", 14)])
 L.write()

@@ -32,6 +32,7 @@ var _barrels: Array = []
 var _phase_nodes := {}
 var _eye: MeshInstance3D       ## fanustaki balık
 var _model: Node3D
+var _anim: AnimationPlayer
 var _flash: StandardMaterial3D
 var _fish_rot := Vector3.ZERO
 var _fish_pos := Vector3.ZERO
@@ -67,8 +68,17 @@ func _build() -> void:
 	body.add_child(cs)
 	# Görünüş: fanuslu balık robot (Pixabay "Fish mecha robot alien", bkz. CREDITS.md).
 	# Fanusun içindeki balık (_eye) yüzer; vuruşta bütün model beyaz parlar.
-	_model = load("res://assets/models/pixabay/fish_mecha.glb").instantiate()
-	_model.scale = Vector3.ONE * (body_height / 5.85)
+	# Tripo Studio Paslı Kaptan (iskeletli: bekleme, yürüme, vurulma). Yoksa Pixabay modeli.
+	_model = BossSkin.rigged("rigged/captain_rig.glb", {"idle": "rigged/anims/captain_idle.glb",
+		"hurt": "rigged/anims/captain_hurt.glb"}, Vector3(body_height * 1.5, body_height, body_height * 1.5))
+	if _model:
+		_anim = _model.find_child("AnimationPlayer", true, false)
+		if _anim:
+			_anim.play("idle")
+			_anim.animation_finished.connect(func(_n: StringName) -> void: _anim.play("idle", 0.3))
+	else:
+		_model = load("res://assets/models/pixabay/fish_mecha.glb").instantiate()
+		_model.scale = Vector3.ONE * (body_height / 5.85)
 	add_child(_model)
 	_flash = StandardMaterial3D.new()
 	_flash.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -78,8 +88,9 @@ func _build() -> void:
 		(mi as MeshInstance3D).material_overlay = _flash
 		if mi.name == "Fish":
 			_eye = mi
-	_fish_rot = _eye.rotation
-	_fish_pos = _eye.position
+	if _eye:
+		_fish_rot = _eye.rotation
+		_fish_pos = _eye.position
 	# Can ışıkları (3)
 	for i in 3:
 		var l := SphereMesh.new()
@@ -109,9 +120,11 @@ func _build() -> void:
 	var chain := BoxMesh.new()
 	chain.size = Vector3(0.5, 0.5, sweep_radius - 2.0)
 	_sweeper.add_child(AbilityModels.mesh_node(chain, iron, Vector3(0, 0.4, -(sweep_radius + 2.0) / 2)))
-	var anchor: Node3D = load("res://assets/models/quaternius/platformer/Hazard_Saw.gltf").instantiate()
-	anchor.scale = Vector3.ONE * 0.5
-	anchor.position = Vector3(0, 0.75, -sweep_radius)
+	var anchor: Node3D = BossSkin.fit("decor/anchor.glb", Vector3(2.2, 2.4, 2.2), Vector3(0, 0, -sweep_radius), 0.0)
+	if anchor == null:
+		anchor = load("res://assets/models/quaternius/platformer/Hazard_Saw.gltf").instantiate()
+		anchor.scale = Vector3.ONE * 0.5
+		anchor.position = Vector3(0, 0.75, -sweep_radius)
 	_sweeper.add_child(anchor)
 	_sweep_area = Area3D.new()
 	_sweep_area.collision_layer = 0
@@ -137,8 +150,9 @@ func _physics_process(delta: float) -> void:
 	if phase < 1 or phase >= 4:
 		return
 	# Fanustaki balık yüzer, robot gövdesi hafifçe sallanır
-	_eye.rotation.y = _fish_rot.y + sin(_t * 1.6) * 0.7
-	_eye.position.y = _fish_pos.y + sin(_t * 2.3) * 0.06
+	if _eye:
+		_eye.rotation.y = _fish_rot.y + sin(_t * 1.6) * 0.7
+		_eye.position.y = _fish_pos.y + sin(_t * 2.3) * 0.06
 	_model.position.y = sin(_t * 2.0) * 0.08
 	_model.rotation.z = sin(_t * 1.1) * 0.03
 	# İkinci saldırı (2026-11-22): güverteye aralıklı varil/hurda düşer; 2. aşamada sıra hâlinde
@@ -199,6 +213,8 @@ func _hit() -> void:
 	lm.emission_energy_multiplier = 0.0
 	lm.albedo_color = Color(0.2, 0.2, 0.2)
 	var tw := create_tween()
+	if _anim and _anim.has_animation("hurt"):
+		_anim.play("hurt", 0.1)
 	tw.tween_property(_flash, "albedo_color:a", 0.75, 0.06)
 	tw.tween_property(_flash, "albedo_color:a", 0.0, 0.3)
 	tw.parallel().tween_property(self, "rotation:z", 0.06, 0.1)
@@ -253,7 +269,8 @@ func _defeat() -> void:
 	Sfx.play("core")
 	var tw := create_tween()
 	tw.tween_property(self, "rotation:x", -0.25, 1.0).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(_eye, "rotation:z", _fish_rot.z + PI * 0.9, 1.0)   # balık şaşkın, ters döner
+	if _eye:
+		tw.parallel().tween_property(_eye, "rotation:z", _fish_rot.z + PI * 0.9, 1.0)   # balık şaşkın, ters döner
 	await tw.finished
 	defeated.emit()
 	var lvl := get_tree().current_scene

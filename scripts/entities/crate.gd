@@ -16,9 +16,11 @@ func _ready() -> void:
 	cs.shape = sh
 	cs.position.y = 0.5
 	add_child(cs)
-	_model = load("res://assets/models/quaternius/platformer/Cube_Crate.gltf").instantiate()
-	_model.scale = Vector3.ONE * 0.5
-	_model.position.y = 0.5
+	_model = BossSkin.fit("items/crate.glb", Vector3(1.04, 1.0, 1.04), Vector3.ZERO, BossSkin.FACE_PZ, true)
+	if _model == null:
+		_model = load("res://assets/models/quaternius/platformer/Cube_Crate.gltf").instantiate()
+		_model.scale = Vector3.ONE * 0.5
+		_model.position.y = 0.5
 	add_child(_model)
 
 

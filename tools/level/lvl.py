@@ -1,7 +1,7 @@
 # Seviye üretici kütüphane: Python'da yazılan yerleşimi Godot sahnesine (.tscn) çevirir.
 # Her alanın betiği (tools/level/ch1_*.py) bunu kullanır.
 # DİKKAT: Sahneyi Godot editöründe elle düzenlediysen betiği tekrar çalıştırma; değişikliğin silinir.
-import math, random, os
+import math, random, os, json, struct
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
@@ -218,6 +218,20 @@ def world_xz(x, y, z):
     return wx, wz
 
 
+def glb_bounds(path):
+    """assets/models/ altına göre GLB yolunun köşe sınırları (en küçük, en büyük) — düğüm ölçeği yok sayılır."""
+    with open(os.path.join(ROOT, "assets", "models", path), "rb") as f:
+        d = f.read()
+    n = struct.unpack("<I", d[12:16])[0]
+    j = json.loads(d[20:20 + n])
+    lo = [1e9] * 3; hi = [-1e9] * 3
+    for m in j["meshes"]:
+        for p in m["primitives"]:
+            a = j["accessors"][p["attributes"]["POSITION"]]
+            lo = [min(u, v) for u, v in zip(lo, a["min"])]; hi = [max(u, v) for u, v in zip(hi, a["max"])]
+    return lo, hi
+
+
 class _Region:
     """with L.region(z): bloğundaki her şey z'nin dönüş bölgesinde sayılır (dönüş noktasındaki bir platforma bağlı
     yan platformlar, gizli köşeler: platformla birlikte dursunlar)."""
@@ -278,6 +292,8 @@ class Level:
         self.used_themes = set()
         self.counters = {}
         self.groups = ["Level", "Entities", "Batteries", "Decor", "Clouds", "Guide", "Labels"]
+        self.grounds = []        # (cx, cz, sx, sz, top): uzak simgelerin yerini bulmak için
+        self.landmark_req = None
 
     def _ext(self, kind, path):
         key = path
@@ -313,6 +329,8 @@ class Level:
             ZREF[0] = keep
 
     def _top(self, cx, top, cz, sx, sz, depth, theme, name, ry, side):
+        if sx * sz <= 1200:
+            self.grounds.append((cx, cz, sx, sz, top) if abs(math.sin(ry)) < 0.5 else (cx, cz, sz, sx, top))
         if abs(math.sin(ry * 2)) < 1e-6:
             self._edge_dress(cx, top, cz, sx, sz, theme)
         if self.use_kit and theme in KIT_COLOR and abs(math.sin(ry * 2)) < 1e-6 and sx * sz <= 1200:   # uzaktaki dev zeminler karosuz
@@ -597,8 +615,36 @@ class Level:
             self.deco(random.choice(["cloud", "cloud2", "cloud3"]), x, y, z, random.uniform(0.7, 1.3), parent="Clouds")
             k += 1
 
+    def landmarks(self, items, margin=16.0, base=None, drop=4.0):
+        """Uzak manzara simgeleri (Tripo modelleri, assets/models/tripo/...): oyun alanının iki yanına,
+        yol boyunca sırayla sol/sağ dizilir; çarpışmasız. items: [(yol, yükseklik_m), ...].
+        Yerleri yazarken bütün zeminlerden hesaplanır (betiğin neresinde çağrıldığı fark etmez).
+        base: simgelerin taban yüksekliği (yoksa en alçak zeminin `drop` m altı)."""
+        self.landmark_req = (items, margin, base, drop)
+
+    def _place_landmarks(self):
+        if not self.landmark_req or not self.grounds:
+            return
+        items, margin, base, drop = self.landmark_req
+        xmin = min(g[0] - g[2] / 2 for g in self.grounds); xmax = max(g[0] + g[2] / 2 for g in self.grounds)
+        zmin = min(g[1] - g[3] / 2 for g in self.grounds); zmax = max(g[1] + g[3] / 2 for g in self.grounds)
+        if base is None:
+            base = min(g[4] for g in self.grounds) - drop
+        n = len(items)
+        for i, (path, height) in enumerate(items):
+            lo, hi = glb_bounds(path)
+            nh = hi[1] - lo[1]
+            sc = height / nh
+            w = max(hi[0] - lo[0], hi[2] - lo[2]) * sc
+            z = zmax - (i + 0.5) / n * (zmax - zmin)
+            left = i % 2 == 0
+            x = (xmin - margin - w / 2) if left else (xmax + margin + w / 2)
+            # Tripo modellerinin önü +X: soldakiler yola (+X), sağdakiler -X'e baksın
+            self.model(path, x, base - lo[1] * sc, z, 0.0 if left else math.pi, sc, solid=False)
+
     # ---- Yazma ----
     def write(self):
+        self._place_landmarks()
         S = SKIES[self.sky]
         ext_lines = ['[ext_resource type="Script" path="%s" id="area"]' % self.root_script,
                      '[ext_resource type="PackedScene" path="res://scenes/common/game_rig.tscn" id="rig"]',

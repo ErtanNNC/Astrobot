@@ -38,6 +38,7 @@ func _ready() -> void:
 		add_to_group("metal")
 	_mesh = AbilityModels.mesh_node(mesh, m)
 	add_child(_mesh)
+	_tripo_skin()
 	if kind == "conveyor":
 		_belt_mat = StandardMaterial3D.new()
 		_belt_mat.albedo_color = Color(0.25, 0.27, 0.32)
@@ -52,6 +53,24 @@ func _ready() -> void:
 		var edge := BoxMesh.new()
 		edge.size = Vector3(size.x + 0.04, 0.08, size.z + 0.04)
 		_mesh.add_child(AbilityModels.mesh_node(edge, AbilityModels.mat(Color(0.95, 0.85, 0.3), 0.4, 0.3), Vector3(0, size.y / 2 - 0.02, 0)))
+
+
+## Kareye yakın, metal olmayan hareketli platformlara Tripo görünüşü: Bölüm 4'te bulut, diğerlerinde dişli.
+## Kutu (_mesh) düğümü kalır (sallanma/ölçek onun üstünden), yalnızca çizimi Tripo modeline geçer.
+func _tripo_skin() -> void:
+	if kind != "move" or metal:
+		return
+	var lo: float = min(size.x, size.z)
+	var hi: float = max(size.x, size.z)
+	if hi / lo > 1.6 or size.y > 1.2:
+		return
+	var scene := get_tree().current_scene
+	var path := scene.scene_file_path if scene else ""
+	var file := "platforms/platform_cloud.glb" if "/chapter4/" in path else "platforms/gear_platform.glb"
+	var skin := BossSkin.fit(file, Vector3(size.x + 0.1, size.y + 0.25, size.z + 0.1), Vector3(0, -size.y / 2 - 0.25, 0), BossSkin.FACE_PZ, true)
+	if skin:
+		_mesh.mesh = null
+		_mesh.add_child(skin)
 
 
 static func _stripe_texture() -> GradientTexture2D:

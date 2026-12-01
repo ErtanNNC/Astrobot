@@ -140,4 +140,6 @@ L.secret("direk", 8.2, 11, -18, 3.6, 3.6)
 L.setpiece("whale", 0, 4.0, -80, (0, -7, -90), size=(10, 5, 3), big=1.5)
 # Hikâye anı (2026-11-22; docs/features/hikaye/design.md): Statik yolun ilerisinde belirir ve kaçar
 L.setpiece("statik", 0, 0, 2.0, (4, 9, -14), size=(10, 4, 2))
+# Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
+L.landmarks([("tripo/world/rusty_ship.glb", 22), ("tripo/world/lighthouse.glb", 30), ("tripo/world/pier.glb", 8)])
 L.write()

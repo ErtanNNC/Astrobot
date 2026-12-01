@@ -53,4 +53,6 @@ for (x, z) in ((-22, 20), (-24, -14), (0, -26), (26, -18), (30, 18)):
     L.scatter(["kenney/holiday/tree-snow-a.glb", "kenney/holiday/tree-snow-b.glb", "kenney/holiday/tree-snow-c.glb"], x - 5, x + 5, z - 5, z + 5, -2, 7, 2.4, 3.4)
 L.ent("prop", 0, 22, 0, kind="snow", size=1.4, parent="Decor")
 
+# Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
+L.landmarks([("tripo/decor/ice_crystals.glb", 14), ("tripo/decor/snowman.glb", 8)])
 L.write()

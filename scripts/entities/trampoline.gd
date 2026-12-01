@@ -3,7 +3,7 @@ extends Area3D
 
 @export var height := 6.0   ## m
 
-var _top: MeshInstance3D
+var _top: Node3D
 
 
 func _ready() -> void:
@@ -16,6 +16,24 @@ func _ready() -> void:
 	cs.shape = c
 	cs.position.y = 0.55
 	add_child(cs)
+	_top = BossSkin.fit("items/trampoline.glb", Vector3(2.1, 0.75, 2.1), Vector3.ZERO, BossSkin.FACE_PZ, true)
+	if _top:
+		add_child(_top)
+	else:
+		_build_plain()
+	var body := StaticBody3D.new()
+	var bs := CollisionShape3D.new()
+	var bc := CylinderShape3D.new()
+	bc.radius = 0.95
+	bc.height = 0.45
+	bs.shape = bc
+	bs.position.y = 0.22
+	body.add_child(bs)
+	add_child(body)
+	body_entered.connect(_on_body)
+
+
+func _build_plain() -> void:
 	var base := CylinderMesh.new()
 	base.radial_segments = 16
 	base.rings = 1
@@ -31,16 +49,6 @@ func _ready() -> void:
 	top.height = 0.12
 	_top = AbilityModels.mesh_node(top, AbilityModels.mat(Color(0.25, 0.85, 0.95), 0.3, 0.5), Vector3(0, 0.45, 0))
 	add_child(_top)
-	var body := StaticBody3D.new()
-	var bs := CollisionShape3D.new()
-	var bc := CylinderShape3D.new()
-	bc.radius = 0.95
-	bc.height = 0.45
-	bs.shape = bc
-	bs.position.y = 0.22
-	body.add_child(bs)
-	add_child(body)
-	body_entered.connect(_on_body)
 
 
 func _on_body(b: Node) -> void:

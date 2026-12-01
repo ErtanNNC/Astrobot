@@ -8,7 +8,8 @@ signal activated
 @export var open_time := 0.0   ## s; 0 = kalıcı
 
 var pressed := false
-var _cap: MeshInstance3D
+var _cap: Node3D
+var _skinned := false
 var _timer := 0.0
 
 
@@ -22,6 +23,29 @@ func _ready() -> void:
 	cs.shape = b
 	cs.position.y = 0.4
 	add_child(cs)
+	_cap = BossSkin.fit("items/heavy_button.glb", Vector3(2.0, 0.5, 2.0), Vector3.ZERO, BossSkin.FACE_PZ, true)
+	_skinned = _cap != null
+	if _skinned:
+		add_child(_cap)
+	else:
+		_build_plain()
+	# Üstünde kaya simgesi: "buna Kaya lazım"
+	var icon := AbilityModels.make_icon("kaya")
+	icon.position = Vector3(0, 0.75 if _skinned else 0.45, 0)
+	icon.scale = Vector3.ONE * 1.6
+	add_child(icon)
+	# Basmak için gövde
+	var body := StaticBody3D.new()
+	var bs := CollisionShape3D.new()
+	var bb := BoxShape3D.new()
+	bb.size = Vector3(1.5, 0.3, 1.5)
+	bs.shape = bb
+	bs.position.y = 0.15
+	body.add_child(bs)
+	add_child(body)
+
+
+func _build_plain() -> void:
 	var base := CylinderMesh.new()
 	base.radial_segments = 16
 	base.rings = 1
@@ -37,20 +61,6 @@ func _ready() -> void:
 	cap.height = 0.25
 	_cap = AbilityModels.mesh_node(cap, AbilityModels.mat(Color(0.95, 0.55, 0.15), 0.4, 0.4), Vector3(0, 0.2, 0))
 	add_child(_cap)
-	# Üstünde kaya simgesi: "buna Kaya lazım"
-	var icon := AbilityModels.make_icon("kaya")
-	icon.position = Vector3(0, 0.45, 0)
-	icon.scale = Vector3.ONE * 1.6
-	add_child(icon)
-	# Basmak için gövde
-	var body := StaticBody3D.new()
-	var bs := CollisionShape3D.new()
-	var bb := BoxShape3D.new()
-	bb.size = Vector3(1.5, 0.3, 1.5)
-	bs.shape = bb
-	bs.position.y = 0.15
-	body.add_child(bs)
-	add_child(body)
 
 
 func _physics_process(delta: float) -> void:
@@ -78,7 +88,10 @@ func _press() -> void:
 	_timer = open_time
 	Sfx.play("open")
 	Haptics.vibrate(50)
-	create_tween().tween_property(_cap, "position:y", 0.02, 0.15)
+	if _skinned:
+		create_tween().tween_property(_cap, "scale", Vector3(1.05, 0.45, 1.05), 0.15)
+	else:
+		create_tween().tween_property(_cap, "position:y", 0.02, 0.15)
 	for t in targets:
 		var n := get_node_or_null(t)
 		if n and n.has_method("open"):
@@ -88,7 +101,10 @@ func _press() -> void:
 
 func _release() -> void:
 	pressed = false
-	create_tween().tween_property(_cap, "position:y", 0.2, 0.3)
+	if _skinned:
+		create_tween().tween_property(_cap, "scale", Vector3.ONE, 0.3)
+	else:
+		create_tween().tween_property(_cap, "position:y", 0.2, 0.3)
 	for t in targets:
 		var n := get_node_or_null(t)
 		if n and n.has_method("close"):

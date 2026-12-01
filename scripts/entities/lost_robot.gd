@@ -13,6 +13,46 @@ const COLORS := [Color(0.4, 0.7, 1.0), Color(0.5, 0.9, 0.4), Color(1.0, 0.5, 0.7
 	Color(0.3, 0.9, 0.9), Color(1.0, 0.85, 0.3), Color(0.95, 0.45, 0.35)]
 
 
+## Tripo kayıp robotu (iskeletli, el sallama/sevinç/bekleme). Renk kimliğe göre hafifçe değişir.
+## Dosya yoksa Quaternius robotu. Animasyon `play_robot(m, "wave" | "yes" | "dance" | "idle")` ile.
+static func make_robot(id: String) -> Node3D:
+	var m := BossSkin.rigged("rigged/lost_robot_rig_lite.glb", {"wave": "rigged/anims/lost_robot_wave.glb",
+		"yes": "rigged/anims/lost_robot_victory.glb", "idle": "rigged/anims/lost_robot_idle.glb"},
+		Vector3(1.6, 1.1, 1.6))
+	if m == null:
+		return tinted_robot(id, 0.13)
+	var c: Color = COLORS[absi(id.hash()) % COLORS.size()]
+	for n in m.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		for i in mi.mesh.get_surface_count():
+			var mat := mi.get_active_material(i)
+			if mat is StandardMaterial3D:
+				var d: StandardMaterial3D = mat.duplicate()
+				d.albedo_color = Color.WHITE.lerp(c, 0.45)
+				mi.set_surface_override_material(i, d)
+	return m
+
+
+const QUATERNIUS_ANIMS := {"wave": "RobotArmature|Robot_Wave", "yes": "RobotArmature|Robot_Yes",
+	"dance": "RobotArmature|Robot_Dance", "idle": "RobotArmature|Robot_Idle"}
+
+
+static func play_robot(m: Node3D, what: String) -> AnimationPlayer:
+	var ap := m.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if ap == null:
+		return null
+	var n := what
+	if not ap.has_animation(n):
+		n = "yes" if what == "dance" else what
+	if not ap.has_animation(n):
+		n = QUATERNIUS_ANIMS.get(what, "")
+		if ap.has_animation(n) and what != "yes":
+			ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR
+	if ap.has_animation(n):
+		ap.play(n, 0.2)
+	return ap
+
+
 static func tinted_robot(id: String, scale_f: float) -> Node3D:
 	var r: Node3D = load("res://assets/models/quaternius/robot/Robot.fbx").instantiate()
 	r.scale = Vector3.ONE * scale_f
@@ -37,11 +77,9 @@ func _ready() -> void:
 	cs.shape = sh
 	cs.position.y = 0.6
 	add_child(cs)
-	_model = tinted_robot(robot_id, 0.13)
+	_model = make_robot(robot_id)
 	add_child(_model)
-	_anim = _model.find_child("AnimationPlayer", true, false)
-	_anim.get_animation("RobotArmature|Robot_Wave").loop_mode = Animation.LOOP_LINEAR
-	_anim.play("RobotArmature|Robot_Wave")
+	_anim = play_robot(_model, "wave")
 	# "Yardım!" balonu: sarı bir ünlem
 	var b := SphereMesh.new()
 	b.radius = 0.16
@@ -79,7 +117,7 @@ func _on_body(b: Node) -> void:
 	Fx.burst(global_position + Vector3.UP * 0.6, Color(1, 0.95, 0.6), 18, 3.5)
 	_bubble.queue_free()
 	_bubble = null
-	_anim.play("RobotArmature|Robot_Yes")
+	play_robot(_model, "yes")
 	var lvl := get_tree().current_scene
 	if lvl and lvl.has_method("on_robot_rescued"):
 		lvl.on_robot_rescued()

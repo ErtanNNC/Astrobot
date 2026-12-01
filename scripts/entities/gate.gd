@@ -16,6 +16,10 @@ func _ready() -> void:
 	cs.shape = b
 	cs.position.y = size.y / 2
 	add_child(cs)
+	var skin := BossSkin.fit("items/gate.glb", size + Vector3(0, 0, 0.1), Vector3.ZERO, BossSkin.FACE_PZ, true)
+	if skin:
+		add_child(skin)
+		return
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	add_child(AbilityModels.mesh_node(mesh, AbilityModels.mat(Color(0.95, 0.6, 0.2), 0.5), Vector3(0, size.y / 2, 0)))
