@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ceqgkmg6icsf3"
-path="res://.godot/imported/dikenli_ch3_Color_01a232fb-8af2-714c-8fcb-ac6f0f451145.jpg-0421e16f3de8ca6538a8a825d2ce9a57.ctex"
+path.s3tc="res://.godot/imported/dikenli_ch3_Color_01a232fb-8af2-714c-8fcb-ac6f0f451145.jpg-0421e16f3de8ca6538a8a825d2ce9a57.s3tc.ctex"
+path.etc2="res://.godot/imported/dikenli_ch3_Color_01a232fb-8af2-714c-8fcb-ac6f0f451145.jpg-0421e16f3de8ca6538a8a825d2ce9a57.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e93629e5dc3e2a6a599100edd9e6eb92"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/enemies/dikenli_ch3_Color_01a232fb-8af2-714c-8fcb-ac6f0f451145.jpg"
-dest_files=["res://.godot/imported/dikenli_ch3_Color_01a232fb-8af2-714c-8fcb-ac6f0f451145.jpg-0421e16f3de8ca6538a8a825d2ce9a57.ctex"]
+dest_files=["res://.godot/imported/dikenli_ch3_Color_01a232fb-8af2-714c-8fcb-ac6f0f451145.jpg-0421e16f3de8ca6538a8a825d2ce9a57.s3tc.ctex", "res://.godot/imported/dikenli_ch3_Color_01a232fb-8af2-714c-8fcb-ac6f0f451145.jpg-0421e16f3de8ca6538a8a825d2ce9a57.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

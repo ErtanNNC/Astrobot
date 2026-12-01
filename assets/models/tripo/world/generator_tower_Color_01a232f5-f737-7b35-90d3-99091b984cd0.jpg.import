@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6kvkwwskwfmy"
-path="res://.godot/imported/generator_tower_Color_01a232f5-f737-7b35-90d3-99091b984cd0.jpg-224538b7a530829512861e7e8b62b113.ctex"
+path.s3tc="res://.godot/imported/generator_tower_Color_01a232f5-f737-7b35-90d3-99091b984cd0.jpg-224538b7a530829512861e7e8b62b113.s3tc.ctex"
+path.etc2="res://.godot/imported/generator_tower_Color_01a232f5-f737-7b35-90d3-99091b984cd0.jpg-224538b7a530829512861e7e8b62b113.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bfd6a731899a3b50957f99c0ae4caf56"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/world/generator_tower_Color_01a232f5-f737-7b35-90d3-99091b984cd0.jpg"
-dest_files=["res://.godot/imported/generator_tower_Color_01a232f5-f737-7b35-90d3-99091b984cd0.jpg-224538b7a530829512861e7e8b62b113.ctex"]
+dest_files=["res://.godot/imported/generator_tower_Color_01a232f5-f737-7b35-90d3-99091b984cd0.jpg-224538b7a530829512861e7e8b62b113.s3tc.ctex", "res://.godot/imported/generator_tower_Color_01a232f5-f737-7b35-90d3-99091b984cd0.jpg-224538b7a530829512861e7e8b62b113.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=1024
+detect_3d/compress_to=0

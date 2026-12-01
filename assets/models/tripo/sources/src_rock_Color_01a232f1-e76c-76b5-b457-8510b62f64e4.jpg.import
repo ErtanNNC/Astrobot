@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qujlk4616t8p"
-path="res://.godot/imported/src_rock_Color_01a232f1-e76c-76b5-b457-8510b62f64e4.jpg-4ec0aae9f13840cd145b37f9380ad0f6.ctex"
+path.s3tc="res://.godot/imported/src_rock_Color_01a232f1-e76c-76b5-b457-8510b62f64e4.jpg-4ec0aae9f13840cd145b37f9380ad0f6.s3tc.ctex"
+path.etc2="res://.godot/imported/src_rock_Color_01a232f1-e76c-76b5-b457-8510b62f64e4.jpg-4ec0aae9f13840cd145b37f9380ad0f6.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4aaa93c7609b009867e91f9003c6a144"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/sources/src_rock_Color_01a232f1-e76c-76b5-b457-8510b62f64e4.jpg"
-dest_files=["res://.godot/imported/src_rock_Color_01a232f1-e76c-76b5-b457-8510b62f64e4.jpg-4ec0aae9f13840cd145b37f9380ad0f6.ctex"]
+dest_files=["res://.godot/imported/src_rock_Color_01a232f1-e76c-76b5-b457-8510b62f64e4.jpg-4ec0aae9f13840cd145b37f9380ad0f6.s3tc.ctex", "res://.godot/imported/src_rock_Color_01a232f1-e76c-76b5-b457-8510b62f64e4.jpg-4ec0aae9f13840cd145b37f9380ad0f6.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

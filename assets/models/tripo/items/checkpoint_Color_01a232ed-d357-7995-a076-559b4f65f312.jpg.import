@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsvrtdvlvdi28"
-path="res://.godot/imported/checkpoint_Color_01a232ed-d357-7995-a076-559b4f65f312.jpg-ef6005cadf0c295f72514c1ab8d7595a.ctex"
+path.s3tc="res://.godot/imported/checkpoint_Color_01a232ed-d357-7995-a076-559b4f65f312.jpg-ef6005cadf0c295f72514c1ab8d7595a.s3tc.ctex"
+path.etc2="res://.godot/imported/checkpoint_Color_01a232ed-d357-7995-a076-559b4f65f312.jpg-ef6005cadf0c295f72514c1ab8d7595a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "52ca1d7682452cebf241bbb9183e1f11"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/items/checkpoint_Color_01a232ed-d357-7995-a076-559b4f65f312.jpg"
-dest_files=["res://.godot/imported/checkpoint_Color_01a232ed-d357-7995-a076-559b4f65f312.jpg-ef6005cadf0c295f72514c1ab8d7595a.ctex"]
+dest_files=["res://.godot/imported/checkpoint_Color_01a232ed-d357-7995-a076-559b4f65f312.jpg-ef6005cadf0c295f72514c1ab8d7595a.s3tc.ctex", "res://.godot/imported/checkpoint_Color_01a232ed-d357-7995-a076-559b4f65f312.jpg-ef6005cadf0c295f72514c1ab8d7595a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

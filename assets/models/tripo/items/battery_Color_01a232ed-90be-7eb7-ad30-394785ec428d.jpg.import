@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwam2gkaqu577"
-path="res://.godot/imported/battery_Color_01a232ed-90be-7eb7-ad30-394785ec428d.jpg-20f1d692d29606a6a153955ea6737346.ctex"
+path.s3tc="res://.godot/imported/battery_Color_01a232ed-90be-7eb7-ad30-394785ec428d.jpg-20f1d692d29606a6a153955ea6737346.s3tc.ctex"
+path.etc2="res://.godot/imported/battery_Color_01a232ed-90be-7eb7-ad30-394785ec428d.jpg-20f1d692d29606a6a153955ea6737346.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4885c9330bdd95c7865b9cb79449b057"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/items/battery_Color_01a232ed-90be-7eb7-ad30-394785ec428d.jpg"
-dest_files=["res://.godot/imported/battery_Color_01a232ed-90be-7eb7-ad30-394785ec428d.jpg-20f1d692d29606a6a153955ea6737346.ctex"]
+dest_files=["res://.godot/imported/battery_Color_01a232ed-90be-7eb7-ad30-394785ec428d.jpg-20f1d692d29606a6a153955ea6737346.s3tc.ctex", "res://.godot/imported/battery_Color_01a232ed-90be-7eb7-ad30-394785ec428d.jpg-20f1d692d29606a6a153955ea6737346.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

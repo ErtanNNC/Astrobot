@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byxwnsp412qnq"
-path="res://.godot/imported/src_balloon_Color_01a232f1-e10d-75a3-9ad2-5a91e86d4768.jpg-3402c1aa97a27c171a149a2765162040.ctex"
+path.s3tc="res://.godot/imported/src_balloon_Color_01a232f1-e10d-75a3-9ad2-5a91e86d4768.jpg-3402c1aa97a27c171a149a2765162040.s3tc.ctex"
+path.etc2="res://.godot/imported/src_balloon_Color_01a232f1-e10d-75a3-9ad2-5a91e86d4768.jpg-3402c1aa97a27c171a149a2765162040.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9cc71424ff4c81f56b5ae14e5b72c195"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/sources/src_balloon_Color_01a232f1-e10d-75a3-9ad2-5a91e86d4768.jpg"
-dest_files=["res://.godot/imported/src_balloon_Color_01a232f1-e10d-75a3-9ad2-5a91e86d4768.jpg-3402c1aa97a27c171a149a2765162040.ctex"]
+dest_files=["res://.godot/imported/src_balloon_Color_01a232f1-e10d-75a3-9ad2-5a91e86d4768.jpg-3402c1aa97a27c171a149a2765162040.s3tc.ctex", "res://.godot/imported/src_balloon_Color_01a232f1-e10d-75a3-9ad2-5a91e86d4768.jpg-3402c1aa97a27c171a149a2765162040.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

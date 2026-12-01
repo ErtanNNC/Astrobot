@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsn52ael38a0v"
-path="res://.godot/imported/lost_robot_rig_Color_01a232ed-87e8-7c7b-9759-bd7c5cc4dd16.jpg-f7ffbb02f0a301bec02f4a02ca828609.ctex"
+path.s3tc="res://.godot/imported/lost_robot_rig_Color_01a232ed-87e8-7c7b-9759-bd7c5cc4dd16.jpg-f7ffbb02f0a301bec02f4a02ca828609.s3tc.ctex"
+path.etc2="res://.godot/imported/lost_robot_rig_Color_01a232ed-87e8-7c7b-9759-bd7c5cc4dd16.jpg-f7ffbb02f0a301bec02f4a02ca828609.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "14e9f99bf6ee8a2cb72773c972ce92cc"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/rigged/lost_robot_rig_Color_01a232ed-87e8-7c7b-9759-bd7c5cc4dd16.jpg"
-dest_files=["res://.godot/imported/lost_robot_rig_Color_01a232ed-87e8-7c7b-9759-bd7c5cc4dd16.jpg-f7ffbb02f0a301bec02f4a02ca828609.ctex"]
+dest_files=["res://.godot/imported/lost_robot_rig_Color_01a232ed-87e8-7c7b-9759-bd7c5cc4dd16.jpg-f7ffbb02f0a301bec02f4a02ca828609.s3tc.ctex", "res://.godot/imported/lost_robot_rig_Color_01a232ed-87e8-7c7b-9759-bd7c5cc4dd16.jpg-f7ffbb02f0a301bec02f4a02ca828609.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

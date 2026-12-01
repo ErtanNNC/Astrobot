@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2ak53sijmkqs"
-path="res://.godot/imported/atici_Color_01a232ea-a6a9-74ee-99cb-41210d9ddfc6.jpg-65fd31952f97c41f55b03ba1f7ea5841.ctex"
+path.s3tc="res://.godot/imported/atici_Color_01a232ea-a6a9-74ee-99cb-41210d9ddfc6.jpg-65fd31952f97c41f55b03ba1f7ea5841.s3tc.ctex"
+path.etc2="res://.godot/imported/atici_Color_01a232ea-a6a9-74ee-99cb-41210d9ddfc6.jpg-65fd31952f97c41f55b03ba1f7ea5841.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e1301c9fcf8eb9e0e4049bbaf3d5288e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/enemies/atici_Color_01a232ea-a6a9-74ee-99cb-41210d9ddfc6.jpg"
-dest_files=["res://.godot/imported/atici_Color_01a232ea-a6a9-74ee-99cb-41210d9ddfc6.jpg-65fd31952f97c41f55b03ba1f7ea5841.ctex"]
+dest_files=["res://.godot/imported/atici_Color_01a232ea-a6a9-74ee-99cb-41210d9ddfc6.jpg-65fd31952f97c41f55b03ba1f7ea5841.s3tc.ctex", "res://.godot/imported/atici_Color_01a232ea-a6a9-74ee-99cb-41210d9ddfc6.jpg-65fd31952f97c41f55b03ba1f7ea5841.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

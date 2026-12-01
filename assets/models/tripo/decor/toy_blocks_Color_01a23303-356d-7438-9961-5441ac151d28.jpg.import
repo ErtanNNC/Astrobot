@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ciu7gwoswffqq"
-path="res://.godot/imported/toy_blocks_Color_01a23303-356d-7438-9961-5441ac151d28.jpg-7bf564831d524d5c7579759f78015323.ctex"
+path.s3tc="res://.godot/imported/toy_blocks_Color_01a23303-356d-7438-9961-5441ac151d28.jpg-7bf564831d524d5c7579759f78015323.s3tc.ctex"
+path.etc2="res://.godot/imported/toy_blocks_Color_01a23303-356d-7438-9961-5441ac151d28.jpg-7bf564831d524d5c7579759f78015323.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7465f7dd7e6b7871c9ee6dc16e8c7ac6"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/decor/toy_blocks_Color_01a23303-356d-7438-9961-5441ac151d28.jpg"
-dest_files=["res://.godot/imported/toy_blocks_Color_01a23303-356d-7438-9961-5441ac151d28.jpg-7bf564831d524d5c7579759f78015323.ctex"]
+dest_files=["res://.godot/imported/toy_blocks_Color_01a23303-356d-7438-9961-5441ac151d28.jpg-7bf564831d524d5c7579759f78015323.s3tc.ctex", "res://.godot/imported/toy_blocks_Color_01a23303-356d-7438-9961-5441ac151d28.jpg-7bf564831d524d5c7579759f78015323.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

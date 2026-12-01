@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs84ont2jb4l1"
-path="res://.godot/imported/snowman_Color_01a23301-12c9-795a-8f98-79fcdb0b1b02.jpg-0b4bee726131e5e11f99b609e9f65893.ctex"
+path.s3tc="res://.godot/imported/snowman_Color_01a23301-12c9-795a-8f98-79fcdb0b1b02.jpg-0b4bee726131e5e11f99b609e9f65893.s3tc.ctex"
+path.etc2="res://.godot/imported/snowman_Color_01a23301-12c9-795a-8f98-79fcdb0b1b02.jpg-0b4bee726131e5e11f99b609e9f65893.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7fa01abe7e130adffa1e684834d0ff74"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/decor/snowman_Color_01a23301-12c9-795a-8f98-79fcdb0b1b02.jpg"
-dest_files=["res://.godot/imported/snowman_Color_01a23301-12c9-795a-8f98-79fcdb0b1b02.jpg-0b4bee726131e5e11f99b609e9f65893.ctex"]
+dest_files=["res://.godot/imported/snowman_Color_01a23301-12c9-795a-8f98-79fcdb0b1b02.jpg-0b4bee726131e5e11f99b609e9f65893.s3tc.ctex", "res://.godot/imported/snowman_Color_01a23301-12c9-795a-8f98-79fcdb0b1b02.jpg-0b4bee726131e5e11f99b609e9f65893.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

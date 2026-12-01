@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://butruihd863rg"
-path="res://.godot/imported/rusty_ship_Color_01a232f6-002c-7eab-9f4f-c87c44ebbb6b.jpg-de046674a9a72d1927f907198da85d12.ctex"
+path.s3tc="res://.godot/imported/rusty_ship_Color_01a232f6-002c-7eab-9f4f-c87c44ebbb6b.jpg-de046674a9a72d1927f907198da85d12.s3tc.ctex"
+path.etc2="res://.godot/imported/rusty_ship_Color_01a232f6-002c-7eab-9f4f-c87c44ebbb6b.jpg-de046674a9a72d1927f907198da85d12.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f1258934d118bf0b67826fa0c7e95f71"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/world/rusty_ship_Color_01a232f6-002c-7eab-9f4f-c87c44ebbb6b.jpg"
-dest_files=["res://.godot/imported/rusty_ship_Color_01a232f6-002c-7eab-9f4f-c87c44ebbb6b.jpg-de046674a9a72d1927f907198da85d12.ctex"]
+dest_files=["res://.godot/imported/rusty_ship_Color_01a232f6-002c-7eab-9f4f-c87c44ebbb6b.jpg-de046674a9a72d1927f907198da85d12.s3tc.ctex", "res://.godot/imported/rusty_ship_Color_01a232f6-002c-7eab-9f4f-c87c44ebbb6b.jpg-de046674a9a72d1927f907198da85d12.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=1024
+detect_3d/compress_to=0
