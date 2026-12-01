@@ -69,3 +69,51 @@ anchor	decor	01a23303-3260-711a-a11a-85d3b0bf8f88	çapa (B2)
 toy_blocks	decor	01a23303-356d-7438-9961-5441ac151d28	oyuncak blok yığını (B5)
 flower_bush	decor	01a23303-3870-73e9-9a43-d916310bf06b	çiçekli çalı (B1)
 gear_platform	platforms	01a23303-3b87-7b16-a856-d416db31d765	dişli platform
+src_magnet_v2	sources	01a23399-dd99-7a69-a2b4-5fb1d0c14a2e	Mıknatıs kaynağı (yeniden, U mıknatıs)
+platform_metal_v2	platforms	01a23399-e0ff-706d-803e-05f1b0961cb0	hareketli metal platform (yeniden, düz)
+golden_screw_v2	items	01a23399-e3fd-764e-9a96-28786c484913	altın vida (yeniden, yarıklı)
+vidabocek_ch5	enemies	01a23399-e88a-77fd-b553-f243cb5a9dca	Vidaböcek B5: kurmalı oyuncak böcek
+zipzip_ch5	enemies	01a23399-eba6-77b4-85fe-e14a1528d095	Zıpzıp B5: kutudan fırlayan oyuncak
+atici_ch5	enemies	01a23399-eebb-7b6c-ab3b-64a6dd0723ba	Atıcı B5: oyuncak uçak
+dikenli_ch5	enemies	01a23399-f1ae-7e8d-81f6-cd581eea3541	Dikenli B5: dikenli oyuncak top
+dikenli_ch2	enemies	01a23399-f4d9-77d3-b0e6-d726bb67a932	Dikenli B2: robot deniz kestanesi
+dikenli_ch4	enemies	01a2339a-89e2-771c-a817-57ec4c1a404b	Dikenli B4: şimşek dikenli top
+atici_ch3	enemies	01a2339a-8c8b-7367-8bfe-e0b31c752447	Atıcı B3: kar baykuşu drone
+platform_raft	platforms	01a2339d-643f-761e-bf0f-9ffa38da426e	sal platform (B2)
+platform_ice	platforms	01a2339d-89f3-7bbe-b24d-e0a12fd44463	buz kütlesi platform (B3)
+platform_toy	platforms	01a2339d-8d2d-70fd-a300-41cb43a1c367	oyuncak platform (B5)
+tile_grass	tiles	01a2339d-b426-766e-b3c0-108e0d09bf65	çimen zemin karosu (B1)
+tile_dock	tiles	01a2339d-b952-72e9-8d6c-891186480504	rıhtım zemin karosu (B2)
+tile_snow	tiles	01a2339d-bc38-71d6-a76b-0377ef66c52f	karlı zemin karosu (B3)
+tile_sky	tiles	01a2339d-f99e-78b0-a5d4-7a4775a59615	gök kalesi zemin karosu (B4)
+tile_toy	tiles	01a2339d-fc7c-794a-ab45-e974529e312e	oyuncak zemin karosu (B5)
+goal_gate	items	01a2339d-ff7e-7f30-8f45-e7ed6858da28	alan bitiş kemeri
+toolbox	decor	01a2339e-0283-7c41-8910-24aafad44b76	alet kutusu + dişliler (B1)
+buoy	decor	01a233a1-d09a-76a6-aa4e-58c1f76a3452	şamandıra + can simidi (B2)
+palm_tree	decor	01a233a1-fb31-7d80-9b4a-014a615eefc3	palmiye (B2)
+coral_rocks	decor	01a233a1-fde4-7a3d-8b4e-75e9af743bb5	mercanlı kıyı kayaları (B2)
+snowy_pine	decor	01a233a2-0094-7255-9714-57413284ec81	karlı çam (B3)
+frozen_rocks	decor	01a233a2-3631-728b-94cd-728e4f4ec4e3	karlı kayalar (B3)
+ice_lantern	decor	01a233a2-3940-73cd-8326-328d3da48aff	karlı sokak lambası (B3)
+sky_windmill	decor	01a233a2-3c4e-712b-8dc4-1659b28426a8	gök yel değirmeni (B4)
+balloon_bunch	decor	01a233a2-3f51-7c8d-a74e-8f02e407be75	bulutta balon demeti (B4)
+lollipop_tree	decor	01a233a2-9789-7172-8d18-8026f76bb216	lolipop ağaç (B5)
+toy_soldier	decor	01a233a2-9a93-7476-89a0-72ae9f47b7f5	oyuncak asker heykeli (B5)
+toy_train	decor	01a233a5-7dd2-71da-bd06-31fb64d8abf3	oyuncak tren (B5)
+spinning_top	decor	01a233a5-80a9-788d-a5ec-0e921ad6cd01	topaç (B5)
+cloud_bush	decor	01a233a5-836a-71bf-857c-2c81569623fd	bulut tutamı (B4)
+workbench	hub	01a233a5-867b-7eac-9708-07a4ef26ec24	çalışma tezgâhı (Atölye)
+hurdaci_ch2	enemies	01a233a5-fb0a-7ec0-ba58-a088d9fdfb2e	Hurda Goblin B2: korsan (T-poz)
+hurdaci_ch3	enemies	01a233a5-fe4f-773e-9350-6fac9dcb3841	Hurda Goblin B3: kar (T-poz)
+hurdaci_ch4	enemies	01a233a6-0172-7096-9ec7-01a76fcb7f9d	Hurda Goblin B4: fırtına (T-poz)
+hurdaci_ch5	enemies	01a233a6-046e-7a56-b258-5bf8320e23a8	Hurda Goblin B5: kurmalı oyuncak (T-poz)
+tile_volcano	tiles	01a233a6-5a24-75bb-beb5-2708e8b337e4	volkan taşı zemin karosu (B5)
+floating_island	world	01a233a6-5d35-7e88-8b64-aacf8b00c66b	uçan ada (uzak manzara)
+heart_battery	items	01a233a6-604b-72c7-a897-ddbfe0b60863	can/kalp pili
+map_table	hub	01a233a9-f7d3-7ba1-ac42-91d1b9c564a4	dünya haritası masası (Atölye)
+grass_tuft	decor	01a233a9-facc-7788-96ba-40211fe6c6b0	çimen tutamı
+flower_patch	decor	01a233a9-fe6d-77a3-af0a-cd7b2156cea8	çiçek öbeği
+hurdaci_ch2_rig	rigged	01a233a9-b9d7-79b7-8ff9-68e516045b36	Hurda Goblin B2 iskeleti (Mixamo)
+hurdaci_ch3_rig	rigged	01a233a9-bbbf-7a39-9556-bf4a3da7d0b5	Hurda Goblin B3 iskeleti (Mixamo)
+hurdaci_ch4_rig	rigged	01a233a9-bd84-71c1-a95a-89d827a31398	Hurda Goblin B4 iskeleti (Mixamo)
+hurdaci_ch5_rig	rigged	01a233a9-bf8a-7253-80d3-7796e0ce55d2	Hurda Goblin B5 iskeleti (Mixamo)

@@ -39,3 +39,20 @@ Tüm önizlemeler tek sayfada: [kutuphane.jpg](kutuphane.jpg). Ayrıntılı list
 **Telefon için:** çok sayıda görünen nesnelerin (pil, robot, goblin) ağı `gltf-transform weld` + `simplify` ile sadeleştirildi; pil gölge atmaz ve 60 m'den uzakta çizilmez (`BossSkin.cheap`). Görünüş kontrolü: `godot --path . tools/render/entity_shots.tscn` (pencereli) → `user://entity_shots/*.png`.
 
 **Bilinen kusurlar:** Mıknatıs kaynağı tek bacaklı bir kanca gibi çıktı; metal platform kova gibi duruyor; altın vidanın başında yarık yok. Gerekirse yeniden üretilebilir.
+
+## Yeni parti (2026-12-02, indirildi, henüz oyuna takılmadı)
+Önizleme: [kutuphane2.jpg](kutuphane2.jpg) (`tools/render/glb_grid.tscn` ile çizildi). 44 model + 4 iskelet, ~1180 kredi.
+Hepsi `export_presets.cfg` `exclude_filter` içinde; oyuna takarken ilgili deseni filtreden çıkar.
+
+| Klasör | Modeller | Takılacağı yer |
+|---|---|---|
+| `enemies/` | `vidabocek_ch5`, `zipzip_ch5`, `atici_ch5`, `dikenli_ch5`; `dikenli_ch2`, `dikenli_ch4`, `atici_ch3` | `enemy.gd` `TRIPO` tablosuna `chapter5` ve eksik bölüm satırları |
+| `rigged/` | `hurdaci_ch2..5_rig` + `_lite` (Mixamo, T-poz) | `enemy.gd` hurdaci: bölüme göre dosya; `hurdaci_run/idle` animasyonları aynı kemik adlarıyla oynar (gerekirse kalça yüksekliği ölçeği, bkz. `BipAlt`) |
+| `sources/`, `platforms/`, `items/` | `src_magnet_v2`, `platform_metal_v2`, `golden_screw_v2` | eski kusurlu modellerin yerine (`TRIPO_SOURCES` mıknatıs, `platforms.gd`, `golden_screw.gd`) |
+| `platforms/` | `platform_raft` (B2), `platform_ice` (B3), `platform_toy` (B5) | `platforms.gd` `_tripo_skin` bölüme göre |
+| `tiles/` | `tile_grass` (B1), `tile_dock` (B2), `tile_snow` (B3), `tile_sky` (B4), `tile_toy`, `tile_volcano` (B5) | 2x2x1 KayKit platform karolarının yerine (`stretch` ile kutuya sığdır) |
+| `items/` | `goal_gate` (bitiş kemeri), `heart_battery` (can) | alan sonu, can toplama |
+| `decor/` | B1 `toolbox`, `grass_tuft`, `flower_patch`; B2 `buoy`, `palm_tree`, `coral_rocks`; B3 `snowy_pine`, `frozen_rocks`, `ice_lantern`; B4 `sky_windmill`, `balloon_bunch`, `cloud_bush`; B5 `lollipop_tree`, `toy_soldier`, `toy_train`, `spinning_top` | `lvl.py` `TRIPO_DRESS` bölüme göre; çimen/çiçek Kenney `grass`/`flowers` yerine |
+| `hub/`, `world/` | `workbench`, `map_table`; `floating_island` | Atölye eşyaları; uzak manzara (`L.landmarks`) |
+
+`toy_train` uzun ray parçası yüzünden kutuda küçük kalıyor; yerleştirirken büyük boyut ver.
