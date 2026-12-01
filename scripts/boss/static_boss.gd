@@ -88,6 +88,21 @@ func _build() -> void:
 		p.radius = 0.2
 		p.height = 0.4
 		_cloud.add_child(AbilityModels.mesh_node(p, AbilityModels.mat(Color(0.15, 0.05, 0.25)), Vector3(sx, 0.4, 3.0)))
+	# Tripo görünüşü (varsa): yüzlü fırtına bulutu; bulut parçaları ve gözler gizlenir.
+	# Malzemeler _cloud_mats'a eklenir ki sakinleşince pembeye dönsün.
+	var skin := BossSkin.fit("static_cloud.glb", Vector3(8.5, 5.0, 7.5), Vector3(0, -2.8, 0), BossSkin.FACE_PZ)
+	if skin:
+		for n in _cloud.get_children():
+			(n as Node3D).visible = false
+		_cloud.add_child(skin)
+		for m in skin.find_children("*", "MeshInstance3D", true, false):
+			var mi := m as MeshInstance3D
+			for s in mi.mesh.get_surface_count():
+				var src := mi.get_active_material(s)
+				if src is BaseMaterial3D:
+					var mat := (src as BaseMaterial3D).duplicate() as BaseMaterial3D
+					mi.set_surface_override_material(s, mat)
+					_cloud_mats.append(mat)
 	# Kıvılcımlar
 	_sparks = CPUParticles3D.new()
 	_sparks.amount = 30

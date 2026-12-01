@@ -28,22 +28,31 @@ fi
 
 # 2) Godot, Android SDK yolunda adb/apksigner dosyalarını arıyor. Gerçek SDK yoksa
 #    boş yer tutucular oluştur (imzalamayı aşağıda kendimiz yapıyoruz).
-SETTINGS=$(ls "$HOME"/.config/godot/editor_settings-4.*.tres 2>/dev/null | tail -1 || true)
+#    Ayar klasörü: Linux ~/.config/godot, Windows (Git Bash) %APPDATA%/Godot
+CFG="$HOME/.config/godot"; WIN=""
+if [ -n "${APPDATA:-}" ] && command -v cygpath >/dev/null; then
+  CFG="$(cygpath -u "$APPDATA")/Godot"; WIN=1
+fi
+SETTINGS=$(ls "$CFG"/editor_settings-4.*.tres 2>/dev/null | tail -1 || true)
 if [ -z "$SETTINGS" ]; then
   "$GODOT" --headless --path . --quit >/dev/null 2>&1 || true
-  SETTINGS=$(ls "$HOME"/.config/godot/editor_settings-4.*.tres | tail -1)
+  SETTINGS=$(ls "$CFG"/editor_settings-4.*.tres | tail -1)
 fi
 SDK=$(grep -oP '^export/android/android_sdk_path = "\K[^"]*' "$SETTINGS" || true)
+if [ -n "$WIN" ] && [ -n "$SDK" ]; then SDK=$(cygpath -u "$(printf '%s' "$SDK" | tr -s '\\' '/')"); fi
 if [ -z "$SDK" ] || [ ! -d "$SDK/build-tools" ]; then
   SDK="$CACHE/placeholder-sdk"
   mkdir -p "$SDK/platform-tools" "$SDK/build-tools/35.0.0"
-  for f in "$SDK/platform-tools/adb" "$SDK/build-tools/35.0.0/apksigner"; do
+  # Windows'ta Godot adb.exe ve apksigner.bat arar
+  for f in "$SDK/platform-tools/adb" "$SDK/build-tools/35.0.0/apksigner" \
+           "$SDK/platform-tools/adb.exe" "$SDK/build-tools/35.0.0/apksigner.bat"; do
     printf '#!/bin/sh\nexit 1\n' > "$f"; chmod +x "$f"
   done
+  SDKW="$SDK"; [ -n "$WIN" ] && SDKW=$(cygpath -m "$SDK")
   if grep -q '^export/android/android_sdk_path' "$SETTINGS"; then
-    sed -i "s|^export/android/android_sdk_path = .*|export/android/android_sdk_path = \"$SDK\"|" "$SETTINGS"
+    sed -i "s|^export/android/android_sdk_path = .*|export/android/android_sdk_path = \"$SDKW\"|" "$SETTINGS"
   else
-    echo "export/android/android_sdk_path = \"$SDK\"" >> "$SETTINGS"
+    echo "export/android/android_sdk_path = \"$SDKW\"" >> "$SETTINGS"
   fi
 fi
 
@@ -69,9 +78,10 @@ rm -f build/Bip-unsigned.apk
 [ -f build/Bip-unsigned.apk ] || { echo "HATA: Godot APK üretemedi"; exit 1; }
 
 OUT="build/Bip-${NAME}.apk"
+JAR_CP="$APKSIG_JAR"; [ -n "$WIN" ] && JAR_CP=$(cygpath -w "$APKSIG_JAR")
 java -Dstdout.encoding=UTF-8 --add-exports java.base/sun.security.x509=ALL-UNNAMED \
      --add-exports java.base/sun.security.pkcs=ALL-UNNAMED \
      --add-exports java.base/sun.security.util=ALL-UNNAMED \
-     -cp "$APKSIG_JAR" tools/android/ApkSign.java "$KS" "$PASS" bip build/Bip-unsigned.apk "$OUT" 2>&1 | grep -v JAVA_TOOL_OPTIONS
+     -cp "$JAR_CP" tools/android/ApkSign.java "$KS" "$PASS" bip build/Bip-unsigned.apk "$OUT" 2>&1 | grep -v JAVA_TOOL_OPTIONS
 rm -f build/Bip-unsigned.apk
 echo "Hazır: $OUT  (versionCode=$CODE)"

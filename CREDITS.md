@@ -73,6 +73,17 @@ Ticari kullanım serbest, isim vermek zorunlu değil; modelin kendisi tek başı
 | `assets/models/pixabay/bip/*.fbx` (Bip'in modeli; Mixamo'da iskeletlenip animasyonlandı) | https://pixabay.com/3d-models/glb-robot-cute-robot-cartoon-robot-3347/ (geliştirici indirip yükledi) | Pixabay kullanıcısı | Pixabay Content License | 2026-11-19 |
 | `assets/models/pixabay/fish_mecha.glb` (Paslı Kaptan patronu) | https://pixabay.com/3d-models/fish-mecha-robot-alien-low-poly-77/ (geliştirici indirip yükledi) | Pixabay kullanıcısı | Pixabay Content License | 2026-11-19 |
 
+## Tripo Studio ile ürettiklerimiz (AI)
+Geliştiricinin ücretli Tripo Studio hesabında metinden üretildi (HD v3.1, 2K doku). Ücretli planda üretilen modellerin ticari kullanımı geliştiriciye aittir; güncel koşullar: https://www.tripo3d.ai/terms. Sıkıştırma (meshopt) `gltf-transform dequantize` ile açıldı, dokular 1024 px'e küçültüldü; ham dosyalar repoda değil. Mağaza yayınında AI ile üretilmiş içerik beyanı gerekiyorsa bunlar beyan edilmeli.
+
+| Dosya | Ne için | Tripo görev kimliği | Tarih |
+|---|---|---|---|
+| `assets/models/tripo/bosses/crane_cabin.glb` | Hurdacı Vinç'in kızgın gözlü kabini | 01a232b3-b087-7e26-ac31-39a50e45dae3 | 2026-12-01 |
+| `assets/models/tripo/bosses/static_cloud.glb` | Statik (mor fırtına bulutu) | 01a232b3-ccc4-7b5c-987f-dfde16e4da75 | 2026-12-01 |
+| `assets/models/tripo/bosses/snow_giant_head.glb` | Kardan Dev'in başı ve buz tacı | 01a232b3-f4d5-7e47-ae74-6a17da236efc | 2026-12-01 |
+| `assets/models/tripo/bosses/snow_giant_body.glb` | Kardan Dev'in gövdesi | 01a232bc-4277-7218-bdcb-e041b899f833 | 2026-12-01 |
+| `assets/models/tripo/bosses/crane_tower.glb` | Hurdacı Vinç'in kafes kulesi | 01a232ba-2282-7388-8426-685dd3260a5e | 2026-12-01 |
+
 ## Mixamo (Adobe)
 Bip'in animasyonları (Idle, Walking, Running, Jump, Falling Idle, Hanging Idle, Waving Gesture, Victory Idle) https://www.mixamo.com — Adobe'nin koşullarına göre oyunlarda ve ticari projelerde telifsiz kullanılabilir; animasyon dosyaları tek başına dağıtılamaz. Oyunun içinde kullanmak serbest.
 

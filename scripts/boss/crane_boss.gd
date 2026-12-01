@@ -59,6 +59,7 @@ func _build() -> void:
 	_body_mat = AbilityModels.mat(Color(0.95, 0.65, 0.15), 0.5)
 	var dark := AbilityModels.mat(Color(0.25, 0.27, 0.32), 0.6)
 	# Taban ve kule
+	var first_mesh := get_child_count()
 	var base := CylinderMesh.new()
 	base.radial_segments = 16
 	base.rings = 1
@@ -81,6 +82,13 @@ func _build() -> void:
 		var bar := BoxMesh.new()
 		bar.size = Vector3(2.3, 0.15, 2.3)
 		add_child(AbilityModels.mesh_node(bar, dark, Vector3(0, 0.8 + i * 1.5, 0), Vector3(0, 0, 0.6 if i % 2 == 0 else -0.6)))
+	# Tripo görünüşü (varsa): kafes kule + beton taban; kutular gizlenir, çarpışma kutusu aynı kalır
+	var tower_skin := BossSkin.fit("crane_tower.glb", Vector3(6.0, tower_height, 6.0), Vector3.ZERO, 0.0, true)
+	if tower_skin:
+		for i in range(first_mesh, get_child_count()):
+			if get_child(i) is MeshInstance3D:
+				(get_child(i) as MeshInstance3D).visible = false
+		add_child(tower_skin)
 	# Dönen bom + kabin
 	_boom = Node3D.new()
 	_boom.position.y = tower_height
@@ -97,11 +105,19 @@ func _build() -> void:
 	_boom.add_child(_cabin)
 	var cab := BoxMesh.new()
 	cab.size = Vector3(2.4, 2.0, 2.4)
-	_cabin.add_child(AbilityModels.mesh_node(cab, _body_mat, Vector3(0, 1.0, 0)))
+	var cab_mi := AbilityModels.mesh_node(cab, _body_mat, Vector3(0, 1.0, 0))
+	_cabin.add_child(cab_mi)
 	var win := BoxMesh.new()
 	win.size = Vector3(1.8, 0.8, 0.05)
 	var eye := AbilityModels.mat(Color(1.0, 0.3, 0.2), 0.3, 2.5)
-	_cabin.add_child(AbilityModels.mesh_node(win, eye, Vector3(0, 1.3, -1.22)))
+	var win_mi := AbilityModels.mesh_node(win, eye, Vector3(0, 1.3, -1.22))
+	_cabin.add_child(win_mi)
+	# Tripo görünüşü (varsa): yüzlü kabin; kutu ve pencere gizlenir, çarpışma aynı kalır
+	var skin := BossSkin.fit("crane_cabin.glb", Vector3(3.0, 2.0, 3.0), Vector3.ZERO, BossSkin.FACE_NZ)
+	if skin:
+		_cabin.add_child(skin)
+		cab_mi.visible = false
+		win_mi.visible = false
 	# Kabin çatısı: katı zemin (Bip üstüne iner)
 	var roof := StaticBody3D.new()
 	_cabin.add_child(roof)
@@ -264,6 +280,7 @@ func _hit() -> void:
 	lm.emission_energy_multiplier = 0.0
 	lm.albedo_color = Color(0.2, 0.2, 0.2)
 	var tw := create_tween()
+	BossSkin.flash(self)
 	tw.tween_property(_body_mat, "albedo_color", Color(1, 1, 1), 0.06)
 	tw.tween_property(_body_mat, "albedo_color", Color(0.95, 0.65, 0.15), 0.3)
 	tw.parallel().tween_property(self, "rotation:z", 0.06, 0.1)

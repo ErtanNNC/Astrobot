@@ -81,6 +81,13 @@ func _build() -> void:
 		_sphere(0.08, eye, Vector3(sx, 0.38, 1.42), _head)
 	for i in 3:
 		_sphere(0.22, coal, Vector3(0, 5.4 + i * 0.75, 1.75 - absf(i - 1) * 0.15), _body_root)
+	# Tripo görünüşü (varsa): üst üste iki kar topu + kömür düğmeler; küreler gizlenir, çarpışma aynı
+	var body_skin := BossSkin.fit("snow_giant_body.glb", Vector3(6.8, 8.3, 6.8), Vector3(0, -0.2, 0), BossSkin.FACE_PZ)
+	if body_skin:
+		for n in _body_root.get_children():
+			if n is MeshInstance3D:
+				(n as MeshInstance3D).visible = false
+		_body_root.add_child(body_skin)
 	# Havuç burun
 	var nose := CylinderMesh.new()
 	nose.radial_segments = 16
@@ -101,6 +108,12 @@ func _build() -> void:
 		spike.height = 0.8
 		spike.radial_segments = 5
 		_head.add_child(AbilityModels.mesh_node(spike, crown_m, Vector3(cos(a) * 0.95, 1.3, sin(a) * 0.95), Vector3(sin(a) * 0.3, 0, -cos(a) * 0.3)))
+	# Tripo görünüşü (varsa): yüzlü kar başı + buz taç; basit şekiller gizlenir
+	var skin := BossSkin.fit("snow_giant_head.glb", Vector3(3.4, 3.7, 3.4), Vector3(0, -HEAD_R, 0), BossSkin.FACE_PZ)
+	if skin:
+		for n in _head.get_children():
+			(n as Node3D).visible = false
+		_head.add_child(skin)
 	# Can ışıkları (taçta 3 parlayan kristal)
 	for i in 3:
 		var lm := AbilityModels.mat(Color(0.4, 0.95, 1.0), 0.2, 3.0)
@@ -233,6 +246,7 @@ func _hit() -> void:
 	lm.emission_energy_multiplier = 0.0
 	lm.albedo_color = Color(0.2, 0.25, 0.3)
 	var tw := create_tween()
+	BossSkin.flash(_body_root, Color(0.6, 0.85, 1.0, 0.7))
 	tw.tween_property(_snow_mat, "albedo_color", Color(0.6, 0.85, 1.0), 0.06)
 	tw.tween_property(_snow_mat, "albedo_color", Color(0.96, 0.98, 1.0), 0.35)
 	tw.parallel().tween_property(_body_root, "scale", Vector3(1.06, 0.94, 1.06), 0.1)
