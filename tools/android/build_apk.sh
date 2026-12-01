@@ -55,6 +55,18 @@ if [ -z "$SDK" ] || [ ! -d "$SDK/build-tools" ]; then
     echo "export/android/android_sdk_path = \"$SDKW\"" >> "$SETTINGS"
   fi
 fi
+# Godot Android dışa aktarımı geçerli bir Java SDK yolu ister; boşsa kurulu java'dan bul
+if ! grep -q '^export/android/java_sdk_path = "..*"' "$SETTINGS"; then
+  JH=$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^ *java.home = //p' | tr -d '\r')
+  if [ -n "$JH" ]; then
+    [ -n "$WIN" ] && JH=$(cygpath -m "$JH")
+    if grep -q '^export/android/java_sdk_path' "$SETTINGS"; then
+      sed -i "s|^export/android/java_sdk_path = .*|export/android/java_sdk_path = \"$JH\"|" "$SETTINGS"
+    else
+      echo "export/android/java_sdk_path = \"$JH\"" >> "$SETTINGS"
+    fi
+  fi
+fi
 
 # 3) Sürüm: kod = commit sayısı (her commit'te büyür), ad = 0.<kilometre taşı>.<kod>
 CODE=$(git rev-list --count HEAD)
