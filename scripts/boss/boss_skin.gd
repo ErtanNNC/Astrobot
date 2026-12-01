@@ -99,6 +99,7 @@ static func cheap(root: Node, far := 0.0) -> void:
 
 
 static var _anim_cache := {}
+static var _src_hips := {}   ## animasyon dosyası → kaynak iskeletin kalça dinlenme yüksekliği
 
 
 ## İskeletli (Mixamo düzeni) Tripo karakteri: `fit` gibi yerleştirir, `anims` sözlüğündeki
@@ -117,7 +118,7 @@ static func rigged(file: String, anims: Dictionary, size: Vector3, bottom := Vec
 		if a:
 			var c := a.duplicate() as Animation
 			c.loop_mode = Animation.LOOP_NONE if String(k).to_lower().contains("hurt") else Animation.LOOP_LINEAR
-			_fit_hips(c, skel as Skeleton3D)
+			_fit_hips(c, skel as Skeleton3D, _src_hips.get(String(anims[k]), 0.0))
 			lib.add_animation(k, c)
 	var ap := AnimationPlayer.new()
 	ap.name = "AnimationPlayer"
@@ -127,22 +128,34 @@ static func rigged(file: String, anims: Dictionary, size: Vector3, bottom := Vec
 	return h
 
 
-## Başka bir iskeletten gelen animasyonun kalça konumunu bu iskeletin kalça yüksekliğine ölçekler
-## (aynı Mixamo kemik adları, farklı boy: ör. Hurda Goblin animasyonları bölüm goblinlerinde).
-static func _fit_hips(a: Animation, skel: Skeleton3D) -> void:
+## Başka bir iskeletten gelen animasyonun kalça konumunu bu iskeletin boyuna ölçekler: hedef iskeletin
+## kalça dinlenme yüksekliği / animasyon dosyasındaki kaynak iskeletinki (aynı Mixamo kemik adları, farklı boy:
+## ör. Hurda Goblin animasyonları bölüm goblinlerinde). Kendi iskeletinde oran 1'dir, hiçbir şey değişmez.
+static func _fit_hips(a: Animation, skel: Skeleton3D, src_rest_y: float) -> void:
+	if src_rest_y <= 1e-5:
+		return
 	for t in a.get_track_count():
 		if a.track_get_type(t) != Animation.TYPE_POSITION_3D or a.track_get_key_count(t) == 0:
 			continue
 		var bone := skel.find_bone(String(a.track_get_path(t).get_concatenated_subnames()))
 		if bone < 0 or not skel.get_bone_name(bone).ends_with("Hips"):
 			continue
-		var first: Vector3 = a.track_get_key_value(t, 0)
-		var rest_y := skel.get_bone_rest(bone).origin.y
-		if absf(first.y) < 1e-5 or absf(rest_y / first.y - 1.0) < 0.03:
+		var r := skel.get_bone_rest(bone).origin.y / src_rest_y
+		if absf(r - 1.0) < 0.03:
 			continue
-		var r := rest_y / first.y
 		for i in a.track_get_key_count(t):
 			a.track_set_key_value(t, i, a.track_get_key_value(t, i) * r)
+
+
+## Animasyon dosyasındaki kaynak iskeletin kalça dinlenme yüksekliği (yoksa 0).
+static func _hips_rest(root: Node) -> float:
+	var sk := root.find_child("Skeleton3D", true, false) as Skeleton3D
+	if sk == null:
+		return 0.0
+	for b in sk.get_bone_count():
+		if sk.get_bone_name(b).ends_with("Hips"):
+			return sk.get_bone_rest(b).origin.y
+	return 0.0
 
 
 static func _clip(file: String) -> Animation:
@@ -162,6 +175,7 @@ static func _clip(file: String) -> Animation:
 					for i in out.track_get_key_count(t):
 						var v: Vector3 = out.track_get_key_value(t, i)
 						out.track_set_key_value(t, i, Vector3(first.x, v.y, first.z))
+		_src_hips[file] = _hips_rest(src)
 		src.free()
 	_anim_cache[file] = out
 	return out

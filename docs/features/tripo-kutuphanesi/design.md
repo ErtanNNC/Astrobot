@@ -46,13 +46,13 @@ Tüm önizlemeler tek sayfada: [kutuphane.jpg](kutuphane.jpg). Ayrıntılı list
 | Klasör | Modeller | Oyunda nerede |
 |---|---|---|
 | `enemies/` | `*_ch5` (dört düşman), `dikenli_ch2`, `dikenli_ch4`, `atici_ch3` | `enemy.gd` `TRIPO` tablosu (her bölümün kendi çeşidi) |
-| `rigged/` | `hurdaci_ch2..5_rig_lite` (~4,2 bin üçgen) | `enemy.gd` `HURDACI_RIG`; Hurda Goblin animasyonları ortak, kalça yüksekliği `BossSkin._fit_hips` ile iskelete uyarlanır |
+| `rigged/` | `hurdaci_ch2..5_rig_lite` (~4,2 bin üçgen) | `enemy.gd` `HURDACI_RIG`; Hurda Goblin animasyonları ortak; kalça izi hedef/kaynak iskeletin kalça dinlenme yüksekliği oranıyla ölçeklenir (`BossSkin._fit_hips`, kendi iskeletinde oran 1) |
 | `sources/`, `items/` | `src_magnet_v2`, `golden_screw_v2` | Mıknatıs kaynağı (`TRIPO_SOURCES`), altın vida |
 | `platforms/` | `platform_metal_v2`, `platform_raft`, `platform_ice`, `platform_toy` | `platforms.gd` `_tripo_skin`: metal (Mıknatıs) olanlar metal platform, diğerleri bölüme göre (`CHAPTER_PLATFORM`) |
-| `tiles/` | `tile_dock` (B2), `tile_snow` (B3), `tile_sky` (B4), `tile_volcano` (Volkan Adası); ~500–1000 üçgene sadeleştirildi | `lvl.py` `_tripo_tile`: KayKit 2 m karoların yerine. B1 ve B5'in renkli KayKit karoları kaldı |
-| `decor/` | `grass_tuft`, `flower_patch` (~600 üçgen) | `lvl.py` `TRIPO_PLANTS`: Kenney çimen/çiçeklerin yerine (her bölümde) |
+| `tiles/` | `tile_dock` (B2), `tile_sky` (B4), `tile_volcano` (Volkan Adası); ~500–1000 üçgene sadeleştirildi | `lvl.py` `_tripo_tile`: KayKit 2 m karoların yerine. B1 ve B5'in renkli KayKit karoları kaldı |
+| `decor/` | `grass_tuft`, `flower_patch` (~600 üçgen) | `lvl.py` `TRIPO_PLANTS`: Kenney çimen/çiçeklerin yerine (her bölümde); gölge atmaz (`kit_batch.gd` `GROUND_COVER`) |
 | `decor/` | liman, kar, gök ve oyuncak süsleri | `lvl.py` `TRIPO_DRESS` (temaya göre, her tema kendi bölümünde) |
 | `items/` | `goal_gate`, `heart_battery` | alan çıkışı (`area_exit.gd`); kalp: Bip'in canı eksikken kırılan sandıktan düşer, bir can verir (`heart_pickup.gd`) |
 | `hub/`, `world/` | `workbench`, `map_table`; `floating_island` | Atölye (`hub.py`); uzak manzara (`L.landmarks`) |
 
-**Kullanılmayanlar** (APK dışında): `tile_grass` ve `tile_toy` (oyunda KayKit karolarından kötü göründü), düz goblin modelleri ve tam çözünürlüklü goblin iskeletleri, eski altın vida.
+**Kullanılmayanlar** (APK dışında): `tile_grass` ve `tile_toy` (oyunda KayKit karolarından kötü göründü), `tile_snow` (Bölüm 3'te renkli karo yok), düz goblin modelleri ve tam çözünürlüklü goblin iskeletleri, eski altın vida.

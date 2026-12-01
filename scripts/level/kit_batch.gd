@@ -32,8 +32,8 @@ func _ready() -> void:
 			var mmi := MultiMeshInstance3D.new()
 			mmi.multimesh = mm
 			mmi.material_override = _top_material(theme) if TOPS.has(theme) else _matte(part[0], file)
-			if TOPS.has(theme):
-				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # gölgeyi alttaki gövde düşürür
+			if TOPS.has(theme) or GROUND_COVER.any(func(g: String) -> bool: return g in file):
+				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # gölgeyi alttaki gövde düşürür; çimen/çiçek telefonda ucuz kalsın
 			add_child(mmi)
 	_build_colliders(groups)
 
@@ -90,6 +90,9 @@ static func _collect(n: Node, xf: Transform3D, out: Array, is_root: bool) -> voi
 
 
 static var _mat_cache := {}
+
+## Gölge atmayan yer örtüsü (çok sayıda kopya; dosya yolunda geçen parça)
+const GROUND_COVER := ["grass_tuft", "flower_patch", "kenney/platformer/grass", "kenney/platformer/flowers", "kenney/platformer/plant"]
 
 ## Doğal zemin temaları: [üst doku, renk A, renk B, saçak rengi, saçak derinliği (m), dalga 0..1, doku karışımı, doku boyu (m)]
 ## Oyuncak renkli bloklar (sarı, kırmızı, mavi, yeşil) burada yok: KayKit karosu olarak kalır.
