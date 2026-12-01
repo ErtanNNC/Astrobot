@@ -53,7 +53,7 @@ func _on_body(b: Node) -> void:
 	Sfx.play("core")
 	Haptics.vibrate(200)
 	b.controls_enabled = false
-	var anim: AnimationPlayer = b.get_node("Visual/Model/AnimationPlayer")
+	var anim: AnimationPlayer = b.get_node("Visual").anim
 	anim.play("RobotArmature|Robot_ThumbsUp", 0.2)
 	var tw := create_tween()
 	tw.tween_property(_model, "position:y", 3.0, 1.0).set_trans(Tween.TRANS_BACK)

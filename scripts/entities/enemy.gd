@@ -60,6 +60,8 @@ var _shot_timer := 2.0
 var _aiming := 0.0
 var _bob: Node3D        ## Tripo modelleri animasyonsuz: yürürken sallanma/zıplama bu düğümle
 var _bob_t := 0.0
+var _death := "pop"     ## "stomp" (ezildi: yassılır), "spin" (vuruldu: dönerek fırlar), "pop"
+var _gloat := 0.0       ## Bip'e vurunca sevinç zıplaması (s)
 
 const HOVER_HEIGHT := 1.3        ## m (atıcı)
 const SHOT_RANGE := 13.0         ## m
@@ -176,7 +178,17 @@ func _tripo_model() -> Node3D:
 
 ## Animasyonsuz Tripo modellerine canlılık: yürürken paytak sallanma, zıplarken esneme, uçarken süzülme.
 func _animate_bob(delta: float) -> void:
-	if _bob == null or _anim != null:
+	if _bob == null:
+		return
+	if _gloat > 0.0:
+		# Bip'e vurdu: sevinçle iki kez zıplar ve kendi çevresinde döner
+		_gloat -= delta
+		var g := 1.0 - _gloat / 0.5
+		_bob.position.y = absf(sin(g * TAU)) * 0.35
+		_bob.rotation.y = g * TAU
+		return
+	_bob.rotation.y = 0.0
+	if _anim != null:
 		return
 	_bob_t += delta
 	var hv := Vector2(velocity.x, velocity.z).length()
@@ -196,6 +208,16 @@ func _animate_bob(delta: float) -> void:
 			var f := clampf(hv / maxf(speed, 0.1), 0.0, 1.0)
 			_bob.position.y = absf(sin(_bob_t * 10.0)) * 0.07 * f
 			_bob.rotation.z = sin(_bob_t * 10.0) * 0.1 * f
+
+
+## Dönerken küçük bir sıçrama ve şaşırma (Tripo modelleri).
+func _turn_hop() -> void:
+	if _bob == null or _gloat > 0.0:
+		return
+	var tw := create_tween()
+	tw.tween_property(_bob, "scale", Vector3(1.15, 0.8, 1.15), 0.06)
+	tw.tween_property(_bob, "scale", Vector3(0.9, 1.15, 0.9), 0.08)
+	tw.tween_property(_bob, "scale", Vector3.ONE, 0.15).set_trans(Tween.TRANS_BACK)
 
 
 func _chapter_skin() -> String:
@@ -251,6 +273,7 @@ func _physics_process(delta: float) -> void:
 			var off := (global_position - _home).dot(_axis)
 			if (off > patrol and _dir > 0) or (off < -patrol and _dir < 0) or is_on_wall() or (is_on_floor() and not _ground_ahead()):
 				_dir = -_dir
+				_turn_hop()
 			var v := _axis * _dir * speed
 			velocity.x = v.x
 			velocity.z = v.z
@@ -362,6 +385,12 @@ func freeze(t: float) -> void:
 func _unfreeze() -> void:
 	if _anim:
 		_anim.play()
+	if _bob:
+		# Buzdan çıkınca silkinir
+		var tw := create_tween()
+		for i in 4:
+			tw.tween_property(_bob, "rotation:z", 0.25 * (1 if i % 2 == 0 else -1), 0.05)
+		tw.tween_property(_bob, "rotation:z", 0.0, 0.05)
 	if _ice:
 		_ice.queue_free()
 		_ice = null
@@ -378,11 +407,13 @@ func _on_touch(b: Node) -> void:
 	if kind == "dikenli" and not bip.pounding and bip.global_position.y > global_position.y + 0.55:
 		# Dikenlerin üstüne basılmaz: Bip sekip hasar alır (Kaya çakılması dikenleri ezer)
 		bip.take_hit(global_position + Vector3.DOWN)
+		_gloat = 0.5
 		return
 	if bip.pounding or (bip.global_position.y > global_position.y + 0.55 and bip.velocity.y < 1.0):
 		on_stomp(bip)
 	else:
 		bip.take_hit(global_position)
+		_gloat = 0.5
 
 
 func on_stomp(bip: Node) -> void:
@@ -394,10 +425,12 @@ func on_stomp(bip: Node) -> void:
 		return
 	if bip.has_method("bounce"):
 		bip.bounce(11.0)
+	_death = "stomp"
 	die()
 
 
 func on_pound(_bip: Node) -> void:
+	_death = "stomp"
 	die()
 
 
@@ -405,6 +438,7 @@ func on_pound(_bip: Node) -> void:
 func on_spin(_bip: Node) -> void:
 	if _dead or _frozen > 0.0:
 		return
+	_death = "spin"
 	die()
 
 
@@ -424,7 +458,29 @@ func die() -> void:
 	if cam and cam.has_method("shake"):
 		cam.shake(0.15)
 	Battery.burst(get_parent(), global_position, batteries, String(name))
+	BossSkin.flash(_model, Color(1, 1, 1, 0.85), 0.3)
 	var tw := create_tween()
-	tw.tween_property(_model, "scale", _model.scale * Vector3(1.5, 0.2, 1.5), 0.1)
-	tw.tween_property(_model, "scale", Vector3.ZERO, 0.25)
-	tw.tween_callback(queue_free)
+	if _death == "spin":
+		# Vuruşla fırlar: dönerek yükselir, küçülerek kaybolur
+		var away := Vector3.ZERO
+		var b := get_tree().get_first_node_in_group("player") as Node3D
+		if b:
+			away = global_position - b.global_position
+			away.y = 0.0
+			away = away.normalized() * 2.2
+		tw.set_parallel(true)
+		tw.tween_property(_model, "position", _model.position + away + Vector3.UP * 1.6, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_property(_model, "rotation:y", _model.rotation.y + TAU * 2.0, 0.45)
+		tw.tween_property(_model, "rotation:z", 1.2, 0.45)
+		tw.tween_property(_model, "scale", Vector3.ZERO, 0.25).set_delay(0.3)
+		tw.chain().tween_callback(queue_free)
+	elif _death == "stomp":
+		# Ezildi: yamyassı olur, bir an bekler, sonra söner
+		tw.tween_property(_model, "scale", _model.scale * Vector3(1.6, 0.12, 1.6), 0.08)
+		tw.tween_interval(0.25)
+		tw.tween_property(_model, "scale", Vector3.ZERO, 0.18)
+		tw.tween_callback(queue_free)
+	else:
+		tw.tween_property(_model, "scale", _model.scale * Vector3(1.5, 0.2, 1.5), 0.1)
+		tw.tween_property(_model, "scale", Vector3.ZERO, 0.25)
+		tw.tween_callback(queue_free)

@@ -61,3 +61,14 @@ Sayılar telefonda denenmedi [ASSUMPTION]; zor gelirse `BossPatterns.EVERY` büy
 
 ## Testler
 `tests/ch2_test.gd`: Atıcı mermi yollar; Dikenli'ye basınca can gider ve düşman ölmez; Vuruş Dikenli'yi yener.
+
+## Görünüş ve hareketler (2026-12-01)
+- Görünüşler Tripo Studio modelleri, bölüme göre (`enemy.gd` `TRIPO`); Hurda Goblin iskeletli (koşu/bekleme).
+- Animasyonsuz modeller koddan canlandırılır (`_animate_bob`): yürürken paytak sallanma, Zıpzıp'ta esneme, Atıcı'da süzülme.
+- **Yön değiştirirken** küçük sıçrama (`_turn_hop`); **Bip'e vurunca** 0,5 sn sevinç zıplaması ve kendi çevresinde dönme (`_gloat`); **buzdan çıkınca** silkinme.
+- **Ölüm:** üstüne zıplanınca/çakılınca yamyassı olup söner; dönme saldırısıyla vurulunca dönerek Bip'in tersine fırlar ve küçülerek kaybolur; her ikisinde kısa beyaz parlama (`BossSkin.flash`).
+
+## Patron giriş sahnesi (2026-12-01)
+- Dövüş tetiklenince (`area.start_boss`) önce 2,8 sn'lik yakın çekim: siyah sinema şeritleri, patronun yüzüne yavaş yaklaşan kamera, altta patronun adı. Bip bu sürede hareket etmez; zıplama/yetenek tuşu (0,6 sn sonra) sahneyi geçer.
+- Her kayıtta patron başına bir kez (`seen_cutscenes` "boss_intro_<alan>"); yeniden denemede doğrudan dövüş. Başsız testlerde atlanır.
+- Odak: vinç kabini (önünden), Kardan Dev başı, Statik bulutu, Kaptan gövdesinin üstü. Uzaklık `area.BOSS_INTRO_DIST`.

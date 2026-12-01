@@ -89,8 +89,10 @@ static func _stage(sv: SubViewport, sk: Dictionary, open: bool) -> void:
 	var cp := Vector3(0, 0.8, 2.95)
 	cam.transform = Transform3D(Basis.looking_at(Vector3(0, 0.66, 0) - cp), cp)   # ağaçta değilken look_at çalışmaz
 	root.add_child(cam)
-	var m: Node3D = load(MODEL).instantiate()
-	m.scale = Vector3.ONE * 120.0
+	var alt: Node3D = BipAlt.make({"idle": "idle", "wave": "wave"}) if sk.has("model") else null
+	var m: Node3D = alt if alt else load(MODEL).instantiate()
+	if alt == null:
+		m.scale = Vector3.ONE * 120.0
 	root.add_child(m)
 	for mi in m.find_children("*", "MeshInstance3D", true, false):
 		var mesh_i := mi as MeshInstance3D
@@ -107,14 +109,14 @@ static func _stage(sv: SubViewport, sk: Dictionary, open: bool) -> void:
 			sm.set_shader_parameter("tint", Color.WHITE if open else Color(0.35, 0.35, 0.42))
 			sm.set_shader_parameter("glow", Vector3(1.0, 0.8, 0.3) * float(sk.get("glow", 0.0)) if open else Vector3.ZERO)
 			mesh_i.set_surface_override_material(i, sm)
-	var ap := m.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	var ap := m.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap:
-		for lib in ap.get_animation_library_list():
-			ap.remove_animation_library(lib)
-		var src: AnimationLibrary = load(ANIMS)
-		ap.add_animation_library("", src)
+		if alt == null:
+			for lib in ap.get_animation_library_list():
+				ap.remove_animation_library(lib)
+			ap.add_animation_library("", load(ANIMS))
 		var a := "wave" if open and Settings.skin == sk["id"] else "idle"
-		src.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
+		ap.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
 		ap.play(a)
 		ap.seek(randf() * 1.0, true)
 	m.rotation.y = 0.35

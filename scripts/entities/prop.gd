@@ -228,14 +228,19 @@ func _ready() -> void:
 				mdl.scale = Vector3.ONE * size
 				add_child(mdl)
 		"storm":
-			# Statik: mor kıvılcımlı bulut (Quaternius Cloud, mora boyanmış)
-			var c: Node3D = load("res://assets/models/quaternius/platformer/Cloud_2.gltf").instantiate()
-			c.scale = Vector3.ONE * size
-			add_child(c)
-			for m in c.find_children("*", "MeshInstance3D", true, false):
-				var mi := m as MeshInstance3D
-				for i in mi.mesh.get_surface_count():
-					mi.set_surface_override_material(i, AbilityModels.mat(Color(0.55, 0.35, 0.85), 0.6, 0.4))
+			# Statik: patron dövüşündeki Tripo bulutu (yüzlü, mavi gözlü); yoksa mora boyanmış Quaternius Cloud.
+			# Yüzü hep kameraya döner (_process).
+			_part = BossSkin.fit("static_cloud.glb", Vector3(2.8, 1.7, 2.5) * size, Vector3(0, -0.85 * size, 0))
+			if _part:
+				add_child(_part)
+			else:
+				var c: Node3D = load("res://assets/models/quaternius/platformer/Cloud_2.gltf").instantiate()
+				c.scale = Vector3.ONE * size
+				add_child(c)
+				for m in c.find_children("*", "MeshInstance3D", true, false):
+					var mi := m as MeshInstance3D
+					for i in mi.mesh.get_surface_count():
+						mi.set_surface_override_material(i, AbilityModels.mat(Color(0.55, 0.35, 0.85), 0.6, 0.4))
 			var p := CPUParticles3D.new()
 			p.amount = 16
 			p.lifetime = 0.6
@@ -273,6 +278,10 @@ func _process(delta: float) -> void:
 		return
 	if kind == "storm":
 		position.y += sin(_t * 0.8) * delta * 0.4
+		var cam3 := get_viewport().get_camera_3d()
+		if _part and cam3:
+			var to := cam3.global_position - global_position
+			_part.rotation.y = lerp_angle(_part.rotation.y, atan2(to.x, to.z), 3.0 * delta)
 		rotation.z = sin(_t * 0.6) * 0.05
 
 

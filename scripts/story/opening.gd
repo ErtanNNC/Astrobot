@@ -260,8 +260,7 @@ func _build_workshop() -> void:
 	st.set_script(prop)
 	st.kind = "station"
 	add_child(st)
-	_bip_model = load("res://assets/models/quaternius/robot/Robot.fbx").instantiate()
-	_bip_model.scale = Vector3.ONE * 0.2
+	_bip_model = BipAlt.story_bip()
 	_bip_model.position = Vector3(0, 0.35, 0)
 	add_child(_bip_model)
 	var ap: AnimationPlayer = _bip_model.find_child("AnimationPlayer", true, false)

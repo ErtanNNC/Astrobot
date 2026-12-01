@@ -280,6 +280,7 @@ class Level:
         self.use_kit = kit
         self.kit_items = []
         self.kit_rng = random.Random(seed * 7 + 3)   # ayrı üreteç: eski süs yerleşimi değişmesin
+        self.dress_rng = random.Random(seed * 13 + 5)   # Tripo kenar süsleri için ayrı üreteç (eski yerleşim aynı kalır)
         self.area_id, self.title, self.out = area_id, title, out
         self.sky, self.music, self.kill, self.safe, self.water = sky, music, kill_height, safe, water
         self.start_ability = start_ability
@@ -333,6 +334,7 @@ class Level:
             self.grounds.append((cx, cz, sx, sz, top) if abs(math.sin(ry)) < 0.5 else (cx, cz, sz, sx, top))
         if abs(math.sin(ry * 2)) < 1e-6:
             self._edge_dress(cx, top, cz, sx, sz, theme)
+            self._tripo_dress(cx, top, cz, sx, sz, theme)
         if self.use_kit and theme in KIT_COLOR and abs(math.sin(ry * 2)) < 1e-6 and sx * sz <= 1200:   # uzaktaki dev zeminler karosuz
             if abs(math.sin(ry)) > 0.5:
                 self._kit_tiles(cx, top, cz, sz, sx, KIT_COLOR[theme], theme)
@@ -395,6 +397,34 @@ class Level:
                 self.model(m, x, top - 0.9, z, self.kit_rng.uniform(0, math.tau), sc, solid=False)
             else:
                 self.model(m, x, top, z, self.kit_rng.uniform(0, math.tau), sc, solid=False)
+
+    # Tema → Tripo Studio süsleri (çarpışmasız, zeminin kenar şeridinde, seyrek). (yol, en küçük, en büyük yükseklik m)
+    TRIPO_DRESS = {
+        "grass": (("tripo/decor/flower_bush.glb", 0.8, 1.2),),
+        "grass2": (("tripo/decor/flower_bush.glb", 0.8, 1.2),),
+        "sand": (("tripo/decor/barrels.glb", 1.0, 1.3),),
+        "wood": (("tripo/decor/barrels.glb", 1.0, 1.3),),
+        "factory": (("tripo/decor/barrels.glb", 1.0, 1.3),),
+    }
+
+    def _tripo_dress(self, cx, top, cz, sx, sz, theme):
+        if theme == "sand" and not self.area_id.startswith("ch2"):
+            return   # variller yalnızca limanda (Bölüm 2); kanyon kumunda değil
+        if theme not in self.TRIPO_DRESS or not self.use_kit or sx * sz < 40 or sx * sz > 1200 or min(sx, sz) < 5:
+            return
+        n = int((sx + sz) / 14)
+        for _ in range(n):
+            path, hmin, hmax = self.dress_rng.choice(self.TRIPO_DRESS[theme])
+            lo, hi = glb_bounds(path)
+            sc = self.dress_rng.uniform(hmin, hmax) / (hi[1] - lo[1])
+            inset = (max(hi[0] - lo[0], hi[2] - lo[2]) * sc) / 2 + 0.25
+            side = self.dress_rng.randrange(2, 4) if sx < sz * 1.5 else self.dress_rng.randrange(4)   # yol boyunca: yan kenarlar
+            t = self.dress_rng.uniform(-0.42, 0.42)
+            if side < 2:
+                x = cx + t * sx; z = cz + (sz / 2 - inset) * (1 if side == 0 else -1)
+            else:
+                z = cz + t * sz; x = cx + (sx / 2 - inset) * (1 if side == 2 else -1)
+            self.model(path, x, top - lo[1] * sc, z, self.dress_rng.uniform(0, math.tau), sc, solid=False)
 
     def scatter(self, models, x0, x1, z0, z1, y, n, smin=1.0, smax=1.5, clear=None):
         """Bir alana süs serpiştir (çarpışmasız). models: assets/models/ altına göre yollar.
@@ -757,3 +787,9 @@ adjustment_saturation = 1.12
 
     def start(self, x, y, z, ry=0.0):
         self.nodes.append('[node name="Start" type="Marker3D" parent="."]\ntransform = %s\n' % tf(x, y, z, 0, ry))
+        # Başlangıçta yön tabelası (Tripo): adı olan dış mekân alanlarında, Bip'in soluna, kameraya dönük
+        if self.title and self.sky != "indoor" and self.use_kit:
+            path = "tripo/decor/signpost.glb"
+            lo, hi = glb_bounds(path)
+            sc = 1.6 / (hi[1] - lo[1])
+            self.model(path, x - 2.6, y - lo[1] * sc, z - 1.2, math.pi / 2 + 0.35, sc, solid=False)

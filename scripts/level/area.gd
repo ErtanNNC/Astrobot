@@ -170,7 +170,11 @@ func _spawn_lost_robots() -> void:
 
 
 func on_robot_rescued() -> void:
-	hud.banner("Robot kurtarıldı!", tr("Toplam %d") % GameState.data.get("robots", []).size(), 1.2)
+	var n: int = GameState.data.get("robots", []).size()
+	hud.banner("Robot kurtarıldı!", tr("Toplam %d") % n, 1.2)
+	var reward: String = load("res://scripts/ui/hub.gd").robot_reward_for(n)
+	if reward != "" and hud.has_method("toast"):
+		hud.toast(tr("Atölye'ye yeni süs: %s") % tr(reward))
 
 
 ## Ağaç/kaya gibi süs gövdeleri ve sandıklar 2. katmana: Bip çarpar, kamera kolu çarpmaz (ekran sıçramaz).
@@ -418,6 +422,9 @@ func _fade_audio(to_db: float, seconds: float) -> void:
 func start_boss() -> void:
 	var boss := get_tree().get_first_node_in_group("boss")
 	if boss:
+		await _boss_intro(boss)
+		if not is_instance_valid(boss):
+			return
 		boss.start_fight()
 		cam.look_toward(boss.global_position + Vector3.UP * 8.0, 2.5)
 		hud.banner(boss.get("boss_name") if boss.get("boss_name") else "Hurdacı Vinç", _phase_hint(boss, 1), 4.0)
@@ -438,6 +445,111 @@ func boss_phase(p: int) -> void:
 	hud.banner(tr("Aşama %d") % p, _phase_hint(boss, p), 4.5)
 	_goal_t = 0.0
 	GameState.data["checkpoint_ability"] = GameState.ability
+
+
+## Patron giriş sahnesi: siyah sinema şeritleri, patronun yüzüne yavaş yakın çekim, adı ekranda.
+## Her kayıtta patron başına bir kez (sonraki denemelerde atlanır); zıplama/yetenek tuşuyla geçilir.
+## Başsız (test) çalışmada atlanır. Patron dövüşü sahne bitince başlar.
+const BOSS_INTRO_TIME := 2.8   ## s
+const BOSS_INTRO_DIST := {"ch1_patron": 17.0, "ch2_patron": 13.0, "ch3_patron": 10.0, "ch4_patron": 16.0}   ## m, çekimin başladığı uzaklık
+
+
+func _boss_intro(boss: Node3D) -> void:
+	var key := "boss_intro_" + area_id
+	if DisplayServer.get_name() == "headless" or GameState.data.get("seen_cutscenes", []).has(key):
+		return
+	GameState.mark_seen(key)
+	var player := get_tree().get_first_node_in_group("player") as Bip
+	if player:
+		player.controls_enabled = false
+		player.velocity = Vector3.ZERO
+	# Yakın çekim noktası: patronun "yüzü" (kabin, baş, bulut ya da gövdenin üstü)
+	var focus: Node3D = null
+	for n in ["_cabin", "_head", "_cloud"]:
+		if boss.get(n) is Node3D:
+			focus = boss.get(n)
+			break
+	var face := focus.global_position + Vector3.UP * 0.6 if focus else boss.global_position + Vector3.UP * float(boss.get("body_height") if boss.get("body_height") else 6.0) * 0.8
+	var size: float = BOSS_INTRO_DIST.get(area_id, 9.0) / 2.6
+	var dir := Vector3.BACK
+	if player:
+		dir = player.global_position - boss.global_position
+		dir.y = 0.0
+		dir = dir.normalized() if dir.length() > 0.5 else Vector3.BACK
+	if focus and focus == boss.get("_cabin"):
+		# Vinç: kabinin yüzü -Z'ye bakar (crane_boss.gd, FACE_NZ); arkadaki karşı ağırlık görüşü kapatmasın
+		var f := -focus.global_basis.z
+		f.y = 0.0
+		if f.length() > 0.1:
+			dir = f.normalized()
+	var side := dir.cross(Vector3.UP).normalized()
+	var from := face + dir * size * 2.6 + side * size * 0.9 + Vector3.UP * size * 0.45
+	var to := face + dir * size * 1.35 + side * size * 0.25 + Vector3.UP * size * 0.1
+	var old_cam := get_viewport().get_camera_3d()
+	var c := Camera3D.new()
+	c.fov = 50.0
+	add_child(c)
+	c.global_position = from
+	c.look_at(face)
+	c.current = true
+	# Sinema şeritleri
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	add_child(layer)
+	var bars: Array[ColorRect] = []
+	for i in 2:
+		var r := ColorRect.new()
+		r.color = Color.BLACK
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(r)
+		bars.append(r)
+	var vs := get_viewport().get_visible_rect().size
+	var vh := vs.y
+	bars[0].position = Vector2.ZERO
+	bars[0].size = Vector2(vs.x, 0.0)
+	bars[1].position = Vector2(0, vh)
+	bars[1].size = Vector2(vs.x, vh * 0.12)
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(bars[0], "size:y", vh * 0.12, 0.4)
+	tw.tween_property(bars[1], "position:y", vh * 0.88, 0.4)
+	var name_l := Label.new()
+	name_l.text = tr(String(boss.get("boss_name")) if boss.get("boss_name") else "Hurdacı Vinç")
+	name_l.add_theme_font_size_override("font_size", 64)
+	name_l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+	name_l.add_theme_color_override("font_outline_color", Color(0.35, 0.08, 0.05))
+	name_l.add_theme_constant_override("outline_size", 18)
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_l.position = Vector2(0, vh * 0.72)
+	name_l.size = Vector2(vs.x, 90)
+	name_l.modulate.a = 0.0
+	layer.add_child(name_l)
+	var nt := create_tween()
+	nt.tween_interval(0.5)
+	nt.tween_property(name_l, "modulate:a", 1.0, 0.35)
+	Sfx.play("thunder", -6.0, 0.8)
+	cam.shake(0.25)
+	BossSkin.flash(boss, Color(1, 0.9, 0.7, 0.5), 0.6)
+	var t := 0.0
+	while t < BOSS_INTRO_TIME:
+		await get_tree().process_frame
+		if not is_instance_valid(c):
+			return
+		t += get_process_delta_time()
+		var k := ease(clampf(t / BOSS_INTRO_TIME, 0.0, 1.0), -2.2)   # yavaş başla, yavaş dur
+		c.global_position = from.lerp(to, k)
+		c.look_at(face)
+		if t > 0.6 and (Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("ability")):
+			break
+	var out := create_tween().set_parallel(true)
+	out.tween_property(bars[0], "size:y", 0.0, 0.3)
+	out.tween_property(bars[1], "position:y", vh, 0.3)
+	out.tween_property(name_l, "modulate:a", 0.0, 0.25)
+	out.chain().tween_callback(layer.queue_free)
+	c.queue_free()
+	if old_cam and is_instance_valid(old_cam):
+		old_cam.current = true
+	if player:
+		player.controls_enabled = true
 
 
 ## Patron giriş ve zafer gösterisi (vay anı; zararsız). Tür patrona göre: docs/features/vay-anlari/design.md
@@ -516,7 +628,7 @@ func complete_area() -> void:
 	Fx.confetti(bip.global_position + Vector3.UP * 1.8)
 	Fx.ring(bip.global_position, Color(1.0, 0.9, 0.35), 3.0, 0.6)
 	_fade_audio(-16.0, MUSIC_FADE_OUT)        # bitiş cıngılı duyulsun
-	var anim: AnimationPlayer = bip.get_node("Visual/Model/AnimationPlayer")
+	var anim: AnimationPlayer = bip.get_node("Visual").anim
 	anim.play("RobotArmature|Robot_Dance", 0.2)
 	var got := GameState.area_battery_count(area_id)
 	var res := GameState.finish_area(area_id, float(GameState.data.get("area_time", 0.0)), got, area_total)

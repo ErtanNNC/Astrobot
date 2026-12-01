@@ -62,6 +62,8 @@ const SKINS := [
 	{"id": "lav", "name": "Lav", "hue": -0.11, "sat": 1.15, "val": 0.95, "need": 400},
 	{"id": "gece", "name": "Gece", "hue": 0.6, "sat": 0.35, "val": 0.55, "need": 600},
 	{"id": "altin", "name": "Altın", "hue": -0.02, "sat": 1.25, "val": 1.15, "need_screws": 10, "glow": 0.35},
+	# Ayrı model (scripts/player/bip_alt.gd): Tripo Studio ile üretilen yedek gövde
+	{"id": "yedek", "name": "Yedek Bip", "model": "bip_alt", "hue": 0.0, "sat": 1.0, "val": 1.0, "need_screws": 15},
 ]
 
 ## Koşu izleri: pille açılır, Kostüm Dolabı'ndan seçilir (docs/features/geri-donme/design.md)

@@ -43,3 +43,8 @@ Renk kostümlerinden ayrı, başa takılan parçalar. **Yıldızla** açılır (
 
 Kod: `GameState.HATS`, `hat_unlocked`, `best_stars`; `Settings.hat`; `bip_visuals.apply_hat`. Kostüm kartlarındaki minik Bip'lerde şapka görünmez (açık konu).
 
+## Yedek Bip (2026-12-01)
+- Ayrı modelli kostüm: Tripo Studio ile üretilip iskeletlenen sarı robot (`assets/models/tripo/rigged/bip_alt_rig_lite.glb`, ~8,5 bin üçgen). `GameState.SKINS` içinde `"model": "bip_alt"`; **15 Altın Vida** ile açılır.
+- Kemik adları Bip'inkilerle aynı (Mixamo düzeni), Bip'in bütün animasyonları (`bip_anims.res`) doğrudan oynar; yalnızca kalça konumu modelin ölçeğine çevrilir (`scripts/player/bip_alt.gd`).
+- Kostüm seçilince Bip'in modeli oyun içinde değişir (`bip_visuals.gd` `_rebuild_model`): anten ucu, şapka, yetenek rengi ve renk ayarları yeni modele taşınır. Kostüm Dolabı kartında da bu model görünür.
+- Ara sahnelerdeki Bip (açılış, kapanış) seçili kostümün modelini kullanır (`BipAlt.story_bip`).

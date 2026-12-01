@@ -72,27 +72,19 @@ func _ready() -> void:
 	_storm.size = 2.0
 	_storm.position = Vector3(-25, 18, -30)
 	add_child(_storm)
-	var bip: Node3D = load("res://assets/models/quaternius/robot/Robot.fbx").instantiate()
-	bip.scale = Vector3.ONE * 0.2
+	var bip: Node3D = BipAlt.story_bip()
 	bip.position = Vector3(0, 0, 5)
 	bip.rotation.y = PI
 	add_child(bip)
-	var colors := [Color(0.4, 0.7, 1.0), Color(0.5, 0.9, 0.4), Color(1.0, 0.5, 0.7), Color(0.8, 0.6, 1.0), Color(0.3, 0.9, 0.9)]
+	# Atölye robotları: kurtarılan kayıp robotların modeli (Tripo, iskeletli)
+	var lr := load("res://scripts/entities/lost_robot.gd")
 	for i in 5:
-		var r: Node3D = load("res://assets/models/quaternius/robot/Robot.fbx").instantiate()
-		r.scale = Vector3.ONE * randf_range(0.16, 0.24)
+		var r: Node3D = lr.make_robot("kapanis_%d" % i)
 		var a := PI * 0.15 + i * PI * 0.17
 		r.position = Vector3(cos(a) * 8.5, 0, sin(a) * 8.5)
-		r.look_at_from_position(r.position, Vector3(0, 0, 0), Vector3.UP)
-		r.rotate_y(PI)
-		for m in r.find_children("*", "MeshInstance3D", true, false):
-			var mi := m as MeshInstance3D
-			for s in mi.mesh.get_surface_count():
-				var mat := mi.get_active_material(s)
-				if mat is StandardMaterial3D and mat.albedo_color.s > 0.35:
-					var d: StandardMaterial3D = mat.duplicate()
-					d.albedo_color = d.albedo_color.lerp(colors[i], 0.75)
-					mi.set_surface_override_material(s, d)
+		var to := -r.position
+		r.rotation = Vector3(0, atan2(to.x, to.z), 0)   # merkeze (Bip'e) dönük, dik
+		r.scale = Vector3.ONE * randf_range(0.85, 1.15)
 		r.visible = false
 		add_child(r)
 		_robots.append(r)
@@ -153,10 +145,9 @@ func _play(bip: Node3D) -> void:
 	ap.get_animation("RobotArmature|Robot_Dance").loop_mode = Animation.LOOP_LINEAR
 	for r in _robots:
 		r.visible = true
-		var rap: AnimationPlayer = r.find_child("AnimationPlayer", true, false)
-		var n: String = ["RobotArmature|Robot_Yes", "RobotArmature|Robot_Wave", "RobotArmature|Robot_Dance"][randi() % 3]
-		rap.get_animation(n).loop_mode = Animation.LOOP_LINEAR
-		rap.play(n)
+		var rap: AnimationPlayer = load("res://scripts/entities/lost_robot.gd").play_robot(r, ["yes", "wave", "dance"][randi() % 3])
+		if rap:
+			rap.seek(randf() * 0.8, true)
 		Sfx.play("pickup", -10.0, randf_range(1.0, 1.5))
 		await _wait(0.25)
 	Sfx.play("clear")
@@ -170,7 +161,15 @@ func _play(bip: Node3D) -> void:
 		for m in _storm.find_children("*", "MeshInstance3D", true, false):
 			var mi := m as MeshInstance3D
 			for i in mi.mesh.get_surface_count():
-				mi.set_surface_override_material(i, AbilityModels.mat(Color(1.0, 0.72, 0.88), 0.6, 0.5))
+				var pm := mi.get_active_material(i)
+				if pm is StandardMaterial3D and (pm as StandardMaterial3D).albedo_texture:
+					# Tripo Statik: yüzü kalsın, pembeye boyansın
+					var d: StandardMaterial3D = pm.duplicate()
+					d.albedo_color = Color(1.0, 0.72, 0.88)
+					d.emission_enabled = false
+					mi.set_surface_override_material(i, d)
+				else:
+					mi.set_surface_override_material(i, AbilityModels.mat(Color(1.0, 0.72, 0.88), 0.6, 0.5))
 		for p in _storm.find_children("*", "CPUParticles3D", true, false):
 			p.emitting = false
 		var rain := Node3D.new()

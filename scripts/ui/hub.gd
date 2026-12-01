@@ -50,6 +50,7 @@ func _ready() -> void:
 	_refresh_capsules()
 	_refresh_toybox()
 	_spawn_rescued_robots()
+	_spawn_robot_rewards()
 	if OS.has_feature("mobile"):
 		var sw := find_child("Salter", true, false)
 		if sw:
@@ -75,7 +76,7 @@ func _enter_title() -> void:
 	_quick_btn.visible = false
 	_env.ambient_light_energy = 0.25
 	($Sun as DirectionalLight3D).light_energy = 0.15
-	var anim: AnimationPlayer = bip.get_node("Visual/Model/AnimationPlayer")
+	var anim: AnimationPlayer = bip.get_node("Visual").anim
 	anim.play("RobotArmature|Robot_Sitting")
 	anim.seek(0.4, true)
 	anim.pause()
@@ -136,7 +137,7 @@ func _wake() -> void:
 	_state = "waking"
 	Sfx.play("wake")
 	Haptics.vibrate(60)
-	var anim: AnimationPlayer = bip.get_node("Visual/Model/AnimationPlayer")
+	var anim: AnimationPlayer = bip.get_node("Visual").anim
 	anim.play("RobotArmature|Robot_Standing")
 	cam.release_front()
 	var tw := create_tween()
@@ -156,7 +157,7 @@ func _enter_hub(_animated: bool) -> void:
 	bip.controls_enabled = true
 	touch.visible = touch._active
 	_quick_btn.visible = true
-	var anim: AnimationPlayer = bip.get_node("Visual/Model/AnimationPlayer")
+	var anim: AnimationPlayer = bip.get_node("Visual").anim
 	anim.play("RobotArmature|Robot_Wave")
 	anim.queue("RobotArmature|Robot_Idle")
 	_announce_bonus.call_deferred()
@@ -382,6 +383,48 @@ func _refresh_capsules() -> void:
 			for i in GameState.SLOT_COUNT:
 				best = maxi(best, GameState.slot_summary(i).get("golden_screws", []).size())
 			m.set_hologram(tr("Vida %d/%d") % [best, GameState.screw_total()])
+
+
+## Kurtarılan robot sayısına göre Atölye'ye gelen süsler (robotların yaptığı maketler; Tripo Studio modelleri).
+## [gereken robot, model (assets/models/tripo/...), yer, yükseklik m, yön (rad), ad]. Bkz. docs/features/ana-menu/design.md
+const ROBOT_REWARDS := [
+	[3, "decor/flower_bush.glb", Vector3(-8.8, 0, 2.2), 0.9, 0.0, "Saksı çiçeği"],
+	[8, "decor/toy_blocks.glb", Vector3(2.7, 0, -7.7), 1.0, -PI / 2, "Oyuncak bloklar"],
+	[15, "world/lighthouse.glb", Vector3(5.0, 0, -7.7), 1.7, -PI / 2, "Fener maketi"],
+	[22, "decor/snowman.glb", Vector3(9.3, 0, 0.75), 1.2, PI, "Kardan adam"],
+	[30, "world/cloud_castle.glb", Vector3(-2.2, 0, -7.8), 1.7, -PI / 2, "Bulut kalesi maketi"],
+]
+
+
+static func robot_reward_for(count: int) -> String:
+	for r in ROBOT_REWARDS:
+		if int(r[0]) == count:
+			return String(r[5])
+	return ""
+
+
+func _spawn_robot_rewards(force_count := -1) -> void:
+	var best := force_count
+	for i in GameState.SLOT_COUNT:
+		best = maxi(best, GameState.slot_summary(i).get("robots", []).size())
+	var next_shown := false
+	for r in ROBOT_REWARDS:
+		var pos: Vector3 = r[2]
+		if best >= int(r[0]):
+			var m := BossSkin.fit(r[1], Vector3(r[3] * 1.3, r[3], r[3] * 1.3), pos, r[4])
+			if m:
+				add_child(m)
+		elif not next_shown:
+			# Sıradaki ödülün yerinde soluk bir tabela: kaç robot gerektiği
+			next_shown = true
+			var l := Label3D.new()
+			l.text = tr("%d robot") % int(r[0])
+			l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			l.font_size = 40
+			l.outline_size = 10
+			l.modulate = Color(0.75, 0.9, 1.0, 0.75)
+			l.position = pos + Vector3.UP * 0.9
+			add_child(l)
 
 
 ## Kurtarılan robotlar Atölye'de dans eder (en çok robot kurtarılan yuvadan, en fazla 24).

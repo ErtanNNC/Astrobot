@@ -7,6 +7,8 @@ extends Node3D
 
 signal defeated
 
+@export var boss_name := "Hurdacı Vinç"
+
 @export var tower_height := 13.0
 @export var boom_length := 11.0
 @export var hook_low_y := 3.6        ## kancanın inip beklediği yükseklik (plaka üstü), Yay ile ulaşılır

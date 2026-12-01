@@ -58,6 +58,9 @@ const MESSAGES := {
 	"Çiçek Tepesi": "Flower Hill", "Gün Batımı Terası": "Sunset Terrace",
 	# --- Kostümler ---
 	"Klasik Sarı": "Classic", "Gökyüzü": "Sky", "Nane": "Mint", "Pamuk Şeker": "Cotton Candy", "Lav": "Lava", "Gece": "Night", "Altın": "Gold",
+	"Yedek Bip": "Spare Bip", "%d robot": "%d robots", "Atölye'ye yeni süs: %s": "New Workshop decoration: %s",
+	"Saksı çiçeği": "Potted flowers", "Oyuncak bloklar": "Toy blocks", "Fener maketi": "Lighthouse model",
+	"Kardan adam": "Snowman", "Bulut kalesi maketi": "Cloud castle model",
 	# --- Patron ipuçları ---
 	"Yay'ı kopyala; kanca yere inince üstüne zıpla!": "Copy the Spring; jump on the hook when it lands!",
 	"Balon'u kopyala, rüzgârla süzülüp sağdaki şaltere ulaş!": "Copy the Balloon, glide on the wind to the switch on the right!",

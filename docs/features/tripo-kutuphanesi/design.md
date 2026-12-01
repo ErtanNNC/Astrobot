@@ -29,7 +29,12 @@ Tüm önizlemeler tek sayfada: [kutuphane.jpg](kutuphane.jpg). Ayrıntılı list
 | `hazards/`, `platforms/` | diken tuzağı; dişli platform, bulut platform (B4) | `hazard.gd`; `platforms.gd` (kareye yakın hareketli platformlar) |
 | `world/`, `decor/` | Jeneratör kulesi, Atölye, fener, paslı gemi, iskele, buz mağarası, bulut kalesi, oyuncak ev, gözlemevi, volkan; çapa, hurda yığını, ada ağacı, buz kristali, kardan adam, paratoner, oyuncak bloklar | uzak manzara: seviye betiklerinde `L.landmarks([...])` (oyun alanının iki yanına, çarpışmasız). Çapa ayrıca Kaptan'ın dönen kolunda |
 
-**Kullanılmayanlar** (APK dışında, `export_presets.cfg` `exclude_filter`): kayıp robot ve Bip yedeği düz modelleri, Bip yedeği iskeleti, tam çözünürlüklü Hurda Goblin/kayıp robot iskeletleri, düz Kaptan modeli, Kaptan yürüme animasyonu, variller, tabela, çiçekli çalı, metal platform, Mıknatıs kaynağı. Bir dosyayı kullanmaya başlarsan filtreden çıkar.
+| `rigged/` | Bip yedeği `_lite` (~8,5 bin üçgen) | "Yedek Bip" kostümü (`scripts/player/bip_alt.gd`), Bip'in animasyonlarıyla |
+| `decor/` | çiçekli çalı, variller, tabela | alan kenarı süsleri (`lvl.py` `TRIPO_DRESS`: çimende çalı, limanda/fabrikada variller) ve alan başında yön tabelası (`L.start`) |
+| `world/`, `decor/` | fener, bulut kalesi, oyuncak bloklar, kardan adam, çiçekli çalı | Atölye robot ödülleri (`hub.gd` `ROBOT_REWARDS`) |
+| `bosses/` | Statik bulutu | ayrıca açılış/kapanış ve uzak fırtına (`prop.gd` "storm") |
+
+**Kullanılmayanlar** (APK dışında, `export_presets.cfg` `exclude_filter`): kayıp robot ve Bip yedeği düz modelleri, tam çözünürlüklü Bip yedeği iskeleti, tam çözünürlüklü Hurda Goblin/kayıp robot iskeletleri, düz Kaptan modeli, Kaptan yürüme animasyonu, Bip yedeği animasyonları (Bip'inkiler kullanılıyor), metal platform, Mıknatıs kaynağı. Bir dosyayı kullanmaya başlarsan filtreden çıkar.
 
 **Telefon için:** çok sayıda görünen nesnelerin (pil, robot, goblin) ağı `gltf-transform weld` + `simplify` ile sadeleştirildi; pil gölge atmaz ve 60 m'den uzakta çizilmez (`BossSkin.cheap`). Görünüş kontrolü: `godot --path . tools/render/entity_shots.tscn` (pencereli) → `user://entity_shots/*.png`.
 

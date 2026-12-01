@@ -58,11 +58,37 @@ const SKIN_SHADER := preload("res://assets/shaders/bip_skin.gdshader")
 var _base_scale := 0.2
 
 
-func _swap_model() -> void:
-	var old := $Model
+var _model_kind := ""          ## "" = Pixabay Bip, "bip_alt" = Yedek Bip (GameState.SKINS "model")
+var _antenna_xf := Transform3D.IDENTITY
+
+
+static func skin_model(id: String) -> String:
+	return String(GameState.skin_info(id).get("model", ""))
+
+
+func _swap_model(kind := "") -> void:
+	var old := get_node_or_null("Model")
+	if old:
+		remove_child(old)
+		old.queue_free()
+	if kind == "bip_alt":
+		var alt := BipAlt.make(ALIASES)
+		if alt:
+			var root := Node3D.new()
+			root.name = "Model"
+			root.add_child(alt)
+			add_child(root)
+			move_child(root, 0)
+			model = root
+			anim = root.find_child("AnimationPlayer", true, false)
+			_base_scale = 1.0
+			_new = true
+			_model_kind = kind
+			for mi in root.find_children("*", "MeshInstance3D", true, false):
+				(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			return
+	_model_kind = ""
 	var nm: Node3D = load(NEW_DIR + "idle.fbx").instantiate()
-	remove_child(old)
-	old.queue_free()
 	nm.name = "Model"
 	nm.scale = Vector3.ONE * NEW_SCALE
 	add_child(nm)
@@ -90,11 +116,10 @@ func _swap_model() -> void:
 const DUST := Color(0.95, 0.92, 0.85)
 
 func _ready() -> void:
+	_antenna_xf = ($Antenna as Node3D).transform
 	if NEW_BIP:
-		_swap_model()
-	for n in [A_IDLE, A_WALK, A_RUN]:
-		anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR
-	anim.play(A_IDLE)
+		_swap_model(skin_model(Settings.skin))
+	_loop_anims()
 	bip.jumped.connect(_on_jumped)
 	bip.landed.connect(_on_landed)
 	bip.copied.connect(_on_copied)
@@ -115,6 +140,28 @@ func _ready() -> void:
 	_apply_ability.call_deferred(GameState.ability)
 	_make_blob_shadow()
 	_make_jets()
+
+
+func _loop_anims() -> void:
+	for n in [A_IDLE, A_WALK, A_RUN]:
+		anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR
+	anim.play(A_IDLE)
+
+
+## Kostüm modeli değişince (Yedek Bip ↔ Bip): anteni geri al, modeli değiştir, malzemeleri ve anteni yeniden kur.
+func _rebuild_model(kind: String) -> void:
+	var antenna := _tip.get_parent() if _tip else get_node_or_null("Antenna")
+	if antenna and antenna.get_parent() != self:
+		antenna.get_parent().remove_child(antenna)
+		add_child(antenna)
+		antenna.transform = _antenna_xf
+	_skin_mats.clear()
+	_orig_colors.clear()
+	_swap_model(kind)
+	_loop_anims()
+	_prepare_materials()
+	_attach_antenna()
+	_apply_ability(GameState.ability)
 
 
 func _process(delta: float) -> void:
@@ -289,7 +336,7 @@ func _on_landed(fall_speed: float) -> void:
 func _attach_antenna() -> void:
 	if _new:
 		# Yeni modelin kendi iki anteni var: parlayan kopyalama ucunu başın tepesine, kafayla birlikte bağla
-		var sk: Skeleton3D = model.get_node("Skeleton3D")
+		var sk: Skeleton3D = model.find_child("Skeleton3D", true, false)
 		var ba := BoneAttachment3D.new()
 		ba.bone_name = "mixamorig_HeadTop_End"
 		sk.add_child(ba)
@@ -298,7 +345,11 @@ func _attach_antenna() -> void:
 		antenna.get_node("Stick").visible = false
 		remove_child(antenna)
 		ba.add_child(antenna)
-		antenna.transform = Transform3D(Basis().scaled(Vector3.ONE / NEW_SCALE), Vector3.ZERO)
+		# Kemik uzayının ölçeği (Bip 120×, Yedek Bip kendi ölçeği) geri alınır
+		var sc := NEW_SCALE
+		if is_inside_tree():
+			sc = (global_transform.basis.inverse() * sk.global_transform.basis).get_scale().x
+		antenna.transform = Transform3D(Basis().scaled(Vector3.ONE / sc), Vector3.ZERO)
 		_tip.position = Vector3(0, 0.02, 0)
 		return
 	var head: Node3D = model.find_child("Head2", true, false)
@@ -575,8 +626,12 @@ func apply_hat() -> void:
 
 
 func apply_skin(id := "") -> void:
+	var sid := id if id != "" else Settings.skin
+	if NEW_BIP and _tip and skin_model(sid) != _model_kind:
+		_rebuild_model(skin_model(sid))
+		_hat_id = ""
 	apply_hat()
-	var sk := GameState.skin_info(id if id != "" else Settings.skin)
+	var sk := GameState.skin_info(sid)
 	for sm in _skin_mats:
 		sm.set_shader_parameter("hue_shift", float(sk.get("hue", 0.0)))
 		sm.set_shader_parameter("sat_mul", float(sk.get("sat", 1.0)))

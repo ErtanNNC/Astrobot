@@ -94,3 +94,18 @@ Oyun içinde Duraklat (telefon: sol üst düğme, PC: Esc). Seçenekler: Devam, 
 **Renk körlüğü:** oyunda bilgi yalnızca renkle verilmez: tehlikeler şekil ve hareketle de ayrılır (dikenler, dolan uyarı diski), gizli topların üstünde "?" işareti vardır. Ayrı bir renk modu yok.
 **Alan haritası (2026-11-22):** Alan Seç'te bir bölüm seçilince liste yerine harita açılır: alanlar kıvrılan bir yol üstünde yuvarlak duraklardır (82 px; patron 92 px ve kırmızı, "!" işaretli). Bitirilen durak yeşil, açık ama bitirilmemiş mavi, kilitli soluk. Her durağın üstünde üç yıldız, altında adı ve rekor süresi. Kod: `hub._area_map`.
 **Ayarlar penceresi (2026-11-22, geliştirici testinden):** ayar listesi kaydırılır (330 px yüksekliğinde); başlık ve alt düğmeler ("Oynanış kaydını kopyala", "Tüm ilerlemeyi sil", "Lisanslar", "Geri") hep görünür. Eskiden liste uzadıkça bütün pencere küçültülüyordu; telefonda bir ayar değişince küçültme bozuluyor, pencere büyüyüp "Geri" ekran dışına çıkıyordu. Her ayar değişiminden sonra pencere yeniden sığdırılır. Test: `tests/settings_test.tscn`.
+
+## Robot ödülleri (2026-12-01)
+Kurtarılan robot sayısına göre (en iyi kayıt yuvası) Atölye'ye robotların yaptığı süsler gelir (`hub.gd` `ROBOT_REWARDS`, Tripo modelleri):
+
+| Robot | Süs | Yer |
+|---|---|---|
+| 3 | Saksı çiçeği | sol duvar, vitrin yanı |
+| 8 | Oyuncak bloklar | kapının sağı |
+| 15 | Fener maketi | kapının sağı, dolap yanı |
+| 22 | Kardan adam | sağ duvar, şarj yatakları arası |
+| 30 | Bulut kalesi maketi | kapının solu |
+
+- Sıradaki ödülün yerinde soluk bir yazı ("8 robot") durur.
+- Alanda eşik aşılınca bildirim: "Atölye'ye yeni süs: ..." (`area.on_robot_rescued`).
+- Atölye eşyaları (TV, dolap, kayıt yuvası şarj yatakları) Tripo modelleri; yuvalar ve TV sahnede ters döndüğü için 180° çevrilerek takılır (`menu_object.gd` `_build_tripo`).

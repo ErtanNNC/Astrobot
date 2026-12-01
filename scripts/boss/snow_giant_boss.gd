@@ -10,6 +10,8 @@ extends Node3D
 
 signal defeated
 
+@export var boss_name := "Kardan Dev"
+
 @export var throw_interval := 2.2    ## s, kartopu atma aralığı
 
 const FIST_POS := Vector3(4.6, 0, 0)   ## kaya yumruk merkezi (yerel)
