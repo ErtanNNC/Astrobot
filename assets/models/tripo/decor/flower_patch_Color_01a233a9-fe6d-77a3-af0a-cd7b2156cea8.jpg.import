@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtsjdvn5f6avn"
-path="res://.godot/imported/flower_patch_Color_01a233a9-fe6d-77a3-af0a-cd7b2156cea8.jpg-8ad917a8e2e08c804d1e19085e2b6d44.ctex"
+path.s3tc="res://.godot/imported/flower_patch_Color_01a233a9-fe6d-77a3-af0a-cd7b2156cea8.jpg-8ad917a8e2e08c804d1e19085e2b6d44.s3tc.ctex"
+path.etc2="res://.godot/imported/flower_patch_Color_01a233a9-fe6d-77a3-af0a-cd7b2156cea8.jpg-8ad917a8e2e08c804d1e19085e2b6d44.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d4003c10dcffbcad84c14a82e1c3b7fc"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/decor/flower_patch_Color_01a233a9-fe6d-77a3-af0a-cd7b2156cea8.jpg"
-dest_files=["res://.godot/imported/flower_patch_Color_01a233a9-fe6d-77a3-af0a-cd7b2156cea8.jpg-8ad917a8e2e08c804d1e19085e2b6d44.ctex"]
+dest_files=["res://.godot/imported/flower_patch_Color_01a233a9-fe6d-77a3-af0a-cd7b2156cea8.jpg-8ad917a8e2e08c804d1e19085e2b6d44.s3tc.ctex", "res://.godot/imported/flower_patch_Color_01a233a9-fe6d-77a3-af0a-cd7b2156cea8.jpg-8ad917a8e2e08c804d1e19085e2b6d44.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

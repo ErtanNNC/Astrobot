@@ -160,5 +160,5 @@ L.ent("enemy", -2.5, 6.5, -45, kind="dikenli", patrol=1.5, speed=1.1, batteries=
 # "Vay" anları (2026-11-22; docs/features/vay-anlari/design.md)
 L.setpiece("lightning", 0, 6.5, -48, (-17, 4, -62), size=(10, 5, 3), big=0.8)
 # Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
-L.landmarks([("tripo/decor/lightning_rod.glb", 36), ("tripo/world/cloud_castle.glb", 36)], drop=22.0)
+L.landmarks([("tripo/decor/lightning_rod.glb", 36), ("tripo/world/cloud_castle.glb", 36), ("tripo/world/floating_island.glb", 18)], drop=22.0)
 L.write()

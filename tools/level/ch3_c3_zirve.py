@@ -130,5 +130,5 @@ L.ent("enemy", 3.5, 11.0, -86, kind="dikenli", patrol=1.5, speed=1.0, batteries=
 # "Vay" anları (2026-11-22; docs/features/vay-anlari/design.md)
 L.setpiece("aurora", 0, 9.15, -164, (0, 48, -205), size=(12, 5, 3), big=1.5)
 # Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
-L.landmarks([("tripo/decor/ice_crystals.glb", 16), ("tripo/decor/snowman.glb", 8)])
+L.landmarks([("tripo/decor/ice_crystals.glb", 16), ("tripo/decor/snowman.glb", 8), ("tripo/decor/snowy_pine.glb", 12)])
 L.write()

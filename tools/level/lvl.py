@@ -402,14 +402,31 @@ class Level:
     TRIPO_DRESS = {
         "grass": (("tripo/decor/flower_bush.glb", 0.8, 1.2),),
         "grass2": (("tripo/decor/flower_bush.glb", 0.8, 1.2),),
-        "sand": (("tripo/decor/barrels.glb", 1.0, 1.3),),
-        "wood": (("tripo/decor/barrels.glb", 1.0, 1.3),),
-        "factory": (("tripo/decor/barrels.glb", 1.0, 1.3),),
+        "sand": (("tripo/decor/barrels.glb", 1.0, 1.3), ("tripo/decor/buoy.glb", 1.2, 1.5),
+                 ("tripo/decor/palm_tree.glb", 2.6, 3.4), ("tripo/decor/coral_rocks.glb", 0.8, 1.1)),
+        "wood": (("tripo/decor/barrels.glb", 1.0, 1.3), ("tripo/decor/buoy.glb", 1.2, 1.5)),
+        "factory": (("tripo/decor/barrels.glb", 1.0, 1.3), ("tripo/decor/toolbox.glb", 0.8, 1.0)),
+        "snow": (("tripo/decor/snowy_pine.glb", 2.2, 3.0), ("tripo/decor/frozen_rocks.glb", 0.9, 1.3),
+                 ("tripo/decor/ice_lantern.glb", 1.8, 2.1)),
+        "ice": (("tripo/decor/frozen_rocks.glb", 0.9, 1.3),),
+        "cloud": (("tripo/decor/sky_windmill.glb", 2.6, 3.4), ("tripo/decor/balloon_bunch.glb", 1.7, 2.2),
+                  ("tripo/decor/cloud_bush.glb", 0.6, 0.9)),
+        "castle": (("tripo/decor/balloon_bunch.glb", 1.7, 2.2), ("tripo/decor/cloud_bush.glb", 0.6, 0.9)),
+        # Bölüm 5'in renkli oyuncak zeminleri ("red", "yellow", "green", "blue" temaları)
+        "toy": (("tripo/decor/lollipop_tree.glb", 1.9, 2.6), ("tripo/decor/toy_soldier.glb", 1.6, 2.1),
+                ("tripo/decor/toy_train.glb", 0.9, 1.1), ("tripo/decor/spinning_top.glb", 0.8, 1.1)),
     }
 
     def _tripo_dress(self, cx, top, cz, sx, sz, theme):
-        if theme == "sand" and not self.area_id.startswith("ch2"):
-            return   # variller yalnızca limanda (Bölüm 2); kanyon kumunda değil
+        only = {"sand": "ch2", "wood": "ch2", "snow": "ch3", "ice": "ch3", "cloud": "ch4", "castle": "ch4"}
+        if theme in only and not self.area_id.startswith(only[theme]):
+            return   # bölüme özgü süsler yalnızca kendi bölümünde (ör. liman süsleri kanyon kumunda değil)
+        if theme in ("snow", "ice") and self.area_id == "ch3_magara":
+            return   # mağarada tavan alçak
+        if theme in ("red", "yellow", "green", "blue"):
+            if not self.area_id.startswith("ch5"):
+                return
+            theme = "toy"
         if theme not in self.TRIPO_DRESS or not self.use_kit or sx * sz < 40 or sx * sz > 1200 or min(sx, sz) < 5:
             return
         n = int((sx + sz) / 14)
@@ -445,6 +462,23 @@ class Level:
         self.nodes.append('[node name="Shape" type="CollisionShape3D" parent="%s/%s"]\nshape = SubResource("%s")\n' % (parent, name, sid))
         return name
 
+    TRIPO_PLANTS = {"grass": "tripo/decor/grass_tuft.glb", "flowers": "tripo/decor/flower_patch.glb"}
+
+    def _tripo_tile(self, color):
+        """Bölüme göre Tripo zemin karosu (assets/models/ altına göre) ya da None (KayKit karosu kalır)."""
+        a = self.area_id
+        if a == "ch5_volkan":
+            return "tripo/tiles/tile_volcano.glb"
+        if a.startswith("ch4"):
+            return "tripo/tiles/tile_sky.glb"
+        if a.startswith("ch3"):
+            return "tripo/tiles/tile_snow.glb"
+        if a.startswith("ch2"):
+            return "tripo/tiles/tile_dock.glb"
+        if a.startswith("ch1") and color == "green":
+            return "tripo/tiles/tile_grass.glb"
+        return None
+
     def _kit_tiles(self, cx, top, cz, sx, sz, color, theme=""):
         if theme in NATURAL:
             # Doğal zemin: tek parça örtü (dikişsiz, 12 üçgen); kit_batch "cap#tema"yı kit_top gölgelendiricisiyle çizer
@@ -454,11 +488,21 @@ class Level:
             model = KIT_DIR + "platform_%dx%dx1_%s.gltf" % (T, T, color)
             nx = max(1, round(sx / T)); nz = max(1, round(sz / T))
             kx = (sx / nx + 0.04) / T; kz = (sz / nz + 0.04) / T   # 2 cm taşar: kutu kenarıyla titreşmez
+            tile = self._tripo_tile(color) if T == 2 else None
+            if tile:
+                # Tripo karosu: kutusu (genişlik × 1 m × derinlik) karoya gerilir, üstü zeminle aynı hizada
+                lo, hi = glb_bounds(tile)
+                s3 = (kx * T / (hi[0] - lo[0]), 1.0 / (hi[1] - lo[1]), kz * T / (hi[2] - lo[2]))
+                model = "res://assets/models/" + tile + "#nosolid"
             for i in range(nx):
                 for k in range(nz):
                     x = cx - sx / 2 + (i + 0.5) * sx / nx
                     z = cz - sz / 2 + (k + 0.5) * sz / nz
-                    self.kit_items.append((model, tf(x, top - 0.98, z, 0, 0, (kx, 1.0, kz))))
+                    if tile:
+                        self.kit_items.append((model, tf(x - (lo[0] + hi[0]) / 2 * s3[0], top + 0.02 - hi[1] * s3[1],
+                                                         z - (lo[2] + hi[2]) / 2 * s3[2], 0, 0, s3)))
+                    else:
+                        self.kit_items.append((model, tf(x, top - 0.98, z, 0, 0, (kx, 1.0, kz))))
         # Çiçek ve çimen serpiştir (çarpışmasız, MultiMesh): boş zeminler canlansın. Kenarlardan uzak.
         if color in ("green", "yellow") and sx * sz >= 16:
             n = int(sx * sz / 11)
@@ -468,7 +512,15 @@ class Level:
                 pz = cz + self.kit_rng.uniform(-sz / 2 + 0.8, sz / 2 - 0.8)
                 k = self.kit_rng.choice(kinds)
                 sc = self.kit_rng.uniform(1.2, 1.8) if k != "rocks" else self.kit_rng.uniform(0.8, 1.2)
-                self.kit_items.append((KENNEY_DIR + k + ".glb", tf(px, top, pz, 0, self.kit_rng.uniform(0, math.tau), sc)))
+                rot = self.kit_rng.uniform(0, math.tau)
+                if k in self.TRIPO_PLANTS:
+                    # Tripo çimen/çiçek: Kenney'nin yerine, yüksekliği ~0,3 m × sc
+                    path = self.TRIPO_PLANTS[k]
+                    lo, hi = glb_bounds(path)
+                    s = 0.3 * sc / (hi[1] - lo[1])
+                    self.kit_items.append(("res://assets/models/" + path + "#nosolid", tf(px, top - lo[1] * s, pz, 0, rot, s)))
+                    continue
+                self.kit_items.append((KENNEY_DIR + k + ".glb", tf(px, top, pz, 0, rot, sc)))
         # Geniş zeminlerin bir köşesine küçük süs: bayrak ya da koni (çarpışmasız)
         if sx >= 6 and sz >= 6 and self.kit_rng.random() < 0.55:
             ex = self.kit_rng.choice((-1, 1)); ez = self.kit_rng.choice((-1, 1))

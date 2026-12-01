@@ -44,12 +44,12 @@ static func mesh_node(mesh: Mesh, m: Material, pos := Vector3.ZERO, rot := Vecto
 
 
 const TRIPO_SOURCES := {"yay": "src_spring", "balon": "src_balloon", "kaya": "src_rock",
-	"pervane": "src_propeller", "buz": "src_ice"}
+	"pervane": "src_propeller", "buz": "src_ice", "miknatis": "src_magnet_v2"}
 
 
 ## Kopyalanabilir nesnenin büyük modeli (yaklaşık 1–1,4 m).
 static func make_source(a: String) -> Node3D:
-	# Tripo Studio modelleri (Mıknatıs hariç: üretilen model kancaya benziyor, basit model daha okunur)
+	# Tripo Studio modelleri
 	if TRIPO_SOURCES.has(a):
 		var sk := BossSkin.fit("sources/" + TRIPO_SOURCES[a] + ".glb", Vector3(1.35, 1.4, 1.35))
 		if sk:

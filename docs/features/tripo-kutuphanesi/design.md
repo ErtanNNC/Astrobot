@@ -40,19 +40,19 @@ Tüm önizlemeler tek sayfada: [kutuphane.jpg](kutuphane.jpg). Ayrıntılı list
 
 **Bilinen kusurlar:** Mıknatıs kaynağı tek bacaklı bir kanca gibi çıktı; metal platform kova gibi duruyor; altın vidanın başında yarık yok. Gerekirse yeniden üretilebilir.
 
-## Yeni parti (2026-12-02, indirildi, henüz oyuna takılmadı)
+## Yeni parti (2026-12-02, oyunda)
 Önizleme: [kutuphane2.jpg](kutuphane2.jpg) (`tools/render/glb_grid.tscn` ile çizildi). 44 model + 4 iskelet, ~1180 kredi.
-Hepsi `export_presets.cfg` `exclude_filter` içinde; oyuna takarken ilgili deseni filtreden çıkar.
 
-| Klasör | Modeller | Takılacağı yer |
+| Klasör | Modeller | Oyunda nerede |
 |---|---|---|
-| `enemies/` | `vidabocek_ch5`, `zipzip_ch5`, `atici_ch5`, `dikenli_ch5`; `dikenli_ch2`, `dikenli_ch4`, `atici_ch3` | `enemy.gd` `TRIPO` tablosuna `chapter5` ve eksik bölüm satırları |
-| `rigged/` | `hurdaci_ch2..5_rig` + `_lite` (Mixamo, T-poz) | `enemy.gd` hurdaci: bölüme göre dosya; `hurdaci_run/idle` animasyonları aynı kemik adlarıyla oynar (gerekirse kalça yüksekliği ölçeği, bkz. `BipAlt`) |
-| `sources/`, `platforms/`, `items/` | `src_magnet_v2`, `platform_metal_v2`, `golden_screw_v2` | eski kusurlu modellerin yerine (`TRIPO_SOURCES` mıknatıs, `platforms.gd`, `golden_screw.gd`) |
-| `platforms/` | `platform_raft` (B2), `platform_ice` (B3), `platform_toy` (B5) | `platforms.gd` `_tripo_skin` bölüme göre |
-| `tiles/` | `tile_grass` (B1), `tile_dock` (B2), `tile_snow` (B3), `tile_sky` (B4), `tile_toy`, `tile_volcano` (B5) | 2x2x1 KayKit platform karolarının yerine (`stretch` ile kutuya sığdır) |
-| `items/` | `goal_gate` (bitiş kemeri), `heart_battery` (can) | alan sonu, can toplama |
-| `decor/` | B1 `toolbox`, `grass_tuft`, `flower_patch`; B2 `buoy`, `palm_tree`, `coral_rocks`; B3 `snowy_pine`, `frozen_rocks`, `ice_lantern`; B4 `sky_windmill`, `balloon_bunch`, `cloud_bush`; B5 `lollipop_tree`, `toy_soldier`, `toy_train`, `spinning_top` | `lvl.py` `TRIPO_DRESS` bölüme göre; çimen/çiçek Kenney `grass`/`flowers` yerine |
-| `hub/`, `world/` | `workbench`, `map_table`; `floating_island` | Atölye eşyaları; uzak manzara (`L.landmarks`) |
+| `enemies/` | `*_ch5` (dört düşman), `dikenli_ch2`, `dikenli_ch4`, `atici_ch3` | `enemy.gd` `TRIPO` tablosu (her bölümün kendi çeşidi) |
+| `rigged/` | `hurdaci_ch2..5_rig_lite` (~4,2 bin üçgen) | `enemy.gd` `HURDACI_RIG`; Hurda Goblin animasyonları ortak, kalça yüksekliği `BossSkin._fit_hips` ile iskelete uyarlanır |
+| `sources/`, `items/` | `src_magnet_v2`, `golden_screw_v2` | Mıknatıs kaynağı (`TRIPO_SOURCES`), altın vida |
+| `platforms/` | `platform_metal_v2`, `platform_raft`, `platform_ice`, `platform_toy` | `platforms.gd` `_tripo_skin`: metal (Mıknatıs) olanlar metal platform, diğerleri bölüme göre (`CHAPTER_PLATFORM`) |
+| `tiles/` | `tile_dock` (B2), `tile_snow` (B3), `tile_sky` (B4), `tile_volcano` (Volkan Adası); ~500–1000 üçgene sadeleştirildi | `lvl.py` `_tripo_tile`: KayKit 2 m karoların yerine. B1 ve B5'in renkli KayKit karoları kaldı |
+| `decor/` | `grass_tuft`, `flower_patch` (~600 üçgen) | `lvl.py` `TRIPO_PLANTS`: Kenney çimen/çiçeklerin yerine (her bölümde) |
+| `decor/` | liman, kar, gök ve oyuncak süsleri | `lvl.py` `TRIPO_DRESS` (temaya göre, her tema kendi bölümünde) |
+| `items/` | `goal_gate`, `heart_battery` | alan çıkışı (`area_exit.gd`); kalp: Bip'in canı eksikken kırılan sandıktan düşer, bir can verir (`heart_pickup.gd`) |
+| `hub/`, `world/` | `workbench`, `map_table`; `floating_island` | Atölye (`hub.py`); uzak manzara (`L.landmarks`) |
 
-`toy_train` uzun ray parçası yüzünden kutuda küçük kalıyor; yerleştirirken büyük boyut ver.
+**Kullanılmayanlar** (APK dışında): `tile_grass` ve `tile_toy` (oyunda KayKit karolarından kötü göründü), düz goblin modelleri ve tam çözünürlüklü goblin iskeletleri, eski altın vida.

@@ -119,5 +119,5 @@ L.ent("enemy", -9, 0, -4, kind="atici", batteries=3)                      # ilk 
 # "Vay" anları (2026-11-22; docs/features/vay-anlari/design.md)
 L.setpiece("beacon", 0, 44.0, 0, (0, 50.5, 0), size=(9, 4, 9))
 # Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
-L.landmarks([("tripo/world/rusty_ship.glb", 22), ("tripo/world/pier.glb", 8)])
+L.landmarks([("tripo/world/rusty_ship.glb", 22), ("tripo/world/pier.glb", 8), ("tripo/decor/palm_tree.glb", 9)])
 L.write()

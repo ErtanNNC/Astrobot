@@ -42,6 +42,7 @@ func smash() -> void:
 	Fx.burst(global_position + Vector3.UP * 0.5, Color(1, 0.8, 0.5), 10, 3.0)
 	var parent := get_parent()
 	Battery.burst(parent, global_position, batteries, String(name))
+	HeartPickup.maybe_drop(parent, global_position)
 	# Parçalar
 	for i in 6:
 		var p := MeshInstance3D.new()

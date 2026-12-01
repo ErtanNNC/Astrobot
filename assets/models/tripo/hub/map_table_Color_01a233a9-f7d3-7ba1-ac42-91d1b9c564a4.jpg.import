@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbcwx6onity1"
-path="res://.godot/imported/map_table_Color_01a233a9-f7d3-7ba1-ac42-91d1b9c564a4.jpg-fee50f507774955ba5c9445a38094e6e.ctex"
+path.s3tc="res://.godot/imported/map_table_Color_01a233a9-f7d3-7ba1-ac42-91d1b9c564a4.jpg-fee50f507774955ba5c9445a38094e6e.s3tc.ctex"
+path.etc2="res://.godot/imported/map_table_Color_01a233a9-f7d3-7ba1-ac42-91d1b9c564a4.jpg-fee50f507774955ba5c9445a38094e6e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8e5197cfa825dd456bc5056ac4e783a9"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/hub/map_table_Color_01a233a9-f7d3-7ba1-ac42-91d1b9c564a4.jpg"
-dest_files=["res://.godot/imported/map_table_Color_01a233a9-f7d3-7ba1-ac42-91d1b9c564a4.jpg-fee50f507774955ba5c9445a38094e6e.ctex"]
+dest_files=["res://.godot/imported/map_table_Color_01a233a9-f7d3-7ba1-ac42-91d1b9c564a4.jpg-fee50f507774955ba5c9445a38094e6e.s3tc.ctex", "res://.godot/imported/map_table_Color_01a233a9-f7d3-7ba1-ac42-91d1b9c564a4.jpg-fee50f507774955ba5c9445a38094e6e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=1024
+detect_3d/compress_to=0

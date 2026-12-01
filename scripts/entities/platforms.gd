@@ -55,10 +55,15 @@ func _ready() -> void:
 		_mesh.add_child(AbilityModels.mesh_node(edge, AbilityModels.mat(Color(0.95, 0.85, 0.3), 0.4, 0.3), Vector3(0, size.y / 2 - 0.02, 0)))
 
 
-## Kareye yakın, metal olmayan hareketli platformlara Tripo görünüşü: Bölüm 4'te bulut, diğerlerinde dişli.
+## Kareye yakın hareketli platformlara Tripo görünüşü: metal (Mıknatıs) olanlar metal platform, diğerleri bölüme göre
+## (B1 dişli, B2 sal, B3 buz kütlesi, B4 bulut, B5 oyuncak).
 ## Kutu (_mesh) düğümü kalır (sallanma/ölçek onun üstünden), yalnızca çizimi Tripo modeline geçer.
+const CHAPTER_PLATFORM := {"chapter2": "platforms/platform_raft.glb", "chapter3": "platforms/platform_ice.glb",
+	"chapter4": "platforms/platform_cloud.glb", "chapter5": "platforms/platform_toy.glb"}
+
+
 func _tripo_skin() -> void:
-	if kind != "move" or metal:
+	if kind != "move":
 		return
 	var lo: float = min(size.x, size.z)
 	var hi: float = max(size.x, size.z)
@@ -66,7 +71,12 @@ func _tripo_skin() -> void:
 		return
 	var scene := get_tree().current_scene
 	var path := scene.scene_file_path if scene else ""
-	var file := "platforms/platform_cloud.glb" if "/chapter4/" in path else "platforms/gear_platform.glb"
+	var file := "platforms/gear_platform.glb"
+	for ch in CHAPTER_PLATFORM:
+		if "/" + ch + "/" in path:
+			file = CHAPTER_PLATFORM[ch]
+	if metal:
+		file = "platforms/platform_metal_v2.glb"
 	var skin := BossSkin.fit(file, Vector3(size.x + 0.1, size.y + 0.25, size.z + 0.1), Vector3(0, -size.y / 2 - 0.25, 0), BossSkin.FACE_PZ, true)
 	if skin:
 		_mesh.mesh = null

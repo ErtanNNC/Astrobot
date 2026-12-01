@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://diqbcapf8qqc3"
-path="res://.godot/imported/zipzip_ch5_Color_01a23399-eba6-77b4-85fe-e14a1528d095.jpg-8d014cbc11583b9e46043f7de2a54dee.ctex"
+path.s3tc="res://.godot/imported/zipzip_ch5_Color_01a23399-eba6-77b4-85fe-e14a1528d095.jpg-8d014cbc11583b9e46043f7de2a54dee.s3tc.ctex"
+path.etc2="res://.godot/imported/zipzip_ch5_Color_01a23399-eba6-77b4-85fe-e14a1528d095.jpg-8d014cbc11583b9e46043f7de2a54dee.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fbdd132da62990ccbd67abba3e0da121"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/enemies/zipzip_ch5_Color_01a23399-eba6-77b4-85fe-e14a1528d095.jpg"
-dest_files=["res://.godot/imported/zipzip_ch5_Color_01a23399-eba6-77b4-85fe-e14a1528d095.jpg-8d014cbc11583b9e46043f7de2a54dee.ctex"]
+dest_files=["res://.godot/imported/zipzip_ch5_Color_01a23399-eba6-77b4-85fe-e14a1528d095.jpg-8d014cbc11583b9e46043f7de2a54dee.s3tc.ctex", "res://.godot/imported/zipzip_ch5_Color_01a23399-eba6-77b4-85fe-e14a1528d095.jpg-8d014cbc11583b9e46043f7de2a54dee.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

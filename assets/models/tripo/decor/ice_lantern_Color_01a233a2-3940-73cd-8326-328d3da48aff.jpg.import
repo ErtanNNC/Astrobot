@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj6gvvan5b88r"
-path="res://.godot/imported/ice_lantern_Color_01a233a2-3940-73cd-8326-328d3da48aff.jpg-2955504b31bce3b68198d7b51853e636.ctex"
+path.s3tc="res://.godot/imported/ice_lantern_Color_01a233a2-3940-73cd-8326-328d3da48aff.jpg-2955504b31bce3b68198d7b51853e636.s3tc.ctex"
+path.etc2="res://.godot/imported/ice_lantern_Color_01a233a2-3940-73cd-8326-328d3da48aff.jpg-2955504b31bce3b68198d7b51853e636.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e14f214372df5c28482366d15fefcfca"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/decor/ice_lantern_Color_01a233a2-3940-73cd-8326-328d3da48aff.jpg"
-dest_files=["res://.godot/imported/ice_lantern_Color_01a233a2-3940-73cd-8326-328d3da48aff.jpg-2955504b31bce3b68198d7b51853e636.ctex"]
+dest_files=["res://.godot/imported/ice_lantern_Color_01a233a2-3940-73cd-8326-328d3da48aff.jpg-2955504b31bce3b68198d7b51853e636.s3tc.ctex", "res://.godot/imported/ice_lantern_Color_01a233a2-3940-73cd-8326-328d3da48aff.jpg-2955504b31bce3b68198d7b51853e636.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

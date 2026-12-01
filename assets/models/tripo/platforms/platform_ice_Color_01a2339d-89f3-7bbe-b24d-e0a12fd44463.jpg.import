@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqok6ow7t5bih"
-path="res://.godot/imported/platform_ice_Color_01a2339d-89f3-7bbe-b24d-e0a12fd44463.jpg-788fd91bec875e3801771522ec347d94.ctex"
+path.s3tc="res://.godot/imported/platform_ice_Color_01a2339d-89f3-7bbe-b24d-e0a12fd44463.jpg-788fd91bec875e3801771522ec347d94.s3tc.ctex"
+path.etc2="res://.godot/imported/platform_ice_Color_01a2339d-89f3-7bbe-b24d-e0a12fd44463.jpg-788fd91bec875e3801771522ec347d94.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0f3d52b0df0b07f6a618bd5b9a740f29"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/platforms/platform_ice_Color_01a2339d-89f3-7bbe-b24d-e0a12fd44463.jpg"
-dest_files=["res://.godot/imported/platform_ice_Color_01a2339d-89f3-7bbe-b24d-e0a12fd44463.jpg-788fd91bec875e3801771522ec347d94.ctex"]
+dest_files=["res://.godot/imported/platform_ice_Color_01a2339d-89f3-7bbe-b24d-e0a12fd44463.jpg-788fd91bec875e3801771522ec347d94.s3tc.ctex", "res://.godot/imported/platform_ice_Color_01a2339d-89f3-7bbe-b24d-e0a12fd44463.jpg-788fd91bec875e3801771522ec347d94.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

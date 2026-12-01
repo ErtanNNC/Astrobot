@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6xirk84u7xwy"
-path="res://.godot/imported/hurdaci_ch4_rig_lite_Color_01a233a6-0172-7096-9ec7-01a76fcb7f9d.jpg-e2cbf3411552c537e49db485adb326d9.ctex"
+path.s3tc="res://.godot/imported/hurdaci_ch4_rig_lite_Color_01a233a6-0172-7096-9ec7-01a76fcb7f9d.jpg-e2cbf3411552c537e49db485adb326d9.s3tc.ctex"
+path.etc2="res://.godot/imported/hurdaci_ch4_rig_lite_Color_01a233a6-0172-7096-9ec7-01a76fcb7f9d.jpg-e2cbf3411552c537e49db485adb326d9.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5dbf9e39e7ace6ba2a3a7d39e5d4f59b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/rigged/hurdaci_ch4_rig_lite_Color_01a233a6-0172-7096-9ec7-01a76fcb7f9d.jpg"
-dest_files=["res://.godot/imported/hurdaci_ch4_rig_lite_Color_01a233a6-0172-7096-9ec7-01a76fcb7f9d.jpg-e2cbf3411552c537e49db485adb326d9.ctex"]
+dest_files=["res://.godot/imported/hurdaci_ch4_rig_lite_Color_01a233a6-0172-7096-9ec7-01a76fcb7f9d.jpg-e2cbf3411552c537e49db485adb326d9.s3tc.ctex", "res://.godot/imported/hurdaci_ch4_rig_lite_Color_01a233a6-0172-7096-9ec7-01a76fcb7f9d.jpg-e2cbf3411552c537e49db485adb326d9.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

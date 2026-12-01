@@ -26,11 +26,18 @@ const SKINS := {
 }
 ## Tripo Studio görünüşleri (assets/models/tripo/enemies): tür → bölüm → dosya. Dosya yoksa eski SKINS kullanılır.
 const TRIPO := {
-	"vidabocek": {"chapter1": "vidabocek", "chapter2": "vidabocek_ch2", "chapter3": "vidabocek_ch3", "chapter4": "vidabocek_ch4"},
-	"zipzip": {"chapter1": "zipzip", "chapter2": "zipzip_ch2", "chapter3": "zipzip_ch3", "chapter4": "zipzip_ch4"},
-	"atici": {"chapter1": "atici", "chapter2": "atici_ch2", "chapter3": "atici", "chapter4": "atici_ch4"},
-	"dikenli": {"chapter1": "dikenli", "chapter3": "dikenli_ch3"},
+	"vidabocek": {"chapter1": "vidabocek", "chapter2": "vidabocek_ch2", "chapter3": "vidabocek_ch3", "chapter4": "vidabocek_ch4",
+		"chapter5": "vidabocek_ch5"},
+	"zipzip": {"chapter1": "zipzip", "chapter2": "zipzip_ch2", "chapter3": "zipzip_ch3", "chapter4": "zipzip_ch4",
+		"chapter5": "zipzip_ch5"},
+	"atici": {"chapter1": "atici", "chapter2": "atici_ch2", "chapter3": "atici_ch3", "chapter4": "atici_ch4",
+		"chapter5": "atici_ch5"},
+	"dikenli": {"chapter1": "dikenli", "chapter2": "dikenli_ch2", "chapter3": "dikenli_ch3", "chapter4": "dikenli_ch4",
+		"chapter5": "dikenli_ch5"},
 }
+## Hurda Goblin iskeleti bölüme göre (hepsi Mixamo düzeni; animasyonlar ortak)
+const HURDACI_RIG := {"chapter1": "hurdaci_rig_lite", "chapter2": "hurdaci_ch2_rig_lite", "chapter3": "hurdaci_ch3_rig_lite",
+	"chapter4": "hurdaci_ch4_rig_lite", "chapter5": "hurdaci_ch5_rig_lite"}
 ## Görünüş kutusu (m): genişlik, yükseklik
 const TRIPO_SIZE := {"vidabocek": Vector2(1.25, 1.0), "zipzip": Vector2(1.1, 1.25), "atici": Vector2(1.3, 1.0),
 	"dikenli": Vector2(1.3, 1.15), "hurdaci": Vector2(1.6, 1.45)}
@@ -154,7 +161,8 @@ func _tripo_model() -> Node3D:
 	var box := Vector3(sz.x, sz.y, sz.x)
 	var m: Node3D = null
 	if kind == "hurdaci":
-		m = BossSkin.rigged("rigged/hurdaci_rig_lite.glb", {"Walk": "rigged/anims/hurdaci_run.glb",
+		var rig: String = HURDACI_RIG.get(_chapter_name(), "hurdaci_rig_lite")
+		m = BossSkin.rigged("rigged/" + rig + ".glb", {"Walk": "rigged/anims/hurdaci_run.glb",
 			"Idle": "rigged/anims/hurdaci_idle.glb"}, Vector3(sz.y * 1.4, sz.y, sz.y * 1.4))
 		if m == null:
 			m = BossSkin.fit("enemies/hurdaci.glb", Vector3(sz.y * 1.4, sz.y, sz.y * 1.4))

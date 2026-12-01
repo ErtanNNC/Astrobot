@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm36ie3nkwso8"
-path="res://.godot/imported/tile_toy_Color_01a2339d-fc7c-794a-ab45-e974529e312e.jpg-01c17fefa3e08e1bc49919acfd5dfcfa.ctex"
+path.s3tc="res://.godot/imported/tile_toy_Color_01a2339d-fc7c-794a-ab45-e974529e312e.jpg-01c17fefa3e08e1bc49919acfd5dfcfa.s3tc.ctex"
+path.etc2="res://.godot/imported/tile_toy_Color_01a2339d-fc7c-794a-ab45-e974529e312e.jpg-01c17fefa3e08e1bc49919acfd5dfcfa.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "eff10517a72c79813a52445383c1e6cb"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/tiles/tile_toy_Color_01a2339d-fc7c-794a-ab45-e974529e312e.jpg"
-dest_files=["res://.godot/imported/tile_toy_Color_01a2339d-fc7c-794a-ab45-e974529e312e.jpg-01c17fefa3e08e1bc49919acfd5dfcfa.ctex"]
+dest_files=["res://.godot/imported/tile_toy_Color_01a2339d-fc7c-794a-ab45-e974529e312e.jpg-01c17fefa3e08e1bc49919acfd5dfcfa.s3tc.ctex", "res://.godot/imported/tile_toy_Color_01a2339d-fc7c-794a-ab45-e974529e312e.jpg-01c17fefa3e08e1bc49919acfd5dfcfa.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6qox4ojmlt5a"
-path="res://.godot/imported/toy_soldier_Color_01a233a2-9a93-7476-89a0-72ae9f47b7f5.jpg-c85c712c427a19135a5292c836a4b58a.ctex"
+path.s3tc="res://.godot/imported/toy_soldier_Color_01a233a2-9a93-7476-89a0-72ae9f47b7f5.jpg-c85c712c427a19135a5292c836a4b58a.s3tc.ctex"
+path.etc2="res://.godot/imported/toy_soldier_Color_01a233a2-9a93-7476-89a0-72ae9f47b7f5.jpg-c85c712c427a19135a5292c836a4b58a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "799a87a995dca42b3c76d4633feee808"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/tripo/decor/toy_soldier_Color_01a233a2-9a93-7476-89a0-72ae9f47b7f5.jpg"
-dest_files=["res://.godot/imported/toy_soldier_Color_01a233a2-9a93-7476-89a0-72ae9f47b7f5.jpg-c85c712c427a19135a5292c836a4b58a.ctex"]
+dest_files=["res://.godot/imported/toy_soldier_Color_01a233a2-9a93-7476-89a0-72ae9f47b7f5.jpg-c85c712c427a19135a5292c836a4b58a.s3tc.ctex", "res://.godot/imported/toy_soldier_Color_01a233a2-9a93-7476-89a0-72ae9f47b7f5.jpg-c85c712c427a19135a5292c836a4b58a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

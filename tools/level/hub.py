@@ -5,6 +5,7 @@
 import math, os, sys, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lvl import Level
+import lvl
 
 L = Level("hub", "", "scenes/ui/hub.tscn", sky="indoor", music=None, water=None, safe=True,
           root_script="res://scripts/ui/hub.gd", seed=5)
@@ -59,10 +60,17 @@ for i, a in enumerate(("yay", "balon", "miknatis", "kaya")):
 
 # ---- Mobilya ve süsler ----
 # Kuzey: tezgâh (atölye masası), raflar, tablo
-L.model(F + "table_medium_long", -7.8, 0, -7.3, 0)        # çalışma tezgâhı
-L.model(F + "book_set", -8.6, 1.25, -7.4, 0.2); L.model(F + "lamp_table", -6.8, 1.0, -7.6)
-L.model(R + "jar_A_large", -7.6, 1.0, -7.0); L.model(R + "jar_C_small", -9.0, 1.0, -6.8)
+def tripo(path, x, z, size, ry):
+    """Tripo eşyası: en geniş kenarı 'size' m olacak şekilde ölçeklenir, tabanı yerde."""
+    lo, hi = lvl.glb_bounds(path)
+    sc = size / max(hi[0] - lo[0], hi[2] - lo[2])
+    L.model(path, x, -lo[1] * sc, z, ry, sc)
+
+
+tripo("tripo/hub/workbench.glb", -7.8, -7.45, 3.0, PI / 2)      # çalışma tezgâhı (önü odaya bakar)
 L.model(F + "chair_stool_wood", -7.6, 0, -5.9)
+tripo("tripo/hub/map_table.glb", -4.6, 0.6, 1.9, 0)              # dünya haritası masası
+L.solid(-4.6, 0.5, 0.6, 1.8, 1.0, 1.8)
 L.solid(-7.8, 0.5, -7.3, 3.0, 1.0, 2.0)
 L.model(F + "shelf_B_large_decorated", -8, 2.9, -8.25, 0)
 L.model(F + "pictureframe_large_A", -4, 2.6, -8.25, 0)

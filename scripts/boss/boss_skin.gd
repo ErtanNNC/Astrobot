@@ -117,6 +117,7 @@ static func rigged(file: String, anims: Dictionary, size: Vector3, bottom := Vec
 		if a:
 			var c := a.duplicate() as Animation
 			c.loop_mode = Animation.LOOP_NONE if String(k).to_lower().contains("hurt") else Animation.LOOP_LINEAR
+			_fit_hips(c, skel as Skeleton3D)
 			lib.add_animation(k, c)
 	var ap := AnimationPlayer.new()
 	ap.name = "AnimationPlayer"
@@ -124,6 +125,24 @@ static func rigged(file: String, anims: Dictionary, size: Vector3, bottom := Vec
 	ap.root_node = NodePath("..")
 	ap.add_animation_library("", lib)
 	return h
+
+
+## Başka bir iskeletten gelen animasyonun kalça konumunu bu iskeletin kalça yüksekliğine ölçekler
+## (aynı Mixamo kemik adları, farklı boy: ör. Hurda Goblin animasyonları bölüm goblinlerinde).
+static func _fit_hips(a: Animation, skel: Skeleton3D) -> void:
+	for t in a.get_track_count():
+		if a.track_get_type(t) != Animation.TYPE_POSITION_3D or a.track_get_key_count(t) == 0:
+			continue
+		var bone := skel.find_bone(String(a.track_get_path(t).get_concatenated_subnames()))
+		if bone < 0 or not skel.get_bone_name(bone).ends_with("Hips"):
+			continue
+		var first: Vector3 = a.track_get_key_value(t, 0)
+		var rest_y := skel.get_bone_rest(bone).origin.y
+		if absf(first.y) < 1e-5 or absf(rest_y / first.y - 1.0) < 0.03:
+			continue
+		var r := rest_y / first.y
+		for i in a.track_get_key_count(t):
+			a.track_set_key_value(t, i, a.track_get_key_value(t, i) * r)
 
 
 static func _clip(file: String) -> Animation:

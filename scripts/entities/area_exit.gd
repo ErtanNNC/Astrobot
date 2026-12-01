@@ -1,7 +1,7 @@
 extends Area3D
-## Alan çıkışı: parlayan bir kapı/ışık halkası. Bip girince alan biter ve sıradaki alana geçilir.
+## Alan çıkışı: Tripo bitiş kemeri (yoksa parlayan halka). Bip girince alan biter ve sıradaki alana geçilir.
 
-var _ring: MeshInstance3D
+var _ring: Node3D
 var _done := false
 var _t := 0.0
 
@@ -16,6 +16,14 @@ func _ready() -> void:
 	cs.shape = b
 	cs.position.y = 1.5
 	add_child(cs)
+	var gate := BossSkin.fit("items/goal_gate.glb", Vector3(3.8, 3.8, 1.9))
+	if gate:
+		_ring = Node3D.new()
+		add_child(_ring)
+		_ring.add_child(gate)
+		_add_light()
+		body_entered.connect(_on_body)
+		return
 	var t := TorusMesh.new()
 	t.inner_radius = 1.25
 	t.outer_radius = 1.5
@@ -39,17 +47,24 @@ func _ready() -> void:
 	pad.bottom_radius = 1.7
 	pad.height = 0.2
 	add_child(AbilityModels.mesh_node(pad, AbilityModels.mat(Color(0.95, 0.75, 0.3), 0.4, 0.3), Vector3(0, 0.1, 0)))
+	_add_light()
+	body_entered.connect(_on_body)
+
+
+func _add_light() -> void:
 	var light := OmniLight3D.new()
 	light.light_color = Color(1, 0.85, 0.4)
 	light.light_energy = 2.0
 	light.omni_range = 6.0
 	light.position.y = 1.6
 	add_child(light)
-	body_entered.connect(_on_body)
 
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _ring.get_child_count() > 0:
+		_ring.scale = Vector3.ONE * (1.0 + sin(_t * 3.0) * 0.015)   # Tripo kemeri: hafif nefes alma
+		return
 	_ring.rotation.y = sin(_t) * 0.2
 	_ring.scale = Vector3.ONE * (1.0 + sin(_t * 3.0) * 0.04)
 

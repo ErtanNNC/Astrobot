@@ -69,5 +69,5 @@ for i in range(6):
     L.model("kaykit/medieval/flag_red.gltf", x, 9.2, z, 0, 5.0)
 
 # Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
-L.landmarks([("tripo/decor/lightning_rod.glb", 34), ("tripo/decor/lightning_rod.glb", 34)], drop=22.0)
+L.landmarks([("tripo/decor/lightning_rod.glb", 34), ("tripo/decor/lightning_rod.glb", 34), ("tripo/world/floating_island.glb", 20)], drop=22.0)
 L.write()

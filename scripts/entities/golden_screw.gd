@@ -39,7 +39,7 @@ func _ready() -> void:
 
 
 static func make_model() -> Node3D:
-	var skin := BossSkin.fit("items/golden_screw.glb", Vector3(0.95, 1.15, 0.95), Vector3(0, -0.55, 0))
+	var skin := BossSkin.fit("items/golden_screw_v2.glb", Vector3(0.95, 1.15, 0.95), Vector3(0, -0.55, 0))
 	if skin:
 		return skin
 	var root := Node3D.new()

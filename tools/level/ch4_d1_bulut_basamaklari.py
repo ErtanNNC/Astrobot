@@ -144,5 +144,5 @@ L.setpiece("skywhale", 0, 5, -72, (0, 17, -96), size=(18, 12, 3), ry=0.6)
 # Hikâye anı (2026-11-22; docs/features/hikaye/design.md): Statik yolun ilerisinde belirir ve kaçar
 L.setpiece("statik", 0, 0, 2.0, (0, 9, -9), size=(10, 4, 2))
 # Uzak manzara: Tripo Studio simgeleri (bkz. docs/features/tripo-kutuphanesi)
-L.landmarks([("tripo/world/cloud_castle.glb", 40), ("tripo/decor/lightning_rod.glb", 34)], drop=22.0)
+L.landmarks([("tripo/world/cloud_castle.glb", 40), ("tripo/decor/lightning_rod.glb", 34), ("tripo/world/floating_island.glb", 20)], drop=22.0)
 L.write()
