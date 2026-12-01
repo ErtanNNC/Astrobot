@@ -83,6 +83,7 @@ Geliştiricinin ücretli Tripo Studio hesabında metinden üretildi (HD v3.1, 2K
 | `assets/models/tripo/bosses/snow_giant_head.glb` | Kardan Dev'in başı ve buz tacı | 01a232b3-f4d5-7e47-ae74-6a17da236efc | 2026-12-01 |
 | `assets/models/tripo/bosses/snow_giant_body.glb` | Kardan Dev'in gövdesi | 01a232bc-4277-7218-bdcb-e041b899f833 | 2026-12-01 |
 | `assets/models/tripo/bosses/crane_tower.glb` | Hurdacı Vinç'in kafes kulesi | 01a232ba-2282-7388-8426-685dd3260a5e | 2026-12-01 |
+| `assets/models/tripo/**` (diğer 54 model, 4 iskelet, 11 animasyon: düşmanlar, karakterler, eşyalar, dünya, süs) | kütüphane; her birinin görev kimliği `tools/tripo/library.tsv` içinde | bkz. library.tsv | 2026-12-01 |
 
 ## Mixamo (Adobe)
 Bip'in animasyonları (Idle, Walking, Running, Jump, Falling Idle, Hanging Idle, Waving Gesture, Victory Idle) https://www.mixamo.com — Adobe'nin koşullarına göre oyunlarda ve ticari projelerde telifsiz kullanılabilir; animasyon dosyaları tek başına dağıtılamaz. Oyunun içinde kullanmak serbest.

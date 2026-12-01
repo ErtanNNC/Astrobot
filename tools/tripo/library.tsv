@@ -1,0 +1,71 @@
+key	folder	task_id	note
+crane_cabin	bosses	01a232b3-b087-7e26-ac31-39a50e45dae3	Hurdacı Vinç kabini
+static_cloud	bosses	01a232b3-ccc4-7b5c-987f-dfde16e4da75	Statik
+snow_giant_head	bosses	01a232b3-f4d5-7e47-ae74-6a17da236efc	Kardan Dev başı
+crane_tower	bosses	01a232ba-2282-7388-8426-685dd3260a5e	Hurdacı Vinç kulesi
+snow_giant_body	bosses	01a232bc-4277-7218-bdcb-e041b899f833	Kardan Dev gövdesi
+vidabocek	enemies	01a232ea-9d00-7ccc-a627-46018499bb89	Vidaböcek (B1)
+zipzip	enemies	01a232ea-9ff8-760f-885d-fbd38b380001	Zıpzıp (B1)
+hurdaci	enemies	01a232ea-a3d0-793a-9db9-2bf05a89e5b9	Hurda Goblin (T-poz, iskeletlenebilir)
+atici	enemies	01a232ea-a6a9-74ee-99cb-41210d9ddfc6	Atıcı (uçan drone)
+dikenli	enemies	01a232ea-a9bb-73e7-b15c-518aeae0c7ae	Dikenli
+vidabocek_ch2	enemies	01a232eb-003b-7ee6-8ce0-3444c2e16ba0	Vidaböcek B2: paslı yengeç
+zipzip_ch2	enemies	01a232eb-02f3-7a00-aeac-e10a1724cb0a	Zıpzıp B2: robot kurbağa
+vidabocek_ch3	enemies	01a232eb-05b3-74ba-bd7f-31b281d22426	Vidaböcek B3: buz örümcek
+zipzip_ch3	enemies	01a232eb-08c3-7c0c-9e41-084686804a82	Zıpzıp B3: kar tavşanı
+vidabocek_ch4	enemies	01a232eb-0bb9-77d1-858f-9a4af996c3bd	Vidaböcek B4: fırtına yaratığı
+piril	characters	01a232ed-8516-718c-9d02-a8cbe0589dc5	Pırıl (ateş böceği lamba-drone)
+lost_robot	characters	01a232ed-87e8-7c7b-9759-bd7c5cc4dd16	kayıp atölye robotu (T-poz)
+captain	bosses	01a232ed-8abf-7f1c-b859-be29a4243281	Paslı Kaptan (fanuslu balık robot)
+bip_alt	characters	01a232ed-8db5-72c6-8114-f394d06d8c91	Bip yedek modeli (T-poz)
+battery	items	01a232ed-90be-7eb7-ad30-394785ec428d	pil
+golden_screw	items	01a232ed-938a-7237-82ce-379e5ad04a47	altın vida
+core_cell	items	01a232ed-d04f-75f1-8c48-20515f54eba5	Çekirdek Pil
+checkpoint	items	01a232ed-d357-7995-a076-559b4f65f312	kontrol noktası (şarj istasyonu)
+crate	items	01a232ed-d65a-7300-8b99-064bc979255e	kırılan sandık
+trampoline	items	01a232ed-d927-78ca-a06f-5d37564316c6	trambolin
+src_spring	sources	01a232f1-ddf3-77c1-a833-bf5452bcc1de	Yay kaynağı
+src_balloon	sources	01a232f1-e10d-75a3-9ad2-5a91e86d4768	Balon kaynağı
+src_magnet	sources	01a232f1-e469-75e8-b88c-04f42f269143	Mıknatıs kaynağı
+src_rock	sources	01a232f1-e76c-76b5-b457-8510b62f64e4	Kaya kaynağı
+src_propeller	sources	01a232f1-ea71-7781-9e23-e8d8e3e90916	Pervane kaynağı
+src_ice	sources	01a232f1-ed71-7492-81dc-f496fb9558d1	Buz kaynağı
+heavy_button	items	01a232f1-f042-7e40-b70d-d6a9580456e4	ağır buton
+gate	items	01a232f1-f30b-77c0-a7ce-d7c673e9dbec	kapı
+metal_block	items	01a232f5-f162-7d52-b2f8-32b3e664b8c7	metal blok (Mıknatıs)
+cannon	items	01a232f5-f47b-732a-b85f-8f2e0fd5c94d	fırlatma topu
+generator_tower	world	01a232f5-f737-7b35-90d3-99091b984cd0	Ana Jeneratör kulesi
+workshop	world	01a232f5-fa44-7d9e-a620-4a26028a5e53	Atölye binası
+lighthouse	world	01a232f5-fd41-7b8d-ad68-43ca32e242ca	fener (B2)
+rusty_ship	world	01a232f6-002c-7eab-9f4f-c87c44ebbb6b	paslı gemi (B2)
+ice_gate	world	01a232f6-032c-7f20-9cd5-145ae90abc31	buz mağarası girişi (B3)
+cloud_castle	world	01a232f6-0647-7a36-93bb-aaca1e76117d	bulut kalesi (B4)
+toy_house	world	01a232f6-0959-73a5-b2b2-28865b017741	oyuncak kasabası evi (B5)
+observatory	world	01a232f7-d5c2-789c-997c-22c5b786f7f3	gözlemevi (B5)
+volcano	world	01a232f7-d8a9-7457-8dbe-2ed97b7ee1fc	volkan (B5)
+pier	world	01a232f7-db63-725c-9453-1e8168cec3cf	iskele parçası (B2)
+scrap_pile	decor	01a232f9-0fe3-70e7-a1d4-f860e854984f	hurda yığını
+barrels	decor	01a232f9-12b8-7079-aab3-d3c89823afd6	varil grubu
+lightning_rod	decor	01a232f9-15c9-7e96-b7b1-3acf64643445	paratoner (B4 patron)
+ice_crystals	decor	01a232f9-188e-70fd-bd30-0b19cd985782	buz kristali kümesi
+island_tree	decor	01a232f9-1b5f-7f10-9fc1-6c4f95371524	ada ağacı
+signpost	decor	01a232f9-1e61-71f6-abe2-3ed48e6c4e80	yön tabelası
+wardrobe	hub	01a232f9-3f00-76f9-aaa1-12c4c15f5237	kostüm dolabı (Atölye)
+hurdaci_rig	rigged	01a232fb-2064-74c7-997d-677e676807ab	Hurda Goblin iskeleti (Mixamo düzeni)
+lost_robot_rig	rigged	01a232fb-2261-73e0-bef7-4e23b14ddf69	kayıp robot iskeleti (Mixamo düzeni)
+bip_alt_rig	rigged	01a232fb-2455-74ca-b9f2-d985e074407c	Bip yedeği iskeleti (Mixamo düzeni)
+captain_rig	rigged	01a232fb-2650-7783-bc4b-3a7c930152a6	Paslı Kaptan iskeleti (Mixamo düzeni)
+atici_ch2	enemies	01a232fb-87bd-78d6-9d03-e90c661be4a3	Atıcı B2: robot martı
+dikenli_ch3	enemies	01a232fb-8af2-714c-8fcb-ac6f0f451145	Dikenli B3: buz kirpisi
+zipzip_ch4	enemies	01a232fb-8dd1-744c-aa5f-a81a9456e394	Zıpzıp B4: bulut ponponu
+atici_ch4	enemies	01a232fb-90ce-72b0-af0c-df4fc9b1d046	Atıcı B4: robot eşek arısı
+tv	hub	01a23301-035b-752d-ae05-e8395deb8327	televizyon (Atölye, ara sahne tekrarı)
+charge_bed	hub	01a23301-0674-75e3-a994-f54552682221	Bip'in şarj yatağı (Atölye)
+spike_trap	hazards	01a23301-0978-7619-8847-b927615d89ca	diken tuzağı karosu
+platform_metal	platforms	01a23301-0c88-774d-b52c-c9f4929c08ef	hareketli metal platform
+platform_cloud	platforms	01a23301-0f8d-7c01-972a-10d9a0df8c3e	bulut platform (B4)
+snowman	decor	01a23301-12c9-795a-8f98-79fcdb0b1b02	küçük kardan adam (B3)
+anchor	decor	01a23303-3260-711a-a11a-85d3b0bf8f88	çapa (B2)
+toy_blocks	decor	01a23303-356d-7438-9961-5441ac151d28	oyuncak blok yığını (B5)
+flower_bush	decor	01a23303-3870-73e9-9a43-d916310bf06b	çiçekli çalı (B1)
+gear_platform	platforms	01a23303-3b87-7b16-a856-d416db31d765	dişli platform
