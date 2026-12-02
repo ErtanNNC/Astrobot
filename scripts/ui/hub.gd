@@ -7,6 +7,8 @@ extends Node3D
 const OPENING := "res://scenes/story/opening.tscn"
 
 static var skip_title := false   ## oyundan "Atölye'ye dön" ile gelinince giriş atlanır
+const LOCK_ICON := preload("res://assets/ui/kenney/icons/locked.png")
+static var paywall_pending := false   ## kilitli bölüme gidilmek istendi: Atölye açılınca satın alma ekranı
 
 var bip: Bip
 var cam
@@ -27,6 +29,8 @@ var _t := 0.0
 func _ready() -> void:
 	var rig := $GameRig
 	Settings.apply_graphics.call_deferred()
+	FullGame.changed.connect(_on_full_game_changed)
+	FullGame.message.connect(_on_full_game_message)
 	bip = rig.get_node("Bip")
 	cam = rig.get_node("FollowCamera")
 	hud = rig.get_node("UI/HUD")
@@ -170,6 +174,9 @@ func _enter_hub(_animated: bool) -> void:
 	anim.play("RobotArmature|Robot_Wave")
 	anim.queue("RobotArmature|Robot_Idle")
 	_announce_bonus.call_deferred()
+	if paywall_pending:
+		paywall_pending = false
+		open_paywall.call_deferred()
 
 
 ## Final bittiyse bonus bölümü bir kez duyur (oyuncu Gizli Adalar'ın açıldığını bilsin).
@@ -318,6 +325,9 @@ func _play_pressed() -> void:
 		var has_screw: bool = d.get("golden_screws", []).has(a["id"] + "_vida")
 		var label: String = tr(a["name"]) + ("  ✓" if has_screw else "")
 		var b := UIKit.button(grid, label, func(): _start_area(last, a))
+		if FullGame.is_area_locked(a["id"]):
+			b.icon = LOCK_ICON          # Tam oyunla açılır
+			b.expand_icon = false
 		b.custom_minimum_size = Vector2(320, 56)
 		b.add_theme_font_size_override("font_size", 22)
 	UIKit.button(v, "Geri", _close_overlay)
@@ -340,6 +350,9 @@ func _unlocked_areas(d: Dictionary) -> Array:
 
 
 func _start_area(slot: int, a: Dictionary) -> void:
+	if FullGame.is_area_locked(a["id"]):
+		open_paywall()
+		return
 	_close_overlay()
 	bip.controls_enabled = false
 	GameState.start_slot(slot, false)
@@ -351,6 +364,9 @@ func _start_area(slot: int, a: Dictionary) -> void:
 
 
 func _start_game(slot: int, fresh: bool) -> void:
+	if not fresh and FullGame.is_area_locked(GameState.slot_summary(slot).get("area", "ch1_atolye")):
+		open_paywall()
+		return
 	_close_overlay()
 	bip.controls_enabled = false
 	GameState.start_slot(slot, fresh)
@@ -616,6 +632,9 @@ func _area_badge(b: Button, stars: int, best_time: float) -> void:
 
 
 func _play_area(i: int, id: String) -> void:
+	if FullGame.is_area_locked(id):
+		open_paywall()
+		return
 	_close_overlay()
 	bip.controls_enabled = false
 	GameState.start_slot(i, false)
@@ -831,6 +850,8 @@ func open_quick_menu() -> void:
 	if has:
 		UIKit.button(v, "Devam", func(): _start_game(GameState.last_played_slot(), false), UIKit.GREEN)
 	UIKit.button(v, "Yeni Oyun", _new_game_pick, UIKit.GREEN if not has else UIKit.BLUE)
+	if not FullGame.is_unlocked():
+		UIKit.button(v, "Tam Oyun", open_paywall, UIKit.YELLOW)
 	UIKit.button(v, "Kayıtlar", _open_slots_list)
 	UIKit.button(v, "Ayarlar", func(): _close_overlay(); _open_settings())
 	UIKit.button(v, "Koleksiyon", _open_collection)
@@ -847,6 +868,58 @@ func _new_game_pick() -> void:
 			_start_game(i, true)
 			return
 	_open_slots_list()
+
+
+# ---------- Tam oyun (Bölüm 1 ücretsiz) ----------
+
+## "Macera devam ediyor": Bölüm 2–5'i tek seferlik satın almayla açar. Baskısız: zamanlayıcı yok,
+## her zaman "Sonra" ile Atölye'ye dönülür. Hata ve iptal her zaman bir mesajla biter. docs/features/tam-oyun/design.md
+func open_paywall() -> void:
+	if FullGame.is_unlocked():
+		return
+	var v := _new_overlay(640)
+	UIKit.title(v, "Macera devam ediyor!")
+	var l := UIKit.title(v, "Dişli Adası'nın geri kalanı seni bekliyor: Liman, Buzlu Zirve, Bulut Kalesi ve Gizli Adalar. 14 yeni alan, 3 patron, yeni yetenekler ve kurtarılacak robotlar.", 22)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(580, 0)
+	var note := UIKit.title(v, "Tek seferlik satın alma · Reklam yok · Abonelik yok", 18)
+	note.add_theme_color_override("font_color", Color(0.35, 0.3, 0.25))
+	var price := FullGame.price_text
+	UIKit.button(v, tr("Tam oyunu aç") + (" · " + price if price != "" else ""), func(): FullGame.buy(), UIKit.GREEN)
+	UIKit.button(v, "Satın alımları geri yükle", func(): FullGame.restore(), UIKit.BLUE)
+	UIKit.button(v, "Sonra", _close_overlay)
+	_focus_first(v)
+
+
+func _on_full_game_changed(unlocked: bool) -> void:
+	if not unlocked:
+		return
+	_close_overlay()
+	Sfx.play("secret")
+	Fx.confetti(bip.global_position + Vector3.UP * 1.8)
+	var v := _new_overlay(560)
+	UIKit.title(v, "Tam oyun açıldı!")
+	var l := UIKit.title(v, "Teşekkürler! Kapıdan çıkınca macera kaldığın yerden sürer.", 22)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(500, 0)
+	UIKit.button(v, "Harika!", _close_overlay, UIKit.GREEN)
+	_focus_first(v)
+
+
+func _on_full_game_message(text: String) -> void:
+	if _overlay == null:
+		return
+	var box := _overlay.find_children("*", "VBoxContainer", true, false)
+	if box.is_empty():
+		return
+	var old := _overlay.find_child("StoreMsg", true, false)
+	if old:
+		old.queue_free()
+	var m := UIKit.title(box[0], text, 20)
+	m.name = "StoreMsg"
+	m.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	m.custom_minimum_size = Vector2(560, 0)
+	m.add_theme_color_override("font_color", Color(0.75, 0.25, 0.2))
 
 
 func _new_overlay(width := 460.0) -> VBoxContainer:

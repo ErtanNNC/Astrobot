@@ -63,6 +63,13 @@ var _deaths_here := 0   ## aynı kontrol noktasından sonra kaç kez ölündü (
 
 
 func _ready() -> void:
+	if FullGame.is_area_locked(area_id):
+		Scenes.go.call_deferred(scene_file_path)   # kilitli alan doğrudan açıldıysa: Atölye + satın alma ekranı
+		set_process(false)
+		set_physics_process(false)
+		set_process_input(false)
+		set_process_unhandled_input(false)
+		return
 	var rig := $GameRig
 	Settings.apply_graphics.call_deferred()
 	bip = rig.get_node("Bip")

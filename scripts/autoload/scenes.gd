@@ -42,6 +42,12 @@ func draw_antenna(c: Vector2, k: float) -> void:
 func go(path: String) -> void:
 	if _busy:
 		return
+	if FullGame.is_scene_locked(path):
+		# Kilitli bölüm: Atölye'ye git, satın alma ekranı açılır (bkz. FullGame)
+		var hub_script = load("res://scripts/ui/hub.gd")
+		hub_script.skip_title = true
+		hub_script.paywall_pending = true
+		path = "res://scenes/ui/hub.tscn"
 	_busy = true
 	_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tw := create_tween()

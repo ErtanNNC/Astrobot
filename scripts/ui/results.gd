@@ -67,6 +67,8 @@ func _ready() -> void:
 		GameState.set_ability("")
 		var b2 := UIKit.button(btns, tr("Bölüm %d: %s") % [ch + 1, tr(GameState.CHAPTER_NAMES[ch + 1])], func(): Scenes.go(nxt["scene"]), UIKit.BLUE)
 		b2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if FullGame.is_chapter_locked(ch + 1):
+			b2.icon = preload("res://assets/ui/kenney/icons/locked.png")   # Tam oyun: Atölye'de satın alma ekranı açılır
 	GameState.save(true)
 
 

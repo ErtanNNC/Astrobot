@@ -83,6 +83,7 @@ func _ready() -> void:
 	_row("show_fps", "Kare hızını göster")
 	if Settings.dev_mode():
 		_row("dev_all_areas", "Tüm alanlar açık (test)")
+		_row("dev_locked", "Kilitliymiş gibi göster (test)")
 	_slider("master_vol", "Genel ses")
 	_slider("music_vol", "Müzik")
 	_slider("sfx_vol", "Efektler")

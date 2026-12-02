@@ -34,6 +34,8 @@ var daily_progress := 0
 var daily_done := false
 var daily_streak := 0         ## art arda bitirilen gün
 var bonus_batteries := 0      ## günlük görevlerden kazanılan pil (kostüm/iz açmaya sayılır)
+var full_game := false        ## tam oyun satın alındı (FullGame); cihaza bağlı, ilerleme silinince kalır
+var dev_locked := false       ## test: tam oyun alınmamış gibi davran (satın alma ekranını denemek için)
 var dev_all_areas := false    ## test: Alan Seç'te bütün alanlar açık; yalnızca test sürümünde görünür (dev_mode)
 
 
@@ -180,6 +182,8 @@ func load_settings() -> void:
 	shadows_on = cfg.get_value("graphics", "shadows_on", shadows_on)
 	skin = cfg.get_value("player", "skin", skin)
 	dev_all_areas = cfg.get_value("dev", "all_areas", dev_all_areas)
+	dev_locked = cfg.get_value("dev", "locked", dev_locked)
+	full_game = cfg.get_value("store", "full_game", full_game)
 	show_fps = cfg.get_value("graphics", "show_fps", show_fps)
 	language = cfg.get_value("player", "language", language)
 	trail = cfg.get_value("player", "trail", trail)
@@ -213,6 +217,8 @@ func save_settings() -> void:
 	cfg.set_value("graphics", "shadows_on", shadows_on)
 	cfg.set_value("player", "skin", skin)
 	cfg.set_value("dev", "all_areas", dev_all_areas)
+	cfg.set_value("dev", "locked", dev_locked)
+	cfg.set_value("store", "full_game", full_game)
 	cfg.set_value("graphics", "show_fps", show_fps)
 	cfg.set_value("player", "language", language)
 	cfg.set_value("player", "trail", trail)

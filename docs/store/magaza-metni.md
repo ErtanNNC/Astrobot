@@ -13,7 +13,7 @@ Fırtınada anteni yıldırım çarpan küçük tamir robotu Bip artık dokundu�
 • **Gizli köşeler:** her alanda bir Altın Vida ve saklı pil sandıkları; kurtarılmayı bekleyen robotlar.
 • **Kostüm Dolabı:** topladığın pillerle Bip'e yeni renkler aç.
 • **Telefon için tasarlandı:** büyük, başparmağa yakın butonlar; ayarlanabilir buton boyutu ve sol el modu. Gamepad ve klavye desteği.
-• Reklam yok, internet gerekmez, veri toplanmaz.
+• Bölüm 1 ücretsiz; tam oyun tek seferlik satın alma. Reklam yok, abonelik yok, internet gerekmez, veri toplanmaz.
 
 ## Long description (EN)
 During a storm, lightning strikes the antenna of Bip, a tiny repair robot — and now Bip can **copy** the ability of anything it touches! Bring the light back to Gear Island.
@@ -23,7 +23,7 @@ During a storm, lightning strikes the antenna of Bip, a tiny repair robot — an
 • **Secrets everywhere:** a Golden Screw in every area, hidden battery crates and lost robots to rescue.
 • **Costume closet:** unlock new colors for Bip with the batteries you collect.
 • **Made for phones:** big thumb-friendly buttons, adjustable size, left-handed mode; gamepad and keyboard supported.
-• No ads, no internet required, no data collected.
+• Chapter 1 is free; the full game is a one-time purchase. No ads, no subscription, no internet required, no data collected.
 
 ## Ekran görüntüleri ve öne çıkan görsel
 - Ekran görüntüleri: `build/magaza/01..08_*.png` (1920×1080, oyun içinden, yazı afişi yok). Yeniden üretmek için `GODOT=... tools/store/make_shots.sh`. Oyun yatay olduğu için yatay görüntüler kullanılır.

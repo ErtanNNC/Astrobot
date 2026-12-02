@@ -5,6 +5,15 @@ class_name LangEn
 ## Bkz. docs/features/dil/design.md
 
 const MESSAGES := {
+	# --- Tam oyun ---
+	"Macera devam ediyor!": "The adventure continues!", "Tam Oyun": "Full Game", "Tam oyunu aç": "Unlock full game",
+	"Satın alımları geri yükle": "Restore purchases", "Sonra": "Later", "Tam oyun açıldı!": "Full game unlocked!",
+	"Dişli Adası'nın geri kalanı seni bekliyor: Liman, Buzlu Zirve, Bulut Kalesi ve Gizli Adalar. 14 yeni alan, 3 patron, yeni yetenekler ve kurtarılacak robotlar.": "The rest of Gear Island awaits: the Harbor, the Frozen Peak, the Cloud Castle and the Hidden Isles. 14 new areas, 3 bosses, new abilities and robots to rescue.",
+	"Tek seferlik satın alma · Reklam yok · Abonelik yok": "One-time purchase · No ads · No subscription",
+	"Teşekkürler! Kapıdan çıkınca macera kaldığın yerden sürer.": "Thank you! Step through the door to continue your adventure.",
+	"Test: tam oyun açıldı": "Test: full game unlocked", "Tam oyun zaten açık": "Full game is already unlocked",
+	"Satın alma şu an kullanılamıyor. Oyunu Google Play'den indirdiğinden emin ol.": "Purchases are unavailable right now. Make sure you installed the game from Google Play.",
+	"Geri yüklenecek satın alma bulunamadı": "No purchases to restore", "Kilitliymiş gibi göster (test)": "Show as locked (test)",
 	# --- Genel düğmeler ---
 	"Devam": "Continue", "Yeni Oyun": "New Game", "Kayıtlar": "Saves", "Ayarlar": "Settings", "Koleksiyon": "Collection",
 	"Kostümler": "Costumes", "Çıkış": "Quit", "Kapat": "Close", "Geri": "Back", "Evet": "Yes", "Hayır": "No", "Sil": "Delete",

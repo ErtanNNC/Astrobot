@@ -57,6 +57,7 @@ keşfet → kopyalanabilir nesne bul → yeteneği kopyala → engeli/bulmacayı
 | Ana menü | implemented | MVP | Giriş ekranı, oynanabilir atölye ana menüsü, ayarlar, duraklatma menüsü | [design](features/ana-menu/design.md) |
 | Kayıt | implemented | MVP | 3 kayıt yuvası, kontrol noktalarında otomatik kayıt, ayrı ayar dosyası | [design](features/kayit/design.md) |
 | Patron | implemented | MVP | Bölüm 1 sonunda Hurdacı Vinç (3 aşama); ayrıntı Bölüm 1 notunda | [bölüm 1](features/bolum-1/design.md) |
+| Tam oyun | in progress | V1 | Bölüm 1 ücretsiz, Bölüm 2–5 tek seferlik satın alma; kilit ve satın alma ekranı hazır, Google Play ödemesi sırada | [design](features/tam-oyun/design.md) |
 | Kayıp robotlar | implemented | MVP | Fırtınada kaybolan atölye robotları kontrol noktalarının yanında el sallar; dokununca Atölye'ye ışınlanır ve orada dans eder (toplam 37) | [ana menü](features/ana-menu/design.md) |
 | HUD | implemented | MVP | Can, pil ve vida sayacı, taşınan yetenek simgesi, kayıt simgesi, sonuç ekranı | — |
 | Ses ve müzik | in progress | MVP | Her eyleme ses; bölüm müziği. Zıplama, iniş, adım, düşme sesleri ve test alanı müziği var | — |
