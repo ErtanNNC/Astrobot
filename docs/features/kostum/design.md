@@ -48,3 +48,25 @@ Kod: `GameState.HATS`, `hat_unlocked`, `best_stars`; `Settings.hat`; `bip_visual
 - Kemik adları Bip'inkilerle aynı (Mixamo düzeni), Bip'in bütün animasyonları (`bip_anims.res`) doğrudan oynar; yalnızca kalça konumu modelin ölçeğine çevrilir (`scripts/player/bip_alt.gd`).
 - Kostüm seçilince Bip'in modeli oyun içinde değişir (`bip_visuals.gd` `_rebuild_model`): anten ucu, şapka, yetenek rengi ve renk ayarları yeni modele taşınır. Kostüm Dolabı kartında da bu model görünür.
 - Ara sahnelerdeki Bip (açılış, kapanış) seçili kostümün modelini kullanır (`BipAlt.story_bip`).
+
+## Kendi Bip'imiz (2026-12-02)
+- Oyunun asıl Bip'i artık Tripo Studio ile üretilen özgün model: sarı kapsül kafa, koyu cam yüzde iki camgöbeği göz, tek anten, beyaz göğüs, turuncu botlar (`assets/models/tripo/rigged/bip_hero_rig_lite.glb`, ~13 bin üçgen, 1,2 m). Renk kostümleri bu modelin üstüne boyanır.
+- Model seçimi `BipAlt.kind_of(kostüm)`: kostümde `"model"` yoksa `"bip_hero"`; dosya yoksa sahnedeki Quaternius robotu kalır. Eski Pixabay Bip ve Paslı Kaptan'ın Pixabay modeli 2026-12-02'de silindi. Yedek Bip (`bip_alt`) ayrı kostüm olarak kalır.
+- Tripo iskeletinde kafa ucu kemiği kafanın ortasında kalır: kafanın tepesi ve modelin en yüksek noktası (anten topu) dinlenme pozunda ölçülür (`AbilityGear._measure_head`). Kopyalama ışığı anten topuna oturur.
+
+## Yetenek gövdede (2026-12-02)
+Kafa üstündeki küçük simge yerine yetenek Bip'in gövdesinde görünür (`scripts/player/ability_gear.gd`); Mıknatıs ve Buz'da simge kalır.
+
+| Yetenek | Görünüş |
+|---|---|
+| Yay | İki ayağın altında yeşil yay; Bip yay boyu kadar yükselir. Şarjda sıkışır, yükselirken uzar. |
+| Pervane | Kafanın tepesinden çubuklu, üç kanatlı pervane çıkar; yükselirken/atılırken hızla döner. |
+| Kaya | Gövde, kol, bacak ve kafa (yüz hariç) kırık taşlarla kaplanır (`sources/rock_chip.glb`, ~300 üçgen × 23); Bip %18 büyür; alınca taş kırıntısı patlar. |
+| Balon | Kafada küçük sönük balon; süzülürken şişip ipiyle yukarı çıkar, sallanır. |
+
+Parçalar kemiklerin dünya konumunu her karede izler (iki modelde de aynı çalışır). Pervane/Balon varken şapka gizlenir.
+
+## Animasyon aktarımı (2026-12-02)
+- Bip'in animasyonları (`assets/models/bip/bip_anims.res`, Mixamo) eski iskeletin dinlenme duruşuna göre kaydedildi. Tripo iskeletlerinin kemik dinlenme açıları çok farklı (ör. sağ ön kol 6° / 119°, uyluk 180° / 158–201°); dönüşleri olduğu gibi kopyalamak bacakları çaprazlıyor, gövdeyi döndürüyordu.
+- `BipAlt._retarget`: her kemik için dünya uzayındaki fark `G_kaynak · Dinlenme_kaynak⁻¹` hedefin dinlenmesine uygulanır. Kol ve bacak zincirlerinde hedefin dinlenmesi önce kaynağın kemik yönüne çevrilir (eski iskelette kollar aşağıda, Tripo'da yana açık). Eski iskeletin dinlenme dönüşleri: `scripts/player/bip_src_rest.gd` (yalnızca sayılar).
+- Kostüm kartında Bip -0,3 rad döndürülür: bekleme animasyonunda üst gövde hafifçe sola bükülür.

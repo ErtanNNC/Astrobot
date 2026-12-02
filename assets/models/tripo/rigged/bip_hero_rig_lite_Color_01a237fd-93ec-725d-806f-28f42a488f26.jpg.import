@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sdhhvv1pcctj"
-path="res://.godot/imported/fish_mecha_Alien.png-1c8c0d26f5ee4315e1183fdba0d8910d.ctex"
+uid="uid://v0hdyq7vhhb7"
+path="res://.godot/imported/bip_hero_rig_lite_Color_01a237fd-93ec-725d-806f-28f42a488f26.jpg-2b00e9db66e6825d6315d3d67427e1d6.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "11dc3c58c2ca04b367e34fae42801240"
+"md5": "0c828e63ec88068c093d4a7a1bd61f49"
 }
 
 [deps]
 
-source_file="res://assets/models/pixabay/fish_mecha_Alien.png"
-dest_files=["res://.godot/imported/fish_mecha_Alien.png-1c8c0d26f5ee4315e1183fdba0d8910d.ctex"]
+source_file="res://assets/models/tripo/rigged/bip_hero_rig_lite_Color_01a237fd-93ec-725d-806f-28f42a488f26.jpg"
+dest_files=["res://.godot/imported/bip_hero_rig_lite_Color_01a237fd-93ec-725d-806f-28f42a488f26.jpg-2b00e9db66e6825d6315d3d67427e1d6.ctex"]
 
 [params]
 

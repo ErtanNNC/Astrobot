@@ -65,14 +65,6 @@ Lisans metinleri ilgili klasörlerdeki `License.txt` dosyalarında.
 |---|---|---|---|---|
 | `assets/fonts/nunito/Nunito.ttf` (oyunun yazı tipi, ağırlık 900) | https://github.com/google/fonts/tree/main/ofl/nunito | The Nunito Project Authors (Vernon Adams, Cyreal, Jacques Le Bailly) | SIL Open Font License 1.1 (`assets/fonts/nunito/OFL.txt`; ticari kullanım serbest, yazı tipi tek başına satılamaz) | 2026-11-18 |
 
-## Pixabay Content License
-Ticari kullanım serbest, isim vermek zorunlu değil; modelin kendisi tek başına (değiştirilmeden) satılamaz ya da dağıtılamaz. Oyunun içinde kullanmak serbest. https://pixabay.com/service/license-summary/
-
-| Dosya | Kaynak | Yazar | Lisans | Tarih |
-|---|---|---|---|---|
-| `assets/models/pixabay/bip/*.fbx` (Bip'in modeli; Mixamo'da iskeletlenip animasyonlandı) | https://pixabay.com/3d-models/glb-robot-cute-robot-cartoon-robot-3347/ (geliştirici indirip yükledi) | Pixabay kullanıcısı | Pixabay Content License | 2026-11-19 |
-| `assets/models/pixabay/fish_mecha.glb` (Paslı Kaptan patronu) | https://pixabay.com/3d-models/fish-mecha-robot-alien-low-poly-77/ (geliştirici indirip yükledi) | Pixabay kullanıcısı | Pixabay Content License | 2026-11-19 |
-
 ## Tripo Studio ile ürettiklerimiz (AI)
 Geliştiricinin ücretli Tripo Studio hesabında metinden üretildi (HD v3.1, 2K doku). Ücretli planda üretilen modellerin ticari kullanımı geliştiriciye aittir; güncel koşullar: https://www.tripo3d.ai/terms. Sıkıştırma (meshopt) `gltf-transform dequantize` ile açıldı, dokular 1024 px'e küçültüldü; ham dosyalar repoda değil. Mağaza yayınında AI ile üretilmiş içerik beyanı gerekiyorsa bunlar beyan edilmeli.
 
@@ -83,6 +75,7 @@ Geliştiricinin ücretli Tripo Studio hesabında metinden üretildi (HD v3.1, 2K
 | `assets/models/tripo/bosses/snow_giant_head.glb` | Kardan Dev'in başı ve buz tacı | 01a232b3-f4d5-7e47-ae74-6a17da236efc | 2026-12-01 |
 | `assets/models/tripo/bosses/snow_giant_body.glb` | Kardan Dev'in gövdesi | 01a232bc-4277-7218-bdcb-e041b899f833 | 2026-12-01 |
 | `assets/models/tripo/bosses/crane_tower.glb` | Hurdacı Vinç'in kafes kulesi | 01a232ba-2282-7388-8426-685dd3260a5e | 2026-12-01 |
+| `assets/models/tripo/rigged/bip_hero_rig_lite.glb` | Bip (oyunun ana karakteri; Tripo'da iskeletlendi) | 01a237fd-93ec-725d-806f-28f42a488f26 (model), 01a23800-6636-7ec9-8534-b16c7102eb69 (iskelet) | 2026-12-02 |
 | `assets/models/tripo/**` (diğer 54 model, 4 iskelet, 11 animasyon: düşmanlar, karakterler, eşyalar, dünya, süs) | kütüphane; her birinin görev kimliği `tools/tripo/library.tsv` içinde | bkz. library.tsv | 2026-12-01 |
 
 ## Mixamo (Adobe)

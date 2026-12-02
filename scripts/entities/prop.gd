@@ -71,6 +71,17 @@ func _ready() -> void:
 			var arm := BoxMesh.new()
 			arm.size = Vector3(1.0, 0.2, 0.2)
 			add_child(AbilityModels.mesh_node(arm, AbilityModels.mat(Color(0.5, 0.55, 0.65)), Vector3(0.95, 2.1, 0)))
+			# Direğin içinden geçilmesin (katman 2: Bip çarpar, kamera çarpmaz)
+			var body := StaticBody3D.new()
+			body.collision_layer = 2
+			body.collision_mask = 0
+			var cs := CollisionShape3D.new()
+			var box := BoxShape3D.new()
+			box.size = Vector3(0.36, 2.2, 0.36)
+			cs.shape = box
+			cs.position = Vector3(1.4, 1.1, 0)
+			body.add_child(cs)
+			add_child(body)
 		"screen":
 			var frame := BoxMesh.new()
 			frame.size = Vector3(1.6, 1.1, 0.25) * size

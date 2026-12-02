@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b467lm30hyv7i"
-path="res://.godot/imported/idle_0.png-01e45be50c8810d9aceb55e0615cf009.ctex"
+uid="uid://bh8q7tybfdtfa"
+path="res://.godot/imported/bip_hero_Color_01a237fd-93ec-725d-806f-28f42a488f26.jpg-a040d20bece3eeed446170d8e64f2aee.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "0a63a8834c6a9402ffadfefbbb193dbf"
+"md5": "0c828e63ec88068c093d4a7a1bd61f49"
 }
 
 [deps]
 
-source_file="res://assets/models/pixabay/bip/idle_0.png"
-dest_files=["res://.godot/imported/idle_0.png-01e45be50c8810d9aceb55e0615cf009.ctex"]
+source_file="res://assets/models/tripo/characters/bip_hero_Color_01a237fd-93ec-725d-806f-28f42a488f26.jpg"
+dest_files=["res://.godot/imported/bip_hero_Color_01a237fd-93ec-725d-806f-28f42a488f26.jpg-a040d20bece3eeed446170d8e64f2aee.ctex"]
 
 [params]
 

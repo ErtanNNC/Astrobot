@@ -5,7 +5,7 @@ Hedef: orta sınıf Android telefonda 60 kare/sn (en az 30). Gerçek cihazda öl
 ## Rules
 1. Uzaktaki küçük nesneler çizilmez: `area.gd _optimize_rendering` (piller 50 m, küçük süs ve varlıklar 60 m, orta boy 85 m; 5 m'den büyükler ve MultiMesh süsler her mesafede görünür, yer işaretleri kaybolmaz).
 2. 1,3 m'den küçük nesneler ve bulutlar gölge düşürmez.
-3. Bip oyun içinde hafif modelle çizilir (`bip_mesh_lite.res`, ~12 bin üçgen / 14 bin köşe; özgün model 49 bin üçgen / 148 bin köşe). Üretici: `tests/make_bip_lod.gd`. Kostüm kartları ve simge yakın çekim olduğu için özgün modeli kullanır.
+3. Bip oyun içinde hafif modelle çizilir (`assets/models/tripo/rigged/bip_hero_rig_lite.glb`, ~13 bin üçgen; özgün Tripo çıktısı 19,5 bin; `gltf-transform simplify --ratio 0.5 --error 0.001`). Kaya taş kabuğu ~300 üçgenlik 23 parça.
 4. Doğal zeminlerin üstü zemin başına tek parça örtüdür (12 üçgen), karo karo değil.
 
 ## Numbers (2026-11-21, masaüstü ölçümü, alan başlangıcı; `tests/_perf2` geçici aracı)

@@ -208,7 +208,7 @@ func _show_licenses() -> void:
 
 func _license_text() -> String:
 	var t := "Godot Engine\n\n" + Engine.get_license_text() + "\n\n"
-	t += "Models: Quaternius (CC0), Kay Lousberg KayKit (CC0), Kenney (CC0), Pixabay (Pixabay Content License).\n"
+	t += "Models: Quaternius (CC0), Kay Lousberg KayKit (CC0), Kenney (CC0). Characters, enemies, bosses: made by the Bip team with Tripo Studio (AI).\n"
 	t += "Animations: Mixamo (Adobe). Audio: Kenney (CC0), OpenGameArt contributors (CC0). Font: Nunito (SIL OFL 1.1).\n\n"
 	t += "Third-party components in Godot Engine:\n"
 	for c in Engine.get_copyright_info():

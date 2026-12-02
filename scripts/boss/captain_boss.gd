@@ -1,5 +1,5 @@
 extends Node3D
-## Patron: Paslı Kaptan (Bölüm 2). Görünüş: fanuslu balık robot (Pixabay, bkz. CREDITS.md);
+## Patron: Paslı Kaptan (Bölüm 2). Görünüş: Tripo Studio Paslı Kaptan (iskeletli, bkz. CREDITS.md);
 ## oynanış parçaları (çapa kolu, can ışıkları, metal şapka) koddan kurulur.
 ## Aşama 1 (Pervane): dev çapa güvertede döner; çapanın üstünden atla/atıl, direğin tepesindeki
 ##                    çana Pervane ile çık (tetikleyici "mast").
@@ -66,9 +66,8 @@ func _build() -> void:
 	cs.shape = cyl
 	cs.position.y = body_height / 2
 	body.add_child(cs)
-	# Görünüş: fanuslu balık robot (Pixabay "Fish mecha robot alien", bkz. CREDITS.md).
-	# Fanusun içindeki balık (_eye) yüzer; vuruşta bütün model beyaz parlar.
-	# Tripo Studio Paslı Kaptan (iskeletli: bekleme, yürüme, vurulma). Yoksa Pixabay modeli.
+	# Vuruşta bütün model beyaz parlar.
+	# Tripo Studio Paslı Kaptan (iskeletli: bekleme, yürüme, vurulma).
 	_model = BossSkin.rigged("rigged/captain_rig.glb", {"idle": "rigged/anims/captain_idle.glb",
 		"hurt": "rigged/anims/captain_hurt.glb"}, Vector3(body_height * 1.5, body_height, body_height * 1.5))
 	if _model:
@@ -77,8 +76,8 @@ func _build() -> void:
 			_anim.play("idle")
 			_anim.animation_finished.connect(func(_n: StringName) -> void: _anim.play("idle", 0.3))
 	else:
-		_model = load("res://assets/models/pixabay/fish_mecha.glb").instantiate()
-		_model.scale = Vector3.ONE * (body_height / 5.85)
+		_model = Node3D.new()   # model dosyası yoksa görünmez (testlerde bile dosya var)
+		push_warning("Paslı Kaptan modeli bulunamadı: rigged/captain_rig.glb")
 	add_child(_model)
 	_flash = StandardMaterial3D.new()
 	_flash.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

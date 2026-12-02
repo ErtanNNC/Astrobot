@@ -3,8 +3,6 @@ class_name SkinCards
 ## Açık olana dokununca seçilir; kilitliler karanlık siluet ve gereken pil/vida sayısıyla durur.
 ## Kullananlar: Atölye'deki Kostüm Dolabı ve Koleksiyon (hub.gd). Bkz. docs/features/kostum/design.md
 
-const MODEL := "res://assets/models/pixabay/bip/idle.fbx"
-const ANIMS := "res://assets/models/pixabay/bip/bip_anims.res"
 const SHADER := preload("res://assets/shaders/bip_skin.gdshader")
 const CARD := Vector2(132, 178)
 
@@ -89,10 +87,10 @@ static func _stage(sv: SubViewport, sk: Dictionary, open: bool) -> void:
 	var cp := Vector3(0, 0.8, 2.95)
 	cam.transform = Transform3D(Basis.looking_at(Vector3(0, 0.66, 0) - cp), cp)   # ağaçta değilken look_at çalışmaz
 	root.add_child(cam)
-	var alt: Node3D = BipAlt.make({"idle": "idle", "wave": "wave"}) if sk.has("model") else null
-	var m: Node3D = alt if alt else load(MODEL).instantiate()
-	if alt == null:
-		m.scale = Vector3.ONE * 120.0
+	var kind := BipAlt.kind_of(sk["id"])
+	var m: Node3D = BipAlt.make({"idle": "idle", "wave": "wave"}, kind) if kind != "" else null
+	if m == null:
+		return
 	root.add_child(m)
 	for mi in m.find_children("*", "MeshInstance3D", true, false):
 		var mesh_i := mi as MeshInstance3D
@@ -111,15 +109,11 @@ static func _stage(sv: SubViewport, sk: Dictionary, open: bool) -> void:
 			mesh_i.set_surface_override_material(i, sm)
 	var ap := m.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap:
-		if alt == null:
-			for lib in ap.get_animation_library_list():
-				ap.remove_animation_library(lib)
-			ap.add_animation_library("", load(ANIMS))
 		var a := "wave" if open and Settings.skin == sk["id"] else "idle"
 		ap.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
 		ap.play(a)
 		ap.seek(randf() * 1.0, true)
-	m.rotation.y = 0.35
+	m.rotation.y = -0.3   # bekleme animasyonunda gövde sola bükülür: yüz kameraya dönsün
 	if open:
 		var tw := m.create_tween().set_loops()
-		tw.tween_property(m, "rotation:y", 0.35 + TAU, 7.0).from(0.35)
+		tw.tween_property(m, "rotation:y", -0.3 + TAU, 7.0).from(-0.3)

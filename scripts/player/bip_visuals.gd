@@ -34,13 +34,11 @@ var _dust_t := 0.0
 var _blob: MeshInstance3D
 var _blob_mat: StandardMaterial3D
 var _t := 0.0
+var _gear: AbilityGear     ## yeteneğin gövdedeki görünüşü (yay ayaklar, pervane, taş kabuk, balon)
 
 
-# ---------- Yeni Bip modeli (Pixabay sarı robot + Mixamo animasyonları) ----------
-const LITE_MESH := "res://assets/models/pixabay/bip/bip_mesh_lite.res"   ## ~12 bin üçgen
-const NEW_BIP := true                        ## false: eski Quaternius robotu
-const NEW_DIR := "res://assets/models/pixabay/bip/"
-const NEW_SCALE := 120.0                     ## Mixamo santim ölçeğinde verdi: 120× → ~1,2 m (antenlerle)
+# ---------- Bip modeli (Tripo Studio, Mixamo iskeleti + Mixamo animasyonları; scripts/player/bip_alt.gd) ----------
+const NEW_BIP := true                        ## false: eski Quaternius robotu (sahnedeki yer tutucu)
 const A_FALL := "bip_fall"
 const A_HANG := "bip_hang"
 ## Eski robotun animasyon adları (oyunun her yerinde kullanılıyor) → yeni animasyonlar
@@ -51,66 +49,41 @@ const ALIASES := {
 	"RobotArmature|Robot_Standing": "idle", "RobotArmature|Robot_Punch": "wave", "bip_fall": "fall", "bip_hang": "hang",
 }
 
-static var _lib_cache: AnimationLibrary
 var _new := false
 var _skin_mats: Array[ShaderMaterial] = []
 const SKIN_SHADER := preload("res://assets/shaders/bip_skin.gdshader")
 var _base_scale := 0.2
 
 
-var _model_kind := ""          ## "" = Pixabay Bip, "bip_alt" = Yedek Bip (GameState.SKINS "model")
+var _model_kind := ""          ## "bip_hero" = Bip, "bip_alt" = Yedek Bip, "" = sahnedeki Quaternius robotu (model dosyası yoksa)
 var _antenna_xf := Transform3D.IDENTITY
 
 
 static func skin_model(id: String) -> String:
-	return String(GameState.skin_info(id).get("model", ""))
+	return BipAlt.kind_of(id)
 
 
 func _swap_model(kind := "") -> void:
+	# Model dosyası yoksa (kind "") ya da yüklenemezse eldeki model kalır
+	var alt := BipAlt.make(ALIASES, kind) if kind != "" else null
+	if alt == null:
+		return
 	var old := get_node_or_null("Model")
 	if old:
 		remove_child(old)
 		old.queue_free()
-	if kind == "bip_alt":
-		var alt := BipAlt.make(ALIASES)
-		if alt:
-			var root := Node3D.new()
-			root.name = "Model"
-			root.add_child(alt)
-			add_child(root)
-			move_child(root, 0)
-			model = root
-			anim = root.find_child("AnimationPlayer", true, false)
-			_base_scale = 1.0
-			_new = true
-			_model_kind = kind
-			for mi in root.find_children("*", "MeshInstance3D", true, false):
-				(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-			return
-	_model_kind = ""
-	var nm: Node3D = load(NEW_DIR + "idle.fbx").instantiate()
-	nm.name = "Model"
-	nm.scale = Vector3.ONE * NEW_SCALE
-	add_child(nm)
-	move_child(nm, 0)
-	model = nm
-	anim = nm.get_node("AnimationPlayer")
-	if _lib_cache == null:
-		# Animasyonlar tek kütüphanede (tests/extract_bip_anims.gd üretir); eski adlarla eşlenir
-		var src: AnimationLibrary = load(NEW_DIR + "bip_anims.res")
-		_lib_cache = AnimationLibrary.new()
-		for alias in ALIASES:
-			_lib_cache.add_animation(alias, src.get_animation(ALIASES[alias]))
-	for lib in anim.get_animation_library_list():
-		anim.remove_animation_library(lib)
-	anim.add_animation_library("", _lib_cache)
-	_base_scale = NEW_SCALE
+	var root := Node3D.new()
+	root.name = "Model"
+	root.add_child(alt)
+	add_child(root)
+	move_child(root, 0)
+	model = root
+	anim = root.find_child("AnimationPlayer", true, false)
+	_base_scale = 1.0
 	_new = true
-	for mi in nm.find_children("*", "MeshInstance3D", true, false):
+	_model_kind = kind
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		# 49 bin üçgenli (148 bin köşeli) model yerine hafif kopya: tests/make_bip_lod.gd üretir
-		if ResourceLoader.exists(LITE_MESH):
-			(mi as MeshInstance3D).mesh = load(LITE_MESH)
 
 
 const DUST := Color(0.95, 0.92, 0.85)
@@ -137,6 +110,9 @@ func _ready() -> void:
 	add_child(_icon_holder)
 	_tip_mat = ($Antenna/Tip as MeshInstance3D).mesh.material.duplicate()
 	($Antenna/Tip as MeshInstance3D).material_override = _tip_mat
+	_gear = AbilityGear.new()
+	_gear.name = "Gear"
+	add_child(_gear)
 	_attach_antenna.call_deferred()
 	_apply_ability.call_deferred(GameState.ability)
 	_make_blob_shadow()
@@ -346,12 +322,17 @@ func _attach_antenna() -> void:
 		antenna.get_node("Stick").visible = false
 		remove_child(antenna)
 		ba.add_child(antenna)
-		# Kemik uzayının ölçeği (Bip 120×, Yedek Bip kendi ölçeği) geri alınır
-		var sc := NEW_SCALE
+		# Kemik uzayının ölçeği (modelin kendi ölçeği) geri alınır
+		var sc := 1.0
 		if is_inside_tree():
 			sc = (global_transform.basis.inverse() * sk.global_transform.basis).get_scale().x
 		antenna.transform = Transform3D(Basis().scaled(Vector3.ONE / sc), Vector3.ZERO)
 		_tip.position = Vector3(0, 0.02, 0)
+		if _gear:
+			_gear.setup(bip, sk, model)
+			# Tripo modelinde kafa ucu kemiği kafanın içinde: kopyalama ışığı modelin kendi anten topuna
+			if _gear.head_top > 0.1:
+				antenna.position = _gear.antenna_top
 		return
 	var head: Node3D = model.find_child("Head2", true, false)
 	var head_mesh: MeshInstance3D = head.find_child("*", false, false) as MeshInstance3D
@@ -407,7 +388,9 @@ func _apply_ability(a: String) -> void:
 	if _icon:
 		_icon.queue_free()
 		_icon = null
-	if a != "":
+	if _gear:
+		_gear.set_ability(a if _gear.skel else "")
+	if a != "" and not (_gear and _gear.skel and AbilityGear.has_gear(a)):
 		_icon = AbilityModels.make_icon(a)
 		_icon_holder.add_child(_icon)
 		_icon.scale = Vector3.ZERO
@@ -483,6 +466,13 @@ func _update_effects(delta: float) -> void:
 	# Yay şarjı: Bip çömelir
 	var cf: float = bip.charge_fraction()
 	var b := _base_scale
+	if _gear:
+		_gear.update(delta)
+		b *= _gear.size_mult
+		model.position.y = _gear.lift
+		# Kafadan pervane / balon çıkarken şapka çakışmasın
+		if _hat:
+			_hat.visible = _gear.ability not in ["pervane", "balon"]
 	model.scale = model.scale.lerp(Vector3(b * (1 + cf * 0.2), b * (1 - cf * 0.35), b * (1 + cf * 0.2)), 15.0 * delta)
 	# Kopyalama ışını
 	if _beam:

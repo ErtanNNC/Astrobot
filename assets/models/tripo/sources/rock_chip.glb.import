@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bhfrls756yyo5"
-path="res://.godot/imported/fish_mecha.glb-573a34ca37c4b49d6167d2dbba41ab55.scn"
+uid="uid://chn88aw7wsum6"
+path="res://.godot/imported/rock_chip.glb-bba92b2f41ff8311506eda0686c9c294.scn"
 
 [deps]
 
-source_file="res://assets/models/pixabay/fish_mecha.glb"
-dest_files=["res://.godot/imported/fish_mecha.glb-573a34ca37c4b49d6167d2dbba41ab55.scn"]
+source_file="res://assets/models/tripo/sources/rock_chip.glb"
+dest_files=["res://.godot/imported/rock_chip.glb-bba92b2f41ff8311506eda0686c9c294.scn"]
 
 [params]
 

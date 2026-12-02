@@ -1,6 +1,6 @@
 shader_type spatial;
 // Bip'in kostüm (renk) gölgelendiricisi: dokunun boyalı (doygun) yerlerinin tonunu kaydırır,
-// gri metal ve siyah gözler aynı kalır. Taşınan yetenek 'tint' ile hafifçe boyar.
+// gri metal, koyu cam ve camgöbeği gözler aynı kalır. Taşınan yetenek 'tint' ile hafifçe boyar.
 // Kostümler: GameState.SKINS. Bkz. docs/features/kostum/design.md
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap;
@@ -29,6 +29,8 @@ void fragment() {
 	vec3 col = texture(albedo_tex, UV).rgb;
 	vec3 hsv = rgb2hsv(col);
 	float paint = smoothstep(0.25, 0.45, hsv.y);      // yalnızca boyalı yerler
+	// Camgöbeği gözler ve anten topu (ton ~0,45–0,58) Bip'in yüzü: kostümde değişmez
+	paint *= 1.0 - smoothstep(0.38, 0.44, hsv.x) * (1.0 - smoothstep(0.6, 0.66, hsv.x));
 	vec3 shifted = hsv2rgb(vec3(fract(hsv.x + hue_shift), clamp(hsv.y * sat_mul, 0.0, 1.0), clamp(hsv.z * val_mul, 0.0, 1.0)));
 	col = mix(col, shifted, paint);
 	ALBEDO = col * tint.rgb;

@@ -117,3 +117,6 @@ hurdaci_ch2_rig	rigged	01a233a9-b9d7-79b7-8ff9-68e516045b36	Hurda Goblin B2 iske
 hurdaci_ch3_rig	rigged	01a233a9-bbbf-7a39-9556-bf4a3da7d0b5	Hurda Goblin B3 iskeleti (Mixamo)
 hurdaci_ch4_rig	rigged	01a233a9-bd84-71c1-a95a-89d827a31398	Hurda Goblin B4 iskeleti (Mixamo)
 hurdaci_ch5_rig	rigged	01a233a9-bf8a-7253-80d3-7796e0ce55d2	Hurda Goblin B5 iskeleti (Mixamo)
+bip_hero	characters	01a237fe-f6a5-7647-b30c-7c7a638439bf	Bip (asıl karakter, T-poz)
+bip_hero_rig	rigged	01a23800-8d17-73a0-9017-a017765595ff	Bip iskeleti (Mixamo düzeni); oyunda _lite (~13 bin üçgen)
+rock_chip	sources	-	src_rock sadeleştirilmiş (~300 üçgen): Kaya taş kabuğu

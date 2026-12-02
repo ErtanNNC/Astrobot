@@ -89,7 +89,7 @@ const MESSAGES := {
 	"Mıknatısla Statik'in tacına çekil, tacın üstünde Yetenek tuşuyla enerji ver!": "Pull yourself to Static's crown with the Magnet, then give energy with the Ability button!",
 	# --- Emeği Geçenler ---
 	"Tasarım ve yapım": "Design and development", "Bip Ekibi": "Team Bip", "Claude Code ile birlikte": "together with Claude Code",
-	"Bip'in gövdesi": "Bip's body", "Animasyonlar: Mixamo (Adobe)": "Animations: Mixamo (Adobe)",
+	"Bip'in gövdesi": "Bip's body", "Bip, düşmanlar ve patronlar": "Bip, enemies and bosses", "Bip Ekibi — Tripo Studio ile üretildi (yapay zekâ)": "Bip Team — made with Tripo Studio (AI)", "Animasyonlar: Mixamo (Adobe)": "Animations: Mixamo (Adobe)",
 	"Atölye robotları: Quaternius — Animated Robot (CC0)": "Workshop robots: Quaternius — Animated Robot (CC0)",
 	"Çevre, düşmanlar, Pırıl": "Environment, enemies, Sparkle", "Zemin blokları": "Blocks and props", "Ağaçlar ve çiçekler": "Trees and flowers",
 	"Paslı Kaptan modeli": "Rusty Captain model", "Duvar ve zemin dokuları": "Wall and ground textures", "Ses efektleri": "Sound effects",
