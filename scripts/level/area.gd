@@ -124,7 +124,7 @@ func _ready() -> void:
 			add_child(_ghost)
 			_ghost.show_at(float(GameState.data.get("area_time", 0.0)))
 	_place_bip()
-	hud.visible = not safe or GameState.data.get("seen_cutscenes", []).has("health_shown")
+	hud.stats_visible = not safe or GameState.data.get("seen_cutscenes", []).has("health_shown")
 	if AREA_MUSIC.has(area_id) and ResourceLoader.exists(AREA_MUSIC[area_id]):
 		music = load(AREA_MUSIC[area_id])
 	if music:
@@ -139,6 +139,8 @@ func _ready() -> void:
 	_start_ambient()
 	DecorSolid.cover_decor(self)        # iri süslerin içinden geçilmesin
 	PlayLog.begin(area_id, GameState.data.get("checkpoint_id", "start") == "start")
+	if area_id == "ch1_atolye":
+		PlayLog.first("control")
 	_last_ability = GameState.ability
 	GameState.ability_changed.connect(func(a: String):
 		if a != "":
@@ -614,7 +616,7 @@ func show_health() -> void:
 	## Öğreticide ilk düşmandan sonra can göstergesi belirir.
 	if not GameState.data["seen_cutscenes"].has("health_shown"):
 		GameState.data["seen_cutscenes"].append("health_shown")
-	hud.visible = true
+	hud.stats_visible = true
 
 
 func complete_area() -> void:
@@ -636,6 +638,10 @@ func complete_area() -> void:
 	hud.banner("Yeni rekor!" if res["record"] else "Tamam!", line, 3.0)
 	hud.show_stars(res["stars"])
 	PlayLog.end("done", int(res["stars"]), got, area_total)
+	if area_id == "ch1_atolye":
+		PlayLog.first("tutorial_done")
+	elif area_id == "ch1_yay":
+		PlayLog.first("area2_done")
 	# Bu tur alanın en iyi süresiyse hayalet olarak sakla
 	if _ghost_ok and GameState.slot >= 0 and float(res["time"]) <= float(GameState.area_best(area_id).get("time", INF)) + 0.001:
 		GhostRun.save_run(GameState.slot, area_id, _ghost_rec)

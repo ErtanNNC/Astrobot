@@ -123,6 +123,7 @@ func _ready() -> void:
 	bip.jumped.connect(_on_jumped)
 	bip.landed.connect(_on_landed)
 	bip.copied.connect(_on_copied)
+	bip.copied_new.connect(_on_copied_new)
 	bip.hurt.connect(_on_hurt)
 	bip.spun.connect(_on_spun)
 	bip.double_jumped.connect(_on_double_jumped)
@@ -517,6 +518,38 @@ func _on_copied(a: String) -> void:
 	_beam.scale = Vector3(1, d.length(), 1)
 	anim.play(A_WAVE, 0.05)
 	anim.queue(A_IDLE)
+
+
+## Yeni yetenek: Bip'in etrafında renkli halka ve kıvılcım, model kabarıp oturur. Bu kayıtta yetenek ilk kez
+## kopyalanıyorsa daha büyük an: kısa ağır çekim, kamera sarsıntısı, yeteneğin adı ve tek satırlık ipucu.
+func _on_copied_new(a: String) -> void:
+	var c := AbilityModels.color(a)
+	var at := bip.global_position + Vector3.UP * 0.6
+	Fx.ring(at, c, 1.8, 0.35)
+	Fx.burst(at, c, 16, 3.5)
+	model.scale = Vector3(1.3, 0.75, 1.3) * _base_scale   # kabarma; _process'teki yumuşak dönüş toparlar
+	var key := "copy_" + a
+	if GameState.data.is_empty() or GameState.data.get("seen_cutscenes", []).has(key):
+		return
+	GameState.mark_seen(key)
+	Fx.ring(at, Color(1, 1, 1), 3.2, 0.5)
+	Haptics.vibrate(70)
+	var cam := get_tree().get_first_node_in_group("follow_camera")
+	if cam and cam.has_method("shake"):
+		cam.shake(0.25)
+	var sc := get_tree().current_scene
+	if sc and sc.get("hud"):
+		sc.hud.banner(tr(AbilityModels.NAMES.get(a, a)) + "!", tr(AbilityModels.HINTS.get(a, "")), 2.6)
+	_hit_stop(0.14)
+
+
+## Kısa ağır çekim (gerçek zamanla ölçülür); sahne değişse de süre sonunda hız mutlaka 1'e döner.
+func _hit_stop(seconds: float) -> void:
+	if DisplayServer.get_name() == "headless" or Engine.time_scale < 1.0:
+		return
+	Engine.time_scale = 0.2
+	await get_tree().create_timer(seconds, true, false, true).timeout
+	Engine.time_scale = 1.0
 
 
 func _on_hurt(result: String) -> void:

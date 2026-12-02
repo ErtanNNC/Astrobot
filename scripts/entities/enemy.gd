@@ -434,6 +434,7 @@ func on_stomp(bip: Node) -> void:
 	if bip.has_method("bounce"):
 		bip.bounce(11.0)
 	_death = "stomp"
+	PlayLog.first("stomp")
 	die()
 
 

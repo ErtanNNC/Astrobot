@@ -47,6 +47,10 @@ const MESSAGES := {
 	"Çift Zıplama": "Double Jump", "Havadayken bir kez daha zıpla.": "Jump once more in mid-air.",
 	# --- Yetenekler ---
 	"Yay": "Spring", "Balon": "Balloon", "Mıknatıs": "Magnet", "Kaya": "Rock", "Pervane": "Propeller", "Buz": "Ice",
+	"Yay!": "Spring!", "Balon!": "Balloon!", "Mıknatıs!": "Magnet!", "Kaya!": "Rock!", "Pervane!": "Propeller!", "Buz!": "Ice!",
+	"Zıpla: çok daha yükseğe sek!": "Jump: bounce way higher!", "Havada Zıpla'yı basılı tut: süzül": "Hold Jump in the air: glide",
+	"Yetenek: en yakın metale yapış": "Ability: stick to the nearest metal", "Havada Yetenek: yere çakıl": "Ability in the air: slam down",
+	"Havada Zıpla'yı basılı tut: yüksel": "Hold Jump in the air: rise", "Su ve lavda yürü · Yetenek: dondur": "Walk on water and lava · Ability: freeze",
 	# --- Bölümler ve alanlar ---
 	"Uyanış": "Awakening", "Fırtına Limanı": "Storm Harbor", "Buzul Tepesi": "Glacier Peak", "Fırtınanın Gözü": "Eye of the Storm", "Gizli Adalar": "Secret Islands",
 	"Uyanış Atölyesi": "Wake-up Workshop", "Yay Bahçesi": "Spring Garden", "Balon Kanyonu": "Balloon Canyon", "Mıknatıs Fabrikası": "Magnet Factory",

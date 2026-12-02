@@ -157,3 +157,5 @@ Açık konu: 3 can + kontrol noktası başına 1 can dengesi telefonda denenmeli
 - 2026-11-22: Mıknatıs Fabrikası'nda zeminden çıkan sarı şeritler düzeltildi (üreticideki ölçek hatası; dönen zeminlerin kenar şeritleri zeminle birlikte dönmüyordu).
 - 2026-11-22 (1. oynanış kaydı): Balon Kanyonu: gizli köşelere Balon kaynağı, M2 düşmanı iniş noktasından uzağa, kanyon dibi kayaları çarpışmasız, hedef süre 120 sn.
 - 2026-11-22 (geliştirici ekran görüntüsü): Kaya Ocağı'ndaki gizli kaya sütununun sandığı ve pilleri havada duruyordu. Sütun tam dönüş noktasındaydı; üstündekilerin yarısı sütundan ayrı dönüyordu. Üretici düzeltildi (zeminin üstündeki her şey zeminle aynı bölgede); 15 alanda dönüş noktalarındaki nesneler yerine oturdu.
+
+- 2026-12-02: İlk 5 dakika cilası. İlk açılışta (kayıt yoksa) başlıkta dokununca Atölye menüsü atlanır, doğrudan açılış sahnesi ve Uyanış Atölyesi gelir; Atölye ilk alandan sonra dönülen yer olur (`hub.gd` `_wake`). Öğreticide can/pil göstergeleri gizliyken başlık yazıları artık görünür (`hud.stats_visible`).

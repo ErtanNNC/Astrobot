@@ -62,3 +62,6 @@ Bulgular ve yapılanlar:
 - **Patron alanları** tur olarak sayılmıyordu: yıldız, rekor, hayalet ve kayıt yazılmıyordu → `boss_defeated` artık `finish_area` çağırıyor.
 - **Hedef süreler** (ilk temiz turun ~1,1 katı): Atölye 110 → 95, Balon 120 → 110, Mıknatıs 170 → 140, Kaya Ocağı 160 → 230 (160 ulaşılmazdı). Yay Bahçesi 180 kaldı.
 - Kare hızı Yüksek kalitede de 59; en düşük 49 (Kaya Ocağı).
+
+## İlk oturum anları (2026-12-02)
+`PlayLog.first(ad)` her olayı ilk kez olduğunda bir kez yazar: uygulama açıldıktan sonraki saniye ve kaçıncı açılış (`user://playlog_first.json`, dışa aktarımda `first`). Olaylar: `tap` (başlıkta ilk dokunuş, yalnızca ilk açılış), `control` (Uyanış Atölyesi başladı), `jump`, `copy`, `stomp`, `vista`, `tutorial_done`, `area2_done`. `tools/playlog/decode.py` en altta "ilk oturum" satırında gösterir. Kapalı testte bakılacaklar: ilk kopyalama kaçıncı saniyede, öğretici bitiyor mu, ikinci alan bitiyor mu.

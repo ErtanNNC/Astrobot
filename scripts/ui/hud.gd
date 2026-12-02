@@ -55,6 +55,11 @@ var _heart_pop := 0.0
 var _batt_pop := 0.0
 var _t := 0.0
 var _banner: Label
+## Göstergeler (can, pil, vida, yetenek): öğreticide ilk düşmana kadar gizli. Başlık yazıları her zaman görünür.
+var stats_visible := true:
+	set(v):
+		stats_visible = v
+		queue_redraw()
 var _sub: Label
 
 
@@ -249,6 +254,8 @@ func _draw_pill(r: Rect2) -> void:
 
 
 func _draw() -> void:
+	if not stats_visible:
+		return
 	var k := size.y / 720.0
 	var font := get_theme_default_font()
 	_draw_pill(Rect2(Vector2(100, 28) * k, Vector2(GameState.MAX_LIVES * 46 + 16 + (60 if _ability != "" else 0), 58) * k))

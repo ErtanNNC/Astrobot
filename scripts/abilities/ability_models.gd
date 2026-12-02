@@ -12,6 +12,10 @@ const COLORS := {
 }
 
 const NAMES := {"yay": "Yay", "balon": "Balon", "miknatis": "Mıknatıs", "kaya": "Kaya", "pervane": "Pervane", "buz": "Buz"}
+## Yetenek ilk kopyalandığında adın altında çıkan tek satırlık kullanım ipucu
+const HINTS := {"yay": "Zıpla: çok daha yükseğe sek!", "balon": "Havada Zıpla'yı basılı tut: süzül",
+	"miknatis": "Yetenek: en yakın metale yapış", "kaya": "Havada Yetenek: yere çakıl",
+	"pervane": "Havada Zıpla'yı basılı tut: yüksel", "buz": "Su ve lavda yürü · Yetenek: dondur"}
 const GEM := "res://assets/models/quaternius/platformer/Gem_Blue.gltf"
 
 const BOUNCER := "res://assets/models/quaternius/platformer/Bouncer.gltf"

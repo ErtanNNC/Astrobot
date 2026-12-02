@@ -7,6 +7,7 @@ extends CharacterBody3D
 signal jumped
 signal landed(fall_speed: float)
 signal copied(ability: String)
+signal copied_new(ability: String)   ## yalnızca yeni bir yetenek alındığında (aynısını yeniden kopyalamak değil)
 signal ability_dropped
 signal hurt(result: String)   ## "ability" | "life" | "dead"
 signal pounded(at: Vector3)
@@ -299,6 +300,7 @@ func _physics_process(delta: float) -> void:
 	# --- Zıplama ---
 	if buffer_timer > 0.0 and coyote_timer > 0.0 and not pounding:
 		do_jump(current_jump_velocity())
+		PlayLog.first("jump")
 		on_floor = false
 		if ability == "yay":
 			Sfx.play("spring", -4.0)
@@ -590,11 +592,13 @@ func copy_from(src: Node) -> void:
 		return
 	_cancel_ability_states()
 	GameState.set_ability(a)
+	PlayLog.first("copy")
 	Sfx.play("copy")
 	Haptics.vibrate(35)
 	if src.has_method("on_copied"):
 		src.on_copied()
 	copied.emit(a)
+	copied_new.emit(a)
 
 
 func drop_ability() -> void:

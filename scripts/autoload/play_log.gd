@@ -16,6 +16,8 @@ static var _cur: Dictionary = {}
 static var _fps_sum := 0.0
 static var _fps_n := 0
 static var _fps_t := 0.0
+static var _first: Dictionary = {}       ## ilk oturum anları: {"sess": açılış sayısı, "ev": {ad: [açılış no, sn]}}
+const FIRST_PATH := "user://playlog_first.json"
 
 
 static func _load() -> void:
@@ -41,6 +43,9 @@ static func count() -> int:
 
 
 static func clear() -> void:
+	_first = {"sess": 1, "ev": {}}
+	if FileAccess.file_exists(FIRST_PATH):
+		DirAccess.remove_absolute(FIRST_PATH)
 	_runs = []
 	_cur = {}
 	_loaded = true
@@ -116,14 +121,44 @@ static func end(how: String, stars := 0, batteries := 0, total := 0) -> void:
 
 
 ## Paylaşılacak metin: sıkıştırılmış, tek satır. Çözmek için: tools/playlog/decode.py
+## İlk oturum anı: olay ilk kez olduğunda bir kez yazılır (uygulama açıldıktan sonraki saniye ve kaçıncı açılış).
+## Adlar: tap (başlıkta ilk dokunuş), control (ilk alanda kontrol), jump, copy, stomp, vista, tutorial_done, area2_done.
+static func first(key: String) -> void:
+	_load_first()
+	var ev: Dictionary = _first["ev"]
+	if ev.has(key):
+		return
+	ev[key] = [_first["sess"], snappedf(Time.get_ticks_msec() / 1000.0, 0.1)]
+	var f := FileAccess.open(FIRST_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(_first))
+		f.close()
+
+
+static func _load_first() -> void:
+	if not _first.is_empty():
+		return
+	_first = {"sess": 0, "ev": {}}
+	if FileAccess.file_exists(FIRST_PATH):
+		var j = JSON.parse_string(FileAccess.get_file_as_string(FIRST_PATH))
+		if j is Dictionary and j.has("ev"):
+			_first = j
+	_first["sess"] = int(_first.get("sess", 0)) + 1   # bu açılış
+	var f := FileAccess.open(FIRST_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(_first))
+		f.close()
+
+
 static func export_text() -> String:
 	_load()
+	_load_first()
 	var info := {
 		"v": ProjectSettings.get_setting("application/config/version", ""),
 		"dev": OS.get_model_name(), "os": OS.get_name(),
 		"scr": [DisplayServer.screen_get_size().x, DisplayServer.screen_get_size().y],
 		"q": Settings.quality, "shadows": Settings.shadows_on, "lang": Settings.current_language(),
-		"runs": _runs,
+		"runs": _runs, "first": _first,
 	}
 	var raw := JSON.stringify(info).to_utf8_buffer()
 	return PREFIX + Marshalls.raw_to_base64(raw.compress(FileAccess.COMPRESSION_GZIP))

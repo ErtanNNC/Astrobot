@@ -76,3 +76,6 @@ Hasar Bip'in yeteneğini alır (kural değişmedi). Ama bazı yollar yalnızca o
 Kural: **kontrol noktası, Bip yeteneksizse o alanda en son taşıdığı yeteneği geri verir.** Yeniden doğarken de kayıtlı yetenek boşsa son taşınan yetenek verilir. Yani oyuncu en kötü ihtimalle son kontrol noktasına dönerek yeteneğini geri alır. Kod: `area.gd` (`_last_ability`, `_restore_ability`, `respawn`). Test: `tests/gameover_test.tscn`.
 
 Yerleştirme kuralı (yeni): dönüşü bir yetenek isteyen gizli köşenin üstünde o yeteneğin kaynağı bulunur.
+
+## İlk kopyalama anı (2026-12-02)
+Her yeni yetenekte Bip'in etrafında renkli halka, kıvılcım ve kabarma (`bip_visuals._on_copied_new`, `bip.copied_new`). Bir yetenek bu kayıtta ilk kez kopyalanınca daha büyük an: 0,14 sn ağır çekim (×0,2, gerçek zamanla), kamera sarsıntısı, titreşim, büyük yetenek adı ve tek satırlık ipucu (`AbilityModels.HINTS`, İngilizcesi `lang_en.gd`). Görüldüğü `seen_cutscenes` içinde `copy_<yetenek>` olarak saklanır.

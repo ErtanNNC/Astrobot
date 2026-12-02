@@ -26,3 +26,11 @@ for a, runs in by.items():
         a, len(runs), len(done), sum(r["over"] for r in runs), len(falls), sum(len(r["hits"]) for r in runs),
         max((r.get("stars", 0) for r in done), default="-"), t, fmin, favg,
         " ".join("(%d,%d)×%d" % (s[0][0], s[0][1], s[1]) for s in spots)))
+
+# İlk oturum anları (uygulama açıldıktan sonra saniye; farklı açılışta olduysa "açılış N")
+first = data.get("first", {}).get("ev", {})
+if first:
+    order = ["tap", "control", "jump", "copy", "stomp", "vista", "tutorial_done", "area2_done"]
+    print("\nilk oturum: " + "  ".join(
+        "%s %ss%s" % (k, first[k][1], "" if first[k][0] == 1 else " (açılış %d)" % first[k][0])
+        for k in order if k in first))

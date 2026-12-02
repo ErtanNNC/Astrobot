@@ -27,6 +27,7 @@ func _on_body(b: Node) -> void:
 	if _done or not (b is Bip):
 		return
 	_done = true
+	PlayLog.first("vista")
 	var cam := get_tree().get_first_node_in_group("follow_camera")
 	if cam and cam.has_method("look_toward"):
 		cam.look_toward(global_position + offset, seconds)

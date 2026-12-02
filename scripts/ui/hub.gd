@@ -137,6 +137,15 @@ func _wake() -> void:
 	_state = "waking"
 	Sfx.play("wake")
 	Haptics.vibrate(60)
+	if not GameState.has_any_save():
+		# İlk açılış: Atölye menüsünü bulmaya gerek kalmadan doğrudan hikâyeye (açılış → Uyanış Atölyesi).
+		# Atölye, oyuncunun ilk alandan sonra döndüğü yer olur.
+		PlayLog.first("tap")
+		var fade := create_tween()
+		fade.tween_property(_title_root, "modulate:a", 0.0, 0.5)
+		await fade.finished
+		_new_game_pick()
+		return
 	var anim: AnimationPlayer = bip.get_node("Visual").anim
 	anim.play("RobotArmature|Robot_Standing")
 	cam.release_front()
